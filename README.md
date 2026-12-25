@@ -16,7 +16,7 @@ The Lean theorem establishes the cycle and equal swap counts. The explicit count
 
 ### [Optimal binary single-track Gray codes at odd prime powers](05-SingleTrack/05-SingleTrack-v0.3.0.pdf)
 
-25 December 2026 · Version 0.3.0 · Unrefereed preprint
+25 December 2026 · Version 0.3.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25632578)
 
 For odd prime powers *n* = *p*^*k* with *k* ≥ 2, the maximum period is $2^n - 2^{n/p}$ for arbitrary head positions. The construction gives a tour of full-period binary necklaces for every closing rotation.
 
