@@ -1,0 +1,13 @@
+\begin{thebibliography}{1}
+
+\bibitem{survey}
+Torsten M{\"u}tze.
+\newblock Combinatorial {Gray} codes---an updated survey, 2024.
+\newblock \href{https://arxiv.org/abs/2202.01280v4}{arXiv:2202.01280v4}.
+
+\bibitem{wang}
+T.~M.~Y. Wang.
+\newblock A note on {Gray} codes for neckties.
+\newblock Unpublished manuscript, cited via M{\"u}tze, \S3.17, 1993.
+
+\end{thebibliography}

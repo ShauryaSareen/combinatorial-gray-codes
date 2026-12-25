@@ -1,0 +1,13 @@
+# Priority and scope · 25 December 2026
+
+## Formulation
+
+[Mütze, *Combinatorial Gray codes—an updated survey*, §3.17, Figure 4 and P19](https://tmuetze.de/papers/survey.pdf#page=22) separates reversal with complementation from the action that also allows cyclic shifts. We use freely chosen representatives of the first action. The problem asks for a Gray code without specifying a single change bound in that sentence. This paper states one-bit and two-change conclusions separately. It does not solve the unlabeled bracelet question.
+
+[The survey preprint](https://arxiv.org/abs/2202.01280) credits Wang, *A note on Gray codes for neckties* (1993, unpublished), with the ordinary reversal result. The original manuscript has not been inspected. Ordinary reversal allows a lexicographically least representative convention, whereas the main result here allows arbitrary representatives for the larger group. The ordinary recursion is credited explicitly. No priority is asserted for the auxiliary ordinary cyclic result. Related [fixed-density reversible-string generation](https://www.socs.uoguelph.ca/~sawada/papers/bubble2.pdf) and cyclic flip-swap orders use different move sets or actions.
+
+## Comparison with the archive and public sources
+
+Literature Audit 01, F6 and P19-R, identified the coordinate-transport issue. The old private proof gave the path classification and the even cycles. Round 06B provided a more general bounded-change route. The Stage 8 modules and the P19 review were checked against the literal definition. The 06G band and Round 07 results concern other actions. This revision adds an odd cycle from length five on, cycles for the remaining admissible fixed-coordinate instances, the full literal transport, and the formal two-change proof. Several constructions in the textual and formal arguments differ. Their overlapping conclusions count as one result.
+
+The follow-up included searches with both spellings of unlabeled, necktie Gray code, binary reversal and complementation, Hamilton paths and cycles, P19, lexicographic representatives, Wang, odd lengths, and filters after July and 23 December 2026. Web and arXiv full-text queries and indexed GitHub and Zenodo searches revealed no earlier general classification matching both paths and cycles. The survey was read directly for the statement. Many similarly titled results address ordinary reversal, necklaces or bracelets. Negative search evidence cannot establish priority, especially for same-day releases, private manuscripts, poorly indexed deposits and differently named problems. This review preceded public release.

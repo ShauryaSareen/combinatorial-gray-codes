@@ -1,0 +1,253 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,tikz}
+\definecolor{ink}{HTML}{142F44}
+\definecolor{teal}{HTML}{05695F}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Shaurya Sareen}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily\shorttitle}
+\fancyhead[R]{\small\color{ink}\sffamily Shaurya Sareen}
+\fancyfoot[C]{\thepage}
+\newcommand{\front}[1]{%
+\thispagestyle{plain}\hypersetup{pdftitle={#1}}
+\begin{center}
+{\color{ink}\LARGE\bfseries #1\par}\vspace{11pt}
+{\large Shaurya Sareen\par}
+\smallskip
+{\small Independent Researcher, New Delhi, India\\
+\href{https://orcid.org/0009-0007-6564-8050}{ORCID 0009-0007-6564-8050}\\[5pt]
+25 December 2026 · Preprint v0.2.1}
+\end{center}}
+\raggedbottom
+\newcommand{\shorttitle}{One-bit Gray codes for unlabeled neckties}
+\newcommand{\barw}[1]{\overline{#1}}
+\begin{document}
+\front{One-bit Gray codes for unlabeled neckties}
+\begin{abstract}
+Unlabeled neckties are binary words modulo reversal and complementation. We classify one-bit Gray paths and cycles on freely chosen representatives. A path exists exactly when four does not divide the length. A cycle exists under the same condition from length five onwards, and a cyclic listing with at most two changes per step exists for every length at least three. More generally, for any coordinate involution on at least four bits, every instance admitting a path admits a cycle. The constructions use either two paths with matching endpoints or a ring decomposition of unordered pairs. Lean~4 proofs cover the classifications on literal binary words, including the small cases.
+\end{abstract}
+
+\section{The classification}
+
+Write $Q_n=\{0,1\}^n$ with edges at Hamming distance one. Let $C$ denote global complementation, also written $x\mapsto\barw{x}$. Let $R$ be a coordinate permutation satisfying $R^2=1$, with $m$ transpositions and $f$ fixed coordinates. It interchanges all $m$ pairs simultaneously. A listing is a sequence of distinct words containing exactly one representative from each orbit under $G=\langle R,C\rangle$. A one-bit listing is a path in $Q_n$, and its cyclic version also requires a one-bit move from the last word to the first. We reserve the term cycle for at least three vertices.
+
+\begin{theorem}\label{thm}
+Let $n=2m+f>0$. A one-bit listing exists if and only if $f>0$ or $m$ is odd. A cyclic one-bit listing exists if and only if the path condition holds, $n\ge3$, and $R$ is the identity when $n=3$.
+\end{theorem}
+\begin{corollary}\label{cor}
+For reversal and complement, a one-bit listing exists exactly when $4\nmid n$. A cyclic one-bit listing exists exactly when $4\nmid n$ and $n\ge5$.
+\end{corollary}
+\begin{proof}
+Reversal interchanges $i$ and $n+1-i$ for $1\le i\le\lfloor n/2\rfloor$, leaving $n\bmod2$ fixed coordinates. A permutation of coordinates preserves Hamming distances and commutes with $C$, so these counts determine the instance up to isomorphism.
+\end{proof}
+
+M\"utze \cite[\S3.17, P19]{survey} asks about Gray codes for unlabeled neckties and unlabeled bracelets. Our corollary addresses the first family with freely chosen representatives. Unlabeled bracelets also identify cyclic shifts. The ordinary necktie problem identifies reversal alone, and we use its odd-length construction as presented in \cite[\S3.17]{survey}, which attributes the result to Wang \cite{wang}.
+
+\paragraph{Structure of the proof.}
+The exceptional small lengths matter. At $n=1,2$ there are at most two orbits. At $n=3$ the nonidentity involution gives three classes, represented by $000,001,010$ for reversal. A cycle on three representatives is impossible in the bipartite cube. For the identity the cycle $000,001,011,010$ works. We first treat the fixed coordinates and then the case in which every coordinate moves.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Literal reversal with complement & One-bit path & One-bit cycle\\
+\midrule
+$n=1,2,3$ & Yes & No\\
+$4\mid n$ & No & No\\
+$n\ge5$, $4\nmid n$ & Yes & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\section{Parity and ordinary reversal}
+
+Suppose $f=0$. Both generators preserve weight parity, so a one-bit path must alternate even and odd orbits. The excess of even orbits over odd ones is
+\[
+ \frac14\sum_{g\in G}\sum_{gx=x}(-1)^{|x|}
+ =\frac{2^m+(-1)^m2^m}{4}.
+\]
+Indeed, every orbit contributes its sign by orbit--stabilizer. The identity has signed sum zero, and $C$ fixes no word. For $R$ the two bits in every pair agree, while for $RC$ they disagree. Thus even $m\ge2$ gives excess $2^{m-1}>1$. For $m=1$, the words $00,01$ give a path.
+
+We next construct paths when $f>0$. Two auxiliary sequences are useful. For odd $q$, write $B_q$ for a Hamilton path in $Q_q$ from $0^q$ to $1^q$. Start with $B_1=(0,1)$. To obtain $B_{q+2}$ replace each word of $B_q$ by its four extensions, using the following suffix orders.
+\[
+\begin{array}{c|cccc}
+\text{first word}&00&01&11&10\\
+\text{second word}&10&00&01&11\\
+\text{later odd positions}&11&01&00&10\\
+\text{later even positions}&10&00&01&11
+\end{array}
+\]
+Each block covers its four suffixes once, successive blocks meet at a common suffix, and the number of blocks is even. This proves the claim about $B_q$.
+
+For ordinary reversal define $A_1=(0,1)$ and, for odd $q\ge3$,
+\[
+ A_q=\big(0A_{q-2}0,\quad 0\,\mathrm{rev}(B_{q-2})1,\quad 1A_{q-2}1\big),
+\]
+where $\mathrm{rev}$ reverses the list order. Equal outer bits leave reversal on the interior, and unequal outer bits have a unique orientation starting in zero. Both joins are one-bit moves at a constant interior. Thus $A_q$ lists one representative per reversal orbit from $0^q$ to $1^q$.
+
+\section{Closing the listings with fixed coordinates}
+\subsection{One fixed coordinate}
+
+Suppose $f=1$, so we may take $R$ to be reversal. For $m=0$ use the singleton $0$, and for $m=1$ take $010,000,001$. For $m\ge2$ put $q=2m-1$. We will match the two endpoints of a path on ordinary neckties with the endpoints of a path through a subcube.
+
+\begin{lemma}\label{tip}
+For every odd $q\ge3$, let $z_q$ have ones everywhere except at the centre and its immediate left neighbour. There are one-bit paths from $0^q$ to $z_q$ on each set below.
+\begin{enumerate}
+\item all words lexicographically no larger than their reversals,
+\item all words whose centre bit is zero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first path use
+\[
+ T_3=(000,010,011,111,101,001),\qquad
+ T_{q+2}=(0A_q0,\ 0\,\mathrm{rev}(B_q)1,\ 1T_q1).
+\]
+Both $T_q$ and $A_q$ select the smaller of a word and its reversal. Indeed the outer pair decides when unequal, and equal outer bits reduce the comparison to the interior. The joins are those of $A_{q+2}$, and $z_{q+2}=1z_q1$.
+
+For the second path $U_q$, take $B_{q-2}$ on all coordinates except the two specified zeros. Insert the centre as zero. At the remaining position give each word both extensions, in order $0,1$ at odd positions of the list and $1,0$ at even positions. Consecutive blocks agree on the inserted bits. The last block ends in the extension with a zero because $B_{q-2}$ has even size.
+\end{proof}
+
+Normalize equal outer bits to $00$ by complementation. The remaining identification on the interior is reversal. For unequal outer bits normalize to $01$. Its stabilizer acts on the interior by simultaneous reversal and complement, which toggles the centre. Thus choosing centre zero gives exactly one representative. Consequently
+\[
+             \big(0\,\mathrm{rev}(T_q)0,\quad 0U_q1\big)
+\]
+is a single cyclic listing. At each of the two joins exactly the last bit changes, once at interior $0^q$ and once at $z_q$. For instance at length five we obtain
+\[
+\begin{array}{ccccc}
+00010&01010&01110&00110&00100\\
+00000&00001&01001&01011&00011 .
+\end{array}
+\]
+
+\subsection{Two or more fixed coordinates}
+
+Normalize one fixed bit to zero. Only $R$ remains, acting on $2m+1$ coordinates by ordinary reversal and leaving $f-2$ further bits free. If $f\ge3$, list the free bits in reflected Gray order, traversing $A_{2m+1}$ alternately forward and backward. The reflected order is obtained recursively by prefixing the shorter list with zero and its reverse with one, starting with the empty word. Its last and first entries differ in one bit. The even number of traversals therefore gives closure, including when there is just one free bit.
+
+For $f=2$ and $m=0$ the two words $00,01$ suffice. For $m\ge1$ we use the following more precise result.
+
+\begin{lemma}\label{ordinary}
+The lexicographically least representatives under ordinary reversal admit a cyclic one-bit listing at every odd length at least three.
+\end{lemma}
+\begin{proof}
+At three use $T_3$, whose ends are adjacent. At length $q+2$ for odd $q\ge3$ let $J$ denote reverse-complement on words of length $q$. It preserves the chosen representatives since complement reverses lexicographic order. In particular $JT_q$ runs from $1^q$ to $Jz_q$, with $J$ applied termwise.
+
+Partition $Q_q$ into paths $P_q$ from $0^q$ to $1^q$ and $S_q$ from $z_q$ to $Jz_q$. Start with
+\[
+ P_3=(000,010,110,100,101,111),\qquad S_3=(001,011).
+\]
+For the induction, apply the four-extension rule of $B_{q+2}$ to each path, inserting the two new bits at the outside. Complement both new bits throughout the second path. Both paths have even size, so the new outside pairs run from $00$ to $11$ on $P$ and from $11$ to $00$ on $S$. This gives the required endpoints and covers every extension once. The cyclic order is
+\[
+ \big(0\,\mathrm{rev}(T_q)0,\quad 0P_q1,\quad 1(JT_q)1,\quad
+                     0\,\mathrm{rev}(S_q)1\big).
+\]
+The joins have common interiors $0^q,1^q,Jz_q,z_q$, respectively. The two pieces with unequal outer bits partition that family. Each of the other pieces covers its own equal-bit family.
+\end{proof}
+
+\section{Two layers for a fixed-point-free involution}
+
+Now take odd $m\ge3$, $f=0$. Write words as pairs of $m$-bit halves in matched order, so that $R$ swaps the halves. For literal reversal the right half is read backwards. Put $D=2^{m-2}$ and $N=2D$. The list
+\[
+ (u_0,\ldots,u_{N-1})=(0B_{m-2},\ \barw{0B_{m-2}})
+\]
+is a cyclic Gray order of all $(m-1)$-bit words. The two joins flip only the prefix because the ends of $B_{m-2}$ are complements. In particular $u_{i+D}=\barw{u_i}$, with indices modulo $N$.
+
+Put $w_i=0u_i$. Normalize each half independently to leading zero for the purpose of reading its index, retaining the XOR $b$ of the original leading bits. The resulting unordered pair of indices (repetition allowed) and $b$ specify one orbit. They are invariant under $C,R$, and after choosing an order and the first leading bit the two original halves are recovered. Use vertices
+\[
+ v_b(i,d)=[(w_i,C^b w_{i+d})],\qquad 0\le d\le D,\quad b\in\{0,1\}.
+\]
+Here $d$ is the shorter cyclic distance, which specifies the orientation for $0<d<D$. The index $i$ ranges modulo $N$ except at $d=D$, where the two orientations identify $i$ and $i+D$. Thus each layer $b$ contains $ND+D$ vertices.
+
+\paragraph{Opening the rings.}
+For each even $d=0,2,\ldots,D-2$ the vertices in rows $d,d+1$ form a cycle by repeating
+\[
+ v_b(i,d),\quad v_b(i,d+1),\quad v_b(i+1,d)
+\]
+over all $i$ modulo $N$. Each step advances one half along its Gray order. Remove the first edge of this triple for each of $D$ consecutive indices $s,\ldots,s+D-1$ modulo $N$, where
+\[
+ s=\begin{cases}-1& b=1\text{ and }d>0,\\0&\text{otherwise}.\end{cases}
+\]
+Call the cut endpoints in row $d$ inputs and those in row $d+1$ outputs. Label them by $i\bmod D$, so every label occurs once on each side. Walk backwards from any input until the preceding cut. This yields $D$ disjoint paths covering the two rows. The output label for input $j$ is $j-1\bmod D$, also for the first cut, whose predecessor is the last cut.
+
+\paragraph{Joining the rows.}
+Join each output $v_b(i,d+1)$ to $v_b(i,d+2)$, except for $b=1$, $d=0$, where we join
+\[
+                  v_1(i,1)\longrightarrow v_1(i-1,2).
+\]
+The ordinary join advances the second index, while the exceptional join decreases the first index and leaves the second at $i+1$. Both are one-bit moves. The output intervals map bijectively to the next input intervals, including the shift to $-1,\ldots,D-2$. At the last row they map bijectively modulo $D$. For $D=2$ the shifted join goes directly to this last row.
+
+Join each final vertex $v_b(i,D)$, $0\le i<D$, to $v_{1-b}(i,0)$. The suffixes of $C^b w_{i+D}$ and $C^{1-b}w_i$ agree because $u_{i+D}=\barw{u_i}$. Only their leading bits differ.
+
+\paragraph{Why there is a single cycle.}
+Each layer has $D/2$ rings. Counting one decrement per ring and one extra decrement in layer 1 gives the following return map on input labels.
+\[
+ j\ \xrightarrow{\ \text{layer }0\ }\ j-D/2\
+ \xrightarrow{\ \text{layer }1\ }\ j-D-1\equiv j-1\pmod D.
+\]
+The joins between layers preserve labels. Every passage to the next row is bijective on labels, so visiting all $D$ starting labels visits each segment of every ring and each final-row vertex exactly once. The return map is a single cycle. Omitting the shifted join and taking $s=0$ everywhere would give the identity and leave $D$ components.
+
+\newpage
+\section{Closing on actual words}
+
+\begin{lemma}
+Let an abelian group act by automorphisms on a graph. Suppose a cycle of orbits lifts to a walk $x_0,\ldots,x_t$ with $x_t=gx_0$. If $g$ lies in the subgroup generated by the stabilizers of $x_0,\ldots,x_{t-1}$, a closed lift exists.
+\end{lemma}
+\begin{proof}
+A lift exists whenever successive orbits admit an edge, by transporting a witnessing edge to the current representative. For $h$ fixing $x_i$, apply $h$ to the suffix from $x_i$ onwards. This preserves the edge entering $x_i$, all later edges and all orbits. Since the group is abelian, stabilizers at later indices are unchanged. Write $g^{-1}$ as a product of elements from the indicated stabilizers, grouping factors at each index and ordering by index. Applying the corresponding suffix changes returns the terminal vertex to $x_0$.
+\end{proof}
+
+The diagonal in layer 0 is fixed by $R$ and the diagonal in layer 1 by $RC$. These generate $G$, so the orbit cycle constructed above closes on actual representatives. This proves Theorem~\ref{thm}. For example, a closed listing for literal reversal at $n=6$ is
+\[
+\begin{array}{ccccc}
+000000&010000&010010&011010&011110\\
+011100&010100&110100&110000&110010\\
+110011&110111&100111&000111&010111\\
+010101&011101&011001&001001&000001
+\end{array}
+\]
+read across rows, including the return from $000001$ to $000000$.
+
+\section{A cyclic two-change variant}
+
+\begin{corollary}
+For every $n\ge3$ there is a cyclic listing of unlabeled neckties with each Hamming distance at most two. For $4\mid n$ this bound is optimal even for paths.
+\end{corollary}
+\begin{proof}
+The one-bit cycles already cover the admissible lengths at least five. At three use $010,000,001$ cyclically and at four use $0000,0001,0010,0011,0101,0110$.
+
+For $4\mid n$, $n\ge8$, put $q=m-2$, an even number at least two. Replace $B_q$ in the ring construction by the following path. Append both bits, always in order $0,1$, to each successive word of $B_{q-1}$. Inside each block one bit changes, and between blocks two bits change. The endpoints are still complements. Hence the two joins in the definition of $u_i$ change only the prefix, and the antipodal identity survives. All ring and row steps cost at most two flips, and each diagonal join still costs one. Apply the same closing argument in the graph joining distinct words at distance at most two. The parity obstruction proves optimality.
+\end{proof}
+
+\newpage
+\section{Formal scope and provenance}
+The accompanying Lean~4.26.0 development uses Boolean functions on $\mathrm{Fin}\ n$. For an arbitrary map $r$ satisfying $r(r(i))=i$, it proves the path and cycle criteria after decomposing the coordinate set into fixed points and disjoint pairs. The proof for literal reversal also checks the coordinate map directly. On the left half it reads indices in increasing order and on the right half in decreasing order. In the odd case it peels opposite ends. The transport identifies adjacency in both directions, intertwines both generators and maps entire lists, preserving unique coverage and the closing edge.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration in namespace \texttt{Literal}\\
+\midrule
+Arbitrary involution, paths & \texttt{classification}\\
+Arbitrary involution, cycles & \texttt{cyclicInvolution}\\
+Reversal, paths & \texttt{neckties}\\
+Reversal, cycles & \texttt{cyclicClassification}\\
+Reversal, at most two changes & \texttt{twoChanges}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean uses equivalent path extensions and a different placement of the shift in the ring argument. The positive and negative conclusions are checked independently of the numerical tests. The formal proof of Lemma~\ref{ordinary} uses the recursive representative predicate. The lexicographic description is the elementary comparison in Lemma~\ref{tip}.
+
+\paragraph{Independent checks.}
+A direct implementation built 69 one-bit cycles, covering every positive cyclic case up to length 15 and those with at most two fixed coordinates up to length 19. For each list the checker enumerated all binary words, reduced them under the two generators, and compared the resulting orbit set and its cardinality with the list. A separate exhaustive search on words verified the positive and negative cases through length four. In the ring construction a control with the shifted join removed recovered the predicted $D$ components for the tested one-bit instances. These computations are reproducibility checks. The proofs do not extrapolate from a finite range.
+
+\paragraph{Contributions and disclosure.}
+Shaurya Sareen directed the project, chose the problems and set the verification goals. The project used ChatGPT and Claude for substantial mathematical work, including constructions, proof searches, criticism, Lean code, testing, literature searches and drafting. The current AI-assisted revision developed the endpoint constructions, the cyclic classification and the literal-coordinate proofs. This preprint has not been peer reviewed. We make no assertion of priority.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Please cite the accompanying manuscript when referring to these results.
+title: One-bit Gray codes for unlabeled neckties
+authors:
+- family-names: Sareen
+  given-names: Shaurya
+  affiliation: Independent Researcher, New Delhi, India
+  orcid: https://orcid.org/0009-0007-6564-8050
+version: 0.2.1
+keywords:
+- combinatorial Gray codes
+- unlabeled neckties
+- reversal
+- hypercube
+- Lean 4
+preferred-citation:
+  type: unpublished
+  title: One-bit Gray codes for unlabeled neckties
+  authors:
+  - family-names: Sareen
+    given-names: Shaurya
+    affiliation: Independent Researcher, New Delhi, India
+    orcid: https://orcid.org/0009-0007-6564-8050
+  year: 2026
+  notes: Unrefereed preprint, 25 December 2026

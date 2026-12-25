@@ -1,0 +1,7 @@
+name = "neckties"
+version = "0.2.0"
+defaultTargets = ["Neckties"]
+
+[[lean_lib]]
+name = "Neckties"
+roots = ["Base", "Channels", "Classification", "Coordinates", "Cuts", "Cycles", "DoublePaths", "Even", "Finite", "Fixed", "Gap", "General", "Halves", "Index", "Involution", "Naming", "Neckties", "Normal", "Obstruction", "OddCube", "OddCycle", "OddTies", "Order", "Original", "Pairs", "Prime", "Rings", "Separation", "SmallCycles", "Span", "Square", "Suffix", "Surgery", "Tagged", "Tally", "Tour", "TwoChanges", "Wider"]

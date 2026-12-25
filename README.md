@@ -14,6 +14,14 @@ For every *n* ≥ 5, the construction visits every permutation exactly once in a
 
 The Lean theorem establishes the cycle and equal swap counts. The explicit count follows by summation. See the paper for the proof and the disclosure of substantial generative AI assistance in research, formalization, testing and writing.
 
+### [One-bit Gray codes for unlabeled neckties](06-Neckties/main.pdf)
+
+25 December 2026 · Version 0.2.1 · Unrefereed preprint
+
+Under reversal and complementation, one-bit paths exist exactly when the positive length is not divisible by four. Cycles additionally require length at least five. The paper extends the classification to arbitrary coordinate involutions.
+
+[Reproduction instructions and AI disclosure](06-Neckties/README.md) · [Lean proofs](06-Neckties/verification/lean) · [Verification report](06-Neckties/verification/REPORT.md)
+
 ## Reuse
 
 The manuscript, LaTeX sources and documentation are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean, Python and shell code uses the [MIT License](02-P62/LICENSE-MIT.txt).

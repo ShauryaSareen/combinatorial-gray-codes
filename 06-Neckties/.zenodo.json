@@ -1,0 +1,24 @@
+{
+  "title": "One-bit Gray codes for unlabeled neckties",
+  "creators": [
+    {
+      "name": "Sareen, Shaurya",
+      "affiliation": "Independent Researcher, New Delhi, India",
+      "orcid": "0009-0007-6564-8050"
+    }
+  ],
+  "description": "Binary words under reversal and complement admit a one-bit Gray path exactly at positive lengths not divisible by four. Cycles require in addition length at least five. Cyclic listings with at most two changes exist from length three. We classify one-bit paths and cycles for every coordinate involution. Lean 4 proofs use literal finite words. Shaurya Sareen directed the project. ChatGPT and Claude assisted substantially in construction, proof, formalization, testing and drafting. Unrefereed preprint.",
+  "keywords": [
+    "combinatorial Gray codes",
+    "unlabeled neckties",
+    "reversal",
+    "hypercube",
+    "Lean 4"
+  ],
+  "version": "0.2.1",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng"
+}

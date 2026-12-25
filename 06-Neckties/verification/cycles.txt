@@ -1,0 +1,10 @@
+n=1, m=0, f=1, exact path and cycle: (True, False)
+n=2, m=0, f=2, exact path and cycle: (True, False)
+n=2, m=1, f=0, exact path and cycle: (True, False)
+n=3, m=0, f=3, exact path and cycle: (True, True)
+n=3, m=1, f=1, exact path and cycle: (True, False)
+n=4, m=0, f=4, exact path and cycle: (True, True)
+n=4, m=1, f=2, exact path and cycle: (True, True)
+n=4, m=2, f=0, exact path and cycle: (False, False)
+Five-bit literal cycle: 00010 01010 01110 00110 00100 00000 00001 01001 01011 00011
+Verified 69 one-bit cycles. All positive cyclic cases through 15, plus f<=2 through 19.

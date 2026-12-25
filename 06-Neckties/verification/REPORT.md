@@ -1,0 +1,38 @@
+# Paper 06 · Verification and adversarial review
+
+25 December 2026 · private revision 0.2.0
+
+All main path and cycle statements in this revision have unconditional proofs under their stated parameters. This review combines a reconstruction of the mathematics, new Lean proofs, direct tests on words and a separate kernel replay. It is AI-assisted. It does not constitute human peer review.
+
+## What changed
+
+The original proof classified paths on nested pairs. Its cyclic one-bit result concerned only fixed-point-free involutions with odd half-length at least three. Its final two-change proof was stated on paper. The revision covers literal coordinates and determines exactly when a one-bit cycle exists, including the missing odd lengths and all fixed-coordinate cases. It also checks cyclic distance at most two for literal reversal.
+
+| Claim | Declaration | Actual scope |
+|---|---|---|
+| Path | Literal.neckties | All positive n. A list of distinct functions Fin n → Bool, one per orbit, with every consecutive pair differing in exactly one position, exists if and only if n mod 4 is nonzero. |
+| Cycle | Literal.cyclicClassification | Same action. Length of list at least three and an explicit last-to-first edge. Existence iff n ≥ 5 and n mod 4 is nonzero. |
+| Bounded changes | Literal.twoChanges | Every n ≥ 3. Consecutive words and endpoints are unequal and agree outside at most two named indices. The two indices may coincide. |
+| Arbitrary coordinate involution | Literal.classification and Literal.cyclicInvolution | Quantify over every r on Fin n satisfying r(r(i)) = i. The statement uses existence of a fixed point or n mod 4 = 2. With no fixed points n is twice the pair count. Cycles additionally need n ≥ 3, with the identity required at three. |
+
+The relation in Coordinates.lean lists the identity, reversal, complement and their composite. The involution acts simultaneously, so there are no independent swaps, translations, or prescribed canonical representatives. DD.Walk tests every consecutive pair via every possible list decomposition. Eight.Transversal has coverage and uniqueness on the listed set. Nodup separately prevents repeated copies of the same word. Cycles.lean converts inclusive inductive routes to explicit head and last elements. SmallCycles.lean proves the reverse direction. The three-orbit test prevents a singleton or a repeated edge from qualifying as a cycle.
+
+## Audit of the proof
+
+1. **Even obstruction.** An orbit under the four operations has constant weight parity when no coordinates are fixed. Signed Burnside averaging gives excess 2^(m−1) at even positive m. The Lean argument cancels the full cube by a flip and bounds the diagonal contribution from three distinct classes. It proves impossibility without any enumeration oracle or exact Burnside identity.
+2. **Coordinate dictionary.** The inverse of each list transport exists by the proved bijection. Each block split has disjoint exhaustive images and preserves both directions of a one-coordinate change. Normal.lean proves literal reversal swaps matched halves, or exchanges the outer pair and reverses the remaining interior. Naming.lean partitions any finite involution by repeatedly removing a fixed point or a pair and its mate. Involution.lean uses this partition, with no decomposition hypothesis in the final theorem.
+3. **Odd closure.** Using the two old antipodal endpoints would normalize the two boundary interiors to the same orbit. Instead the endpoint has zeros at the centre and just left of it. The seed 000, 010, 011, 111, 101, 001 and its recursion visit all ordinary representatives. The free path duplicates a shorter antipodal path in alternating order. The two paths meet through the last bit at two different interiors. OddCycle.lean proves the resulting cyclic traversal. At length three the orbit count is three and alternation rules out closure.
+4. **Two fixed bits.** The remaining ordinary reversal representatives split into two equal-outer-bit parts and two complementary paths with unequal outer bits. The base split of the three-cube uses six plus two vertices. Recursion extends each by two coordinates, interchanging the outer values in the second part. DoublePaths.lean verifies that the two sets partition the cube exactly. General.lean handles all larger fixed counts by reflection.
+5. **Paired rings.** The row at diameter D has half the cardinality of other rows. The D consecutive cuts select one label of each residue. The shift changes the return map by one. At D = 2 the shifted join directly hits the diameter row. The diagonal vertices allow closure on actual representatives. The Lean signed-cycle implementation uses a different join location and an explicit correction at a fixed fibre. It has the same closure and coverage contract. The paper's general stabilizer lemma is a separate argument. Only its special case is needed by the formal proof.
+6. **Two changes.** The even-dimensional replacement alternates the apex bit inside each pair of extensions and always starts each pair with zero. Block boundaries cost two moves. Wider.lean only needs a symmetric base step and complement automorphism. Accordingly Even.lean weakens the old input Good to its symmetry field where appropriate. Tagged.lean gives an independent general odd two-step construction. The four-bit seed is checked directly by kernel reduction in TwoChanges.lean. Square.lean uses distinctness at each step to exclude a two-flip return to the same word.
+
+## Evidence and trust boundary
+
+- The [fresh build log](../logs/clean.log) includes formal definitions and target signatures. The [axioms extract](../logs/axioms.txt) records only propext, Classical.choice and Quot.sound for the principal theorems. The script builds the complete module sequence in a blank directory with Lean 4.26.0 and errors on warnings. The [Lake transcript](../logs/lake.log) gives a separate build path.
+- Kernel.lean imports the compiled closure and replays its safe extensions into a fresh Std baseline. It rejects added axiom declarations and checks targets are newly present. Safe declarations replayed total 1,464 including 1,020 theorem declarations with auxiliaries. Generated unsafe compilation helpers are outside the proof kernel. This is Lean's own kernel on a new environment. A second kernel implementation has not been used.
+- [cycles.py](cycles.py) exhaustively searches raw representatives through four bits using no constructive assumption. It checks 69 cycles, enumerating every action type through 15 and f ≤ 2 through 19. During development a test generator incorrectly repeated a doubled traversal in the second layer of a path extension. Its endpoint assertion failed. The corrected generator traverses each layer in the required direction and passed the full range. See [results](cycles.txt).
+- [check.py](check.py) independently obtains closed lifts by adjacency-based dynamic programming, compares orbit counts and checks the shift-removed negative control. It also reproduces the earlier two-change construction, an alternative to the proof now used. See [results](results.txt). The mathematical theorems do not depend on either program.
+
+## Remaining obligations
+
+No open proof obligation for the five stated entry points. The kernel does not certify every incidental display or the entire expository route. The description of ordinary representatives as lexicographically least is proved by outer-pair comparison in the paper. Lean uses the equivalent recursive predicate. Historical priority and external refereeing remain unconfirmed. The bracelet branch of P19 adds rotations and remains outside this theorem.

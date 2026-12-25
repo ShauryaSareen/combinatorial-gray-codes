@@ -1,0 +1,1 @@
+Lean kernel replay passed. 1464 declarations above Std, including 1020 theorem declarations (including auxiliaries).

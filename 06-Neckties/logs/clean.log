@@ -1,0 +1,173 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Base
+Order
+Cuts
+Gap
+Original
+Finite
+Prime
+Separation
+Surgery
+Span
+OddCube
+OddTies
+Fixed
+Channels
+Rings
+Tour
+Pairs
+Suffix
+Halves
+Index
+Even
+Tally
+Obstruction
+Classification
+Coordinates
+Normal
+Cycles
+Naming
+Involution
+OddCycle
+SmallCycles
+DoublePaths
+General
+Square
+Tagged
+Wider
+TwoChanges
+Neckties
+def Eight.Code : (q : Eight.Cube) → List q.W → Prop :=
+fun q l => l.Nodup ∧ DD.Walk q.step l ∧ Eight.Transversal (fun x => x ∈ l) (Eight.RC q)
+def Eight.RC : (q : Eight.Cube) → q.W → q.W → Prop :=
+fun q x y => Eight.R q x y ∨ q.neg x = y ∨ q.neg (q.rev x) = y
+def Eight.BitStep : {A : Type} → (A → A → Prop) → Bool × A → Bool × A → Prop :=
+fun {A} E a b => a.fst ≠ b.fst ∧ a.snd = b.snd ∨ a.fst = b.fst ∧ E a.snd b.snd
+def Eight.Transversal : {A : Type} → (A → Prop) → (A → A → Prop) → Prop :=
+fun {A} S rel => (∀ (x : A), ∃ y, S y ∧ rel x y) ∧ ∀ (x y : A), S x → S y → rel x y → x = y
+def Eight.Ring.Pair.move : Nat → Eight.Ring.Pair → Eight.Ring.Pair → Prop :=
+fun D x y => Eight.Ring.basic D x y ∨ Eight.Ring.basic D x y.swap
+def Eight.Ring.basic : Nat → Eight.Ring.Pair → Eight.Ring.Pair → Prop :=
+fun D x y =>
+  x.sign = y.sign ∧ (x.i = y.i ∧ Eight.Ring.near D x.j y.j ∨ x.j = y.j ∧ Eight.Ring.near D x.i y.i) ∨
+    x.sign ≠ y.sign ∧ x.i = y.i ∧ (x.j + D = y.j ∨ y.j + D = x.j)
+def Eight.Ring.ok : Nat → Eight.Ring.V → Prop :=
+fun D v => v.snd.fst < D ∧ v.snd.snd < 2 * D ∨ v.snd.fst = D ∧ v.snd.snd < D
+def Eight.Ring.key : Nat → Eight.Ring.V → Eight.Ring.Pair :=
+fun D v => { sign := v.fst, i := v.snd.snd, j := Eight.Ring.other D v.snd.snd v.snd.fst }
+Eight.oddNeckties (k : Nat) : ∃ l, Eight.Code (Eight.cube k) l
+Eight.withFixed (k n : Nat) : ∃ l, Eight.Code (Eight.extra k n) l
+Eight.Ring.signedCycle (D : Nat) (pos : 0 < D) (ev : D % 2 = 0) :
+  ∃ l v,
+    l.Nodup ∧
+      (∀ (x : Eight.Ring.V), x ∈ l ↔ Eight.Ring.ok D x) ∧
+        DD.Route (Eight.Ring.travel D) (Eight.Ring.row false 0 0) l v ∧ Eight.Ring.travel D v (Eight.Ring.row false 0 0)
+Eight.Ring.covers {D : Nat} (p : Eight.Ring.Pair) (h : Eight.Ring.Pair.valid D p) :
+  ∃ v, Eight.Ring.ok D v ∧ (Eight.Ring.key D v).same p
+Eight.Ring.inj {D : Nat} {v w : Eight.Ring.V} (f : Eight.Ring.ok D v) (g : Eight.Ring.ok D w)
+  (e : (Eight.Ring.key D v).same (Eight.Ring.key D w)) : v = w
+'Eight.oddNeckties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.withFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Ring.signedCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Ring.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Ring.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Ring.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Ring.oneBitLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Bundle.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Eight.Halves.Chart.Cycle : {W : Type} → (W → W → Prop) → (W → W) → Prop :=
+fun {W} T N =>
+  ∃ s u v,
+    s.Nodup ∧
+      Eight.Transversal (fun x => x ∈ s) (Eight.Halves.equiv N) ∧
+        DD.Route (Eight.Halves.edge T) u s v ∧ Eight.Halves.edge T v u
+def Eight.Halves.edge : {W : Type} → (W → W → Prop) → W × W → W × W → Prop :=
+fun {W} T x y => x.fst = y.fst ∧ T x.snd y.snd ∨ x.snd = y.snd ∧ T x.fst y.fst
+def Eight.Halves.equiv : {W : Type} → (W → W) → W × W → W × W → Prop :=
+fun {W} N x y => x = y ∨ x.swap = y ∨ Eight.Halves.neg N x = y ∨ (Eight.Halves.neg N x).swap = y
+Eight.Halves.evenNeckties (k : Nat) :
+  Eight.Halves.Chart.Cycle (Eight.BitStep (Eight.BitStep (Eight.cube k).step))
+    (Eight.Halves.more (Eight.Halves.more (Eight.cube k).neg))
+'Eight.Halves.evenNeckties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.Lift.closed' depends on axioms: [propext]
+def Eight.Instance.path : Eight.Instance → Prop :=
+fun q => ∃ s, s.Nodup ∧ DD.Walk q.edge s ∧ Eight.Transversal (fun x => x ∈ s) q.rel
+def Eight.Instance.cyclic : Eight.Instance → Prop :=
+fun q => ∃ s u v, s.Nodup ∧ Eight.Transversal (fun x => x ∈ s) q.rel ∧ DD.Route q.edge u s v ∧ q.edge v u
+def Eight.problem : Nat → Nat → Eight.Instance :=
+fun m x =>
+  match x with
+  | 0 => Eight.paired m
+  | f.succ =>
+    have q := Eight.extra m f;
+    { W := q.W, edge := q.step, rel := Eight.RC q }
+def Eight.paired : Nat → Eight.Instance :=
+fun x =>
+  match x with
+  | 0 => Eight.pairModel (fun x x_1 => False) id
+  | 1 => Eight.pairModel (fun a b => a ≠ b) fun x => !x
+  | m.succ.succ =>
+    have q := Eight.cube (m / 2);
+    if m % 2 = 0 then Eight.pairModel (Eight.BitStep q.step) (Eight.Halves.more q.neg)
+    else Eight.pairModel (Eight.BitStep (Eight.BitStep q.step)) (Eight.Halves.more (Eight.Halves.more q.neg))
+Eight.classification (m f : Nat) (pos : 0 < 2 * m + f) : (Eight.problem m f).path ↔ 0 < f ∨ m % 2 = 1
+Eight.neckties (n : Nat) (pos : 0 < n) : (Eight.problem (n / 2) (n % 2)).path ↔ n % 4 ≠ 0
+Eight.cyclicNeckties (n : Nat) (big : 6 ≤ n) (rem : n % 4 = 2) : (Eight.problem (n / 2) (n % 2)).cyclic
+'Eight.Halves.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.neckties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.cyclicNeckties' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Fin.rev : {n : Nat} → Fin n → Fin n :=
+fun {n} i => ⟨n - (↑i + 1), ⋯⟩
+def DD.Walk : {α : Type} → (α → α → Prop) → List α → Prop :=
+fun {α} E L => ∀ (a b : α) (u v : List α), L = u ++ a :: b :: v → E a b
+def Literal.inv : {I : Type} → Literal.Bits I → Literal.Bits I :=
+fun {I} x i => !x i
+def Literal.orbit : {I : Type} → (I → I) → Literal.Bits I → Literal.Bits I → Prop :=
+fun {I} r x y => x = y ∨ x ∘ r = y ∨ Literal.inv x = y ∨ Literal.inv (x ∘ r) = y
+def Literal.one : {I : Type} → Literal.Bits I → Literal.Bits I → Prop :=
+fun {I} x y => ∃ i, x i ≠ y i ∧ ∀ (j : I), j ≠ i → x j = y j
+def Literal.two : {I : Type} → Literal.Bits I → Literal.Bits I → Prop :=
+fun {I} x y => x ≠ y ∧ ∃ i j, ∀ (k : I), k ≠ i → k ≠ j → x k = y k
+def Literal.model : {I : Type} → (I → I) → Eight.Instance :=
+fun {I} r => { W := Literal.Bits I, edge := Literal.one, rel := Literal.orbit r }
+def Literal.Cycle : (n : Nat) → (Literal.Bits (Fin n) → Literal.Bits (Fin n) → Prop) → Prop :=
+fun n E =>
+  ∃ s,
+    3 ≤ s.length ∧
+      s.Nodup ∧
+        Eight.Transversal (fun x => x ∈ s) (Literal.orbit Fin.rev) ∧
+          ∃ u v, s.head? = some u ∧ s.getLast? = some v ∧ DD.Walk E s ∧ E v u
+def Literal.fullCycle : Eight.Instance → Prop :=
+fun q => ∃ s u v, 3 ≤ s.length ∧ s.Nodup ∧ Eight.Transversal (fun x => x ∈ s) q.rel ∧ DD.Route q.edge u s v ∧ q.edge v u
+Literal.neckties (n : Nat) (pos : 0 < n) :
+  (∃ s, s.Nodup ∧ DD.Walk Literal.one s ∧ Eight.Transversal (fun x => x ∈ s) (Literal.orbit Fin.rev)) ↔ n % 4 ≠ 0
+'Literal.neckties' depends on axioms: [propext, Classical.choice, Quot.sound]
+Literal.cyclicClassification (n : Nat) (pos : 0 < n) : Literal.Cycle n Literal.one ↔ 5 ≤ n ∧ n % 4 ≠ 0
+'Literal.cyclicClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Literal.twoChanges (n : Nat) (big : 3 ≤ n) : Literal.Cycle n Literal.two
+'Literal.twoChanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Literal.classification (n : Nat) (pos : 0 < n) (r : Fin n → Fin n) (h : ∀ (i : Fin n), r (r i) = i) :
+  (Literal.model r).path ↔ (∃ i, r i = i) ∨ n % 4 = 2
+'Literal.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Literal.cyclicInvolution (n : Nat) (pos : 0 < n) (r : Fin n → Fin n) (h : ∀ (i : Fin n), r (r i) = i) :
+  Literal.fullCycle (Literal.model r) ↔ 3 ≤ n ∧ (n = 3 → r = id) ∧ ((∃ i, r i = i) ∨ n % 4 = 2)
+'Literal.cyclicInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Literal.transport (n : Nat) (pos : 0 < n) : Nonempty (Literal.Iso (Literal.strings n) (Eight.problem (n / 2) (n % 2)))
+'Literal.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Literal.straight (k : Nat) :
+  Eight.Span (Eight.cube (k + 1)).step (fun z => (Eight.cube (k + 1)).mid z = false) (Eight.cube (k + 1)).zero
+    (Literal.embed k false (Eight.cube k).ones)
+'Literal.straight' depends on axioms: [propext, Quot.sound]
+Literal.turn (k : Nat) :
+  Eight.Span (Eight.cube (k + 1)).step (Eight.cube (k + 1)).ordinary (Eight.cube (k + 1)).zero
+    (Literal.embed k false (Eight.cube k).ones)
+'Literal.turn' depends on axioms: [propext, Quot.sound]
+Literal.divide (k : Nat) : Literal.Split (Eight.cube (k + 1)) (Literal.tip k) (Literal.alt k)
+'Literal.divide' depends on axioms: [propext, Quot.sound]
+Literal.oddClosed (k : Nat) : (Literal.strings (2 * (k + 2) + 1)).cyclic
+'Literal.oddClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Literal.evenWide (k : Nat) : (Literal.sq (Literal.strings (2 * (2 * k + 1 + 1 + 1 + 1)))).cyclic
+'Literal.evenWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Literal.oddWide (k : Nat) : (Literal.sq (Literal.strings (2 * (k + 1) + 1))).cyclic
+'Literal.oddWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean kernel replay passed. 1464 declarations above Std, including 1020 theorem declarations (including auxiliaries).
