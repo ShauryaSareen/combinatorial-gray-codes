@@ -1,0 +1,9 @@
+*.aux
+*.blg
+*.out
+*.toc
+*.olean
+__pycache__/
+02-P62/actual.txt
+02-P62/main.log
+02-P62/main.pdf
