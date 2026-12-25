@@ -1,0 +1,26 @@
+\section{Two necklace problems}
+A necklace is a rotation class of words in $[b]_0^n$, where
+$[b]_0=\{0,\ldots,b-1\}$. A \emph{unit step} changes one digit by $+1$ or $-1$, without wraparound. A listing visits each class exactly once. A cycle has at least three classes. For a path we require actual successive words at unit distance. For a cycle we require a unit step from the last word to a rotation of the first. Equivalently, we ask for a Hamilton cycle in the graph of classes. Indeed, rotate both witnesses to each edge so that the first agrees with the current representative. At closure this procedure may rotate the initial word. We keep track of that rotation.
+
+\begin{thm}[All necklaces]\label{mainthm}
+For $n\ge1$ and $b\ge2$, there is a unit-step path through the necklaces exactly when $n$ is odd or $(n,b)=(2,2)$. The path may run from $0^n$ to $(b-1)^n$, increasing at every step incident to a constant.
+\end{thm}
+The two extreme constants must be the ends since each has just one neighbour. The intermediate constants impose an additional condition that will be useful in induction. For example, at $n=b=3$ the list
+\[
+000,\ 100,\ 200,\ 201,\ 202,\ 102,\ 101,\ 111,\ 211,\ 212,\ 222
+\]
+passes through $111$ by two increases. The two circular orders on three different digits both occur.
+
+Let $n=2m+1\ge5$. Write $G_r$ for the graph on binary necklaces of weights $r,\ldots,n-r$ with one-bit edges. For $p\ge0$, $q\ge1$ partition the alphabet $[p+q+2]_0$ at $p+1$. Write $G_r^{p,q}$ for the unit-step graph on classes with between $r$ and $n-r$ digits above $p$, inclusive. The statistic here counts positions, irrespective of the sizes of the digits they contain.
+
+\begin{thm}[Three widest bands]\label{bands}
+Suppose $1\le r\le\min(3,m)$. Then $G_r$ has a Hamilton cycle. If $q$ is odd and $p$ is zero or odd, so does $G_r^{p,q}$. In particular every alphabet size $b\ge3$ is covered by counting digits at least $1$ for odd $b$ and at least $2$ for even $b$.
+\end{thm}
+
+\paragraph{Relation to earlier work.}
+M\"utze \cite[Sec.~3.17]{mutze} describes the odd-length question for every alphabet size as a conjecture of Savage \cite{savage}. The binary even-length obstruction is discussed there with reference to Wang and Savage \cite{ws}. We keep the two-letter length-two exception explicit. The binary question is also Conjecture~7.3 in \cite{kprw}. Weston and Vajnovszki \cite{wv} give listings with at most three changed positions. Degni and Drisko \cite{dd} proposed a reflected order with specific exceptions. We credit the adjacency arguments in \cite{spark,em}, including the prime case in \cite{em}, which supersedes the conditional development \cite{prime}. The distinction at composite lengths matters. At length nine the consecutive words $100100100$ and $101101101$ have weights differing by three. A rotation cannot turn this jump into a flip. We repair the exceptional jumps and retain control at periodic classes.
+
+Dzoba \cite[Conj.~3]{dzoba} asks for a cycle in every $G_r$, with half-width $\ell=m+1-r$. His paper gives the pivot idea used here and reports checks through $n=19$. The middle case $r=m$ is known \cite{mmm}. See also the use of alternating switches in \cite{mmm,gmm} and the symmetry perspective in \cite{compression}. We prove the three widest admissible bands. The remaining exact range $4\le r<m$ is open here. The companion article \cite{comp04} treats prescribed rotations, deletions and asymptotic results. No large-order theorem or unquantified cutoff is used in our proofs.
+
+\paragraph{Guide to the proofs.}
+Sections~\ref{fibres} and \ref{lift} reduce the first theorem to a strengthened binary path, proved in Sections~\ref{start}--\ref{execute}. We then prove a lifting theorem that preserves the closing rotation of a cycle. The last part constructs the binary band cycles and verifies the local condition needed for lifting. The longer checks of word families in the band argument are computer-assisted. We specify their inputs and conclusions and supply the Lean sources, including the five small third-band certificates.

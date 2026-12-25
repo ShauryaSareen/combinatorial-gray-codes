@@ -1,0 +1,110 @@
+\section{The original order and its exceptional pairs}\label{start}
+Take $0,1$ at length one. For the rest of the binary proof let $n\ge3$ be odd. Write $u\prec v$ when the string of running parities of $u$ is lexicographically \emph{larger} than that of $v$ at equal length. This is reverse binary reflected Gray order. An odd common prefix reverses a comparison and an even one preserves it, where parity always counts ones. Call a word \emph{canonical} if it comes first among its rotations, and \emph{primitive} if it is no proper power. Denote a final-bit toggle by $\barw A$. Positions are one-based unless a shift is specified.
+
+List the canonical words in this order, moving $0^n$ from last to first. The second word is $10^{n-1}$, with running parities all one. The last is $1^n$, since every nonconstant canonical word begins with $10$.
+\begin{prop}[Adjacency input]\label{input}
+Consecutive entries in this list differ by one bit except precisely for the pairs
+\[
+ A^k,\ B^k,\qquad B=\barw A,\quad n=dk,\quad d,k\ge3,
+\]
+one for each odd primitive canonical root $A$ of length $d$. Here $B$ is even, primitive and canonical.
+\end{prop}
+We give the needed odd-length argument in Appendix~\ref{adj}, following the adjacency and boundary ideas in \cite{dd,spark,em}. Each exception has weight difference $k$. In the unfiltered length-$d$ order, $A,B$ are consecutive since their final running parities are 1 and 0. Unless $A=10^{d-1}$, let $C$ be the immediately preceding canonical word of length $d$. Every exception ends at an even word. Thus $C$ is even, differs from $A$ in exactly one position, and $C\prec A\prec B$. The edit from $C$ to $A$ cannot be last. We call this the regular case, and $A=10^{d-1}$ the special case.
+
+\subsection{A gap at a block boundary}
+The following comparison adapts the boundary argument of \cite[Lemma~2]{spark}, allowing $C$ to be periodic. See also \cite[Sec.~10]{em}.
+\lead{Boundary lemma.} If $C\ltg D\ltg A$, some length-$d$ window of $DC$ precedes $C$.
+
+\lead{Proof.} Assume every such window is at least $C$ in our order. As $C,A$ are consecutive canonical words, the earliest rotation of $D$ is at most $C$. Split $D=xy$ with $yx\leg C$ this rotation. Both parts are nonempty. Write $C=tw$ with $|t|=|x|$. Then
+\[
+        yx\leg C\leg yt,\qquad C=yz,\qquad t\leg x.
+\]
+The middle identity follows from the common prefix $y$. The last inequality follows by comparing the length-$|x|$ prefixes in $C\ltg D$.
+
+If $t\ltg x$, the displayed comparison forces $y$ odd. If $t=x$, then $C=yt=tw$. By canonicity $C\leg wt$, and equality would give $w=y$ and $D=C$. Hence $y\ltg w$. As $tw\ltg ty$, $t$ is odd and $y$ is odd by evenness of $C$. Thus in both cases
+\[
+                         t\leg z\leg x .
+\]
+Let $V$ be the prefix of $A$ of length $|x|$. Then $x\leg V$.
+
+If the edit from $C$ to $A$ lies in $z$, write $A=yz'$. We have $z'\ltg z\leg V$ by oddness of $y$. Rotating $A$ to start at $z'$ contradicts its canonicity.
+
+Otherwise $A=y'z$ with $y\ltg y'$. The rotation $zy'$ precedes $A$ if $z\ltg V$. In the remaining case $z=x=V$, and $z$ is odd. Write $A=zs$. The inequality $D=zy\ltg zs$ gives $s\ltg y\ltg y'$. Again $zy'\ltg zs$. This contradiction proves the lemma.\done
+
+\subsection{Consequence for suffixes}
+If a canonical word starts with $C$ and ends with a block $D\ltg A$, then $D=C$. Indeed a smaller $D$ than $C$ wins by rotation, while the lemma rules out a strict intermediate value. If the second block is $A$ or $B$, a final $C$ is impossible too. The rotation starting at it begins with $CC$, which precedes $CA$ and $CB$ since $C$ is even.
+
+\lead{Why this variant matters.} The primitive predecessor case alone does not suffice when $d$ is composite. For example, at $d=9$ the predecessor $C=101101101$ of $A=101101111$ has period three. The equality case in the proof above is what allows the argument to use the actual predecessor even here.
+
+\section{Two places to cut the list}
+Fix $A,d,k$ as in Proposition~\ref{input}. Write $T=10^{d-3}10$ for the special case $A=10^{d-1}$, and put $F=CA$ in the regular case and $F=AT$ in the special case. In either case $F$ is odd.
+
+\lead{Regular auxiliary words.} A string of $k$ blocks beginning with $C$ and continuing with arbitrary $A,B$ blocks is canonical.
+
+\lead{Proof.} A length-$d$ window inside the $A,B$ part is a rotation of its starting block because $A,B$ share their first $d-1$ bits. A window starting inside $C$ is a rotation of $C$ or $A$ since the next block agrees with $A$ on its first $d-1$ positions. The seam $A|C$ behaves likewise. At $B|C$ a shift $i$, $0<i<d$, produces a rotation of $B$ if the edit position $h$ from $C$ to $A$ satisfies $i\le h$ (zero-based), and a rotation by $i$ of $\barw C$ otherwise.
+
+Write $C=E^r$ with $E$ primitive even of length $e$. The edit lies in the last copy. Otherwise rotating $A$ to shift its edit one copy later gives a word closer to $C$ on the earlier side of $A$, contrary to canonicity of $A$ (the copies of $E$ have even parity). For $i>h$ the first $e$ bits at this seam form a nontrivial rotation of $\barw E$, since the window starts strictly inside the last copy. Now $\barw E$ is primitive canonical by the toggle argument in Appendix~\ref{adj}, and its nontrivial rotations follow $E$, since $\barw E,E$ are raw neighbors and their weights differ.
+
+Thus no window precedes $C$. At the seam $A|C$, a rotation of $C$ can arise only at a shift $i>h$. Such a shift lies strictly inside the final copy of $E$, so cannot fix $C$. Equality away from the start is possible only at a shift inside $C$ fixing $C$. The next window then starts strictly inside the second block, a nontrivial rotation of that block. It follows the second block by primitivity. This settles the tie.\done
+
+\lead{Special case.} The words $AT$ followed by $k-2$ blocks from $A,B$, and $A\barw T A$ for $k=3$, are canonical. A length-$d$ start matching the earliest nonzero word $A$ must be an aligned $A$, by the lengths of zero runs. A competing aligned $A$ is followed by $A$ or $B$, both earlier than $T,\barw T$. The odd initial $A$ reverses that comparison.
+
+\lead{Terminal words.} Both $AB^{k-1}$ and $AB^{k-2}A$ are canonical. Internal shifts give nontrivial rotations of $A,B$. In the second word the competing aligned $A$ is followed by $A$ rather than $B$, so loses. These two words differ at the final bit and are consecutive in that order.
+
+\section{Cut and rejoin}
+Consider a cyclically indexed list of pairs $(U_i,V_i)$. Delete each undirected pair and insert the link from $V_i$ to $U_{i+1}$, wrapping the index at the end. Use $m=k-4$ if $k\ge5$ and $m=0$ if $k=3$.
+
+\lead{Auxiliary pairs.} Set $U_0=FA^{k-2}$. Obtain $V_0$ by toggling bit $(k-1)d$ of $U_0$ (one-based), the end of the penultimate block. For $k=3$ this gives $CBA$ or $A\barw T A$. For $k\ge5$ it gives $FA^{k-4}BA$. For $1\le i\le m$ put
+\[
+ P_i=FA^{k-4-i}B^{i+1},\qquad
+ (U_i,V_i)=
+ \begin{cases}
+ (P_i A,P_i B)& i\text{ odd},\\
+ (P_i B,P_i A)& i\text{ even}.
+ \end{cases}
+\]
+The words are canonical by the preceding section. Pair zero occurs in order $U_0,V_0$. Its differing bit changes the prefix parity from odd to even. An intermediate word would have to share one of the two prefixes through that bit, and in either case end with a block preceding $A$. This is impossible by the suffix consequence of the boundary lemma or by minimality of the special $A$ among nonzero blocks (zero is last). Each other pair occurs as $V_i,U_i$ by the raw last-bit rule.
+
+\lead{Terminal pairs.} Use $(U_{m+1},V_{m+1})=(AB^{k-2}A,AB^{k-1})$ and $(U_{m+2},V_{m+2})=(B^k,A^k)$. Both occur in $V,U$ order. The last pair is the bad step. The words of the listed cuts are distinct. Within the auxiliary group, the number of initial $A$ blocks after $F$ separates the positive indices. Even $V_0$ has more such blocks than any positive index, and for $k=3$ there is only pair zero. The auxiliary group precedes both terminal pairs, which are distinct by their block patterns. All new links are one-bit links modulo rotation. One closes from $A^k$ to $U_0$. Passing from $V_i$ to $U_{i+1}$ for $i<m$ changes one $A$ to $B$. For $k\ge5$, $V_m=FB^{k-2}$ differs by one bit from $AAB^{k-2}$, a rotation of $U_{m+1}$. For $k=3$, compare $CBA$ or $A\barw T A$ with $ABA$. Finally $AB^{k-1}$ leads to $B^k$.
+
+\lead{Connectivity.} For $k\ge5$ the pair indices in the original list occur in order
+\[
+ m,m-2,\ldots,1,\ 0,\ 2,4,\ldots,m-1,\ m+1,m+2 .
+\]
+This follows by comparing the initial runs of $A$ after the odd prefix $F$. The auxiliary part precedes the terminal part by its first block $C$, or by $T$ after the odd $A$. In the next display contract every intervening uncut interval to one edge. The new traversal is
+\[
+ V_m,U_{m+1},V_{m+2},U_0,U_1,V_0,\quad
+ \big(V_{2j},U_{2j+1},V_{2j-1},U_{2j}\big)_{j=1}^{(m-1)/2},\quad
+ V_{m+1},U_{m+2}.
+\]
+Here the two displayed groups skip empty ranges. For $k=3$ the order is $0,1,2$ and the traversal is $U_0,V_2,U_1,V_0,V_1,U_2$. Each trace alternates new and uncut links, visiting every cut endpoint once. The interval between the two groups stays forward, from $V_0$ to $V_1$ for $k=3$, or the last auxiliary endpoint to $V_{m+1}$ otherwise. This last detail is essential.
+
+\lead{Example at nine.} In three-bit blocks the auxiliary pair is $100\,110\,100$ and $100\,111\,100$. Remove $100\,101\,100$ and $100\,100\,100$ from their old position and reinsert them, in reverse order, between the two auxiliary words. Their former neighbors $100\,101\,101$ and $101\,101\,101$ now differ in one bit.
+
+\section{Why the repairs coexist}
+Call the two inclusive intervals from first to last auxiliary endpoint and from first to last terminal endpoint the two \emph{supports} of a repair. The traversal preserves the order of all words outside those two supports and all edges with both ends outside. For a fixed $d$, distinct repairs have disjoint supports. Indeed, if the next odd root has predecessor $B$, its regular auxiliary words start with $B$ followed by a block later than $B$. Thus they follow $B^k$ since $B$ is even. If its predecessor is later than $B$, the first block alone separates the supports.
+
+\lead{Separation lemma.} No cut endpoint with root length $d$ lies in a support of a repair with root length $D>d$.
+
+\lead{Proof.} Denote the larger root by $H$, and $\barw H$ by $J$. Any canonical word in the larger terminal interval $[HJ^{n/D-1},J^{n/D}]$ consists of $H,J$ blocks. The last endpoint is clear. Before it the first block must be $H$ by the jump $H^{n/D},J^{n/D}$ and the common prefix. No aligned block can precede $H$. If the first block outside $\{H,J\}$ follows $H$ and some number of $J$'s, it must follow $J$ in the order. Rotation to that $H$ then precedes the left endpoint by odd prefix parity, impossible.
+
+To see the restart explicitly, let $W$ lie between the terminal endpoints. At an aligned $H$, the rotation there is no earlier than $W$, hence no earlier than $HJ^{n/D-1}$. Removing the odd $H$ makes the remaining aligned suffix no later than the corresponding run of $J$'s. Each initial $J$ is even, so this bound persists until the next $H$.
+
+All words of a regular larger auxiliary support with exponent at least five share first blocks $C_D,H$ and the first $D-1$ bits of $H$ in the third block. For exponent three the support is just the two consecutive words $C_DHH,C_DJH$. Thus in both regular and terminal supports the second $D$-block is primitive, begins with 1, and agrees with the third in the first $D-1$ positions. A special larger auxiliary support starts with $10^{D-1}$ and is excluded since each smaller endpoint has a 1 at position $d+1$.
+
+Now take a smaller endpoint. After its first block every block is $A$ or $B$, apart from a possible second block $T$ in the special case. Here $n/d>3$. If $d<D<2d$ and $T$ occurs, position $D+1$ is zero since its index in $T$ is odd and greater than one. This rules out that case since the second large block starts in 1. Otherwise the range beginning at $D+1$ lies entirely in ordinary $A,B$ blocks.
+
+In particular the only variable position in any ordinary small block is its last bit. We use this twice.
+
+If $d\nmid D$, compare positions $D+1$ through $2D-1$ with their translates by $D$. These exhaust the residues modulo $d$ since $D-1\ge d$. Except for arrows incident to residue 0, the letters of $A$ are equal along every arrow $i\mapsto i+D$ modulo $d$. The cycles of addition by $D$ are the residue classes modulo $\gcd(d,D)$. Removing 0 leaves its cycle connected as a path. Choosing the last bit to match that path makes one of $A,B$ periodic with period $\gcd(d,D)<d$, impossible.
+
+If $D=qd$, then $q\ge3$. Beyond the first two small blocks all endpoints have form $A^*B^*$, with at most one final $A$ appended. The primitive second large block must be mixed, hence starts with $A$ and ends with $B$. The third must then start with $A$ before its last small block, a contradiction.\done
+
+\section{Executing the repairs}\label{execute}
+\lead{Proof of Theorem~\ref{binary}.} Process repairs by decreasing root length. At each step, every endpoint of every pending cut has stayed outside the two supports of every earlier repair by the separation lemma and the fixed-length observation. More precisely, the order of all still-pending endpoints is unchanged and their paired edges are intact. This holds initially. The trace above only needs that order, so it still applies, treating each interposed path as a single edge. Its two supports contain no other pending endpoints by the unchanged order. This proves the invariant inductively, even when a previously moved path now lies between two cuts.
+
+The initial list can be treated as an abstract path with some invalid edges marked. Each repair deletes exactly one such marked edge and otherwise replaces valid edges by valid ones. The constants are outside the cuts, the order still spans each orbit once, and no bad edge remains. Lifting successive representatives proves the path assertion.
+
+\lead{The support condition.} A singleton occurs immediately after the zero word, so it cannot leave by a deletion. For at least two ones on a single stabilizer orbit, their positions form a coset of the stabilizer. Its order $k$ divides $n$ and the support is proper, so $k$ and $d=n/k$ are both odd and greater than one. Thus the canonical word is $A^k$ with $A=10^{d-1}$ and $d,k\ge3$ odd. Its incoming edge in the original list changes one bit because every exceptional edge ends at an even word. Deleting a one would create a circular gap of $2d-1$ zeros. A rotation beginning just before that gap has $2d$ initial running ones. Its canonical representative therefore precedes $U_0=ATA^{k-2}$, which has only $d$ initial running ones. But $U_0$ itself precedes $A^k$ since $T$ follows $A$ after removal of the odd common prefix. A deletion neighbour cannot be the immediate predecessor. Thus that predecessor has weight $k+1$.
+
+The repair joins $A^k$ to $U_0$, also of weight $k+1$. No other repair cuts at $A^k$ by separation of the endpoints. Reversing a subpath leaves the unordered pair of neighbours at each of its interior vertices unchanged. Hence the two final neighbours both have weight $k+1$. Each lifted step is a single flip, which proves both asserted properties.\done

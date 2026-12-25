@@ -1,0 +1,94 @@
+\begin{thebibliography}{10}
+
+\bibitem{dd}
+Christopher Degni and Arthur~A. Drisko.
+\newblock {Gray}-ordered binary necklaces.
+\newblock {\em Electronic Journal of Combinatorics}, 14(1):R7, 2007.
+\newblock \href{https://doi.org/10.37236/926}{doi:10.37236/926}.
+
+\bibitem{dzoba}
+Chris Dzoba.
+\newblock Optimal single-track {Gray} codes from {Gray}-ordered necklaces,
+  2026.
+\newblock \href{https://arxiv.org/abs/2610.24758}{arXiv:2610.24758}, 17
+  October.
+
+\bibitem{em}
+{emzeay}.
+\newblock The {Degni--Drisko} conjecture, 2026.
+\newblock
+  \href{https://github.com/emzeay/degni-drisko-conjecture/tree/552531811e549974f0018d9048b37df5209f8b1c}{GitHub,
+  commit 5525318}, 5 December.
+
+\bibitem{prime}
+{emzeay}.
+\newblock The {Degni--Drisko} conjecture at odd prime lengths, 2026.
+\newblock
+  \href{https://github.com/emzeay/degni-drisko-odd-primes/tree/14e31e73e5eefebb114bb4e331f88aba80032698}{GitHub,
+  commit 14e31e7}, 25 November.
+
+\bibitem{compression}
+Petr Gregor, Arturo Merino, and Torsten M\"utze.
+\newblock The {Hamilton} compression of highly symmetric graphs, 2022.
+\newblock \href{https://arxiv.org/abs/2205.08126}{arXiv:2205.08126}.
+
+\bibitem{gmm}
+Petr Gregor, Ond\v{r}ej Mi\v{c}ka, and Torsten M\"utze.
+\newblock On the central levels problem.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 160:163--205, 2023.
+\newblock
+  \href{https://doi.org/10.1016/j.jctb.2022.12.008}{doi:10.1016/j.jctb.2022.12.008}.
+
+\bibitem{kprw}
+Juhani Karhum{\"a}ki, Svetlana Puzynina, Micha{\"e}l Rao, and Markus~A.
+  Whiteland.
+\newblock On cardinalities of {$k$}-abelian equivalence classes, 2016.
+\newblock \href{https://arxiv.org/abs/1605.03319}{arXiv:1605.03319}, Conjecture
+  7.3.
+
+\bibitem{mmm}
+Arturo Merino, Ond\v{r}ej Mi\v{c}ka, and Torsten M\"utze.
+\newblock On a combinatorial generation problem of {Knuth}.
+\newblock \href{https://arxiv.org/abs/2007.07164}{arXiv:2007.07164v4}, 2021.
+
+\bibitem{mutze}
+Torsten M{\"u}tze.
+\newblock Combinatorial {Gray} codes---an updated survey.
+\newblock {\em Electronic Journal of Combinatorics}, 30(3):DS26, 2023.
+\newblock \href{https://arxiv.org/abs/2202.01280}{arXiv:2202.01280v4}, 2024.
+
+\bibitem{comp04}
+Shaurya Sareen.
+\newblock Hamilton cycles with prescribed rotations in symmetric bands of
+  binary necklaces.
+\newblock Companion manuscript, 2026.
+
+\bibitem{savage}
+Carla Savage.
+\newblock A survey of combinatorial {Gray} codes.
+\newblock {\em SIAM Review}, 39(4):605--629, 1997.
+\newblock
+  \href{https://doi.org/10.1137/S0036144595295272}{doi:10.1137/S0036144595295272}.
+
+\bibitem{spark}
+{sparklesviii23}.
+\newblock {Gray}-ordered binary necklaces at arbitrary lengths, 2026.
+\newblock
+  \href{https://github.com/sparklesviii23/solved-conjectures/tree/086dad32d4914a38049bfa8e3eadcede7d37dc57/results/combinatorics/degni-drisko}{GitHub,
+  snapshot 086dad3}, November revision.
+
+\bibitem{ws}
+Terry Min~Yih Wang and Carla~D. Savage.
+\newblock A {Gray} code for necklaces of fixed density.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 9(4), 1996.
+\newblock
+  \href{https://doi.org/10.1137/S089548019528143X}{doi:10.1137/S089548019528143X}.
+
+\bibitem{wv}
+M.~Weston and V.~Vajnovszki.
+\newblock {Gray} codes for necklaces and {Lyndon} words of arbitrary base.
+\newblock {\em Pure Mathematics and Applications}, 17(1--2):175--182, 2006.
+\newblock \href{https://v.vincent.u-bourgogne.fr/0ABS/abstr.html}{Author's
+  abstract}, consulted 25 December 2026.
+
+\end{thebibliography}

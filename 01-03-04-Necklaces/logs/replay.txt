@@ -1,0 +1,423 @@
+Starting core
+Stage core over [Base]
+Replayed DD.propertyS
+Replayed W1.constructive
+Replayed W1.literal_classification
+Replayed W1.corner_iff
+Replayed W1.interface_iff
+Replayed W1.liftPath
+Replayed W1.liftRing
+Replayed Opus02.fineBands
+Replayed Board4.band_three
+Replayed W1.fine_three
+Replayed Fine13.cycle
+Excluded 52 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 14812 declarations above Std, including 12566 theorem declarations (including auxiliaries).
+Starting Fine15P0
+Stage Fine15P0 over [Fine15Data]
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 14 declarations above Std, including 14 theorem declarations (including auxiliaries).
+Starting Fine15P1
+Stage Fine15P1 over [Fine15Data]
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 14 declarations above Std, including 14 theorem declarations (including auxiliaries).
+Starting Fine15P2
+Stage Fine15P2 over [Fine15Data]
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 14 declarations above Std, including 14 theorem declarations (including auxiliaries).
+Starting Fine15P3
+Stage Fine15P3 over [Fine15Data]
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 14 declarations above Std, including 14 theorem declarations (including auxiliaries).
+Starting Fine15P4
+Stage Fine15P4 over [Fine15Data]
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 12 declarations above Std, including 12 theorem declarations (including auxiliaries).
+Starting Fine15P5
+Stage Fine15P5 over [Fine15Data]
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 12 declarations above Std, including 12 theorem declarations (including auxiliaries).
+Starting Fine15P6
+Stage Fine15P6 over [Fine15Data]
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 12 declarations above Std, including 12 theorem declarations (including auxiliaries).
+Starting Fine15P7
+Stage Fine15P7 over [Fine15Data]
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 12 declarations above Std, including 12 theorem declarations (including auxiliaries).
+Starting Fine15P8
+Stage Fine15P8 over [Fine15Data]
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 12 declarations above Std, including 12 theorem declarations (including auxiliaries).
+Starting Fine15P9
+Stage Fine15P9 over [Fine15Data]
+Subset other
+Selected Fine15.mk9
+Selected Fine15.ad27._proof_1_1
+Selected Fine15.va13._proof_1_1
+Selected Fine15.mk9._proof_1_1
+Selected Fine15.ad27
+Selected Fine15.ad9._proof_1_1
+Selected Fine15.va13
+Selected Fine15.ad9
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 8 declarations above Std, including 8 theorem declarations (including auxiliaries).
+Stage Fine15P9 over [Fine15Data]
+Subset low
+Selected Fine15.cv1
+Selected Fine15.cv1._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P9 over [Fine15Data]
+Subset high
+Selected Fine15.cv19
+Selected Fine15.cv19._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Starting Fine15P10
+Stage Fine15P10 over [Fine15Data]
+Subset other
+Selected Fine15.mk10._proof_1_1
+Selected Fine15.va14._proof_1_1
+Selected Fine15.mk10
+Selected Fine15.ad28
+Selected Fine15.ad28._proof_1_1
+Selected Fine15.va14
+Selected Fine15.ad10
+Selected Fine15.ad10._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 8 declarations above Std, including 8 theorem declarations (including auxiliaries).
+Stage Fine15P10 over [Fine15Data]
+Subset low
+Selected Fine15.cv2
+Selected Fine15.cv2._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P10 over [Fine15Data]
+Subset high
+Selected Fine15.cv20
+Selected Fine15.cv20._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Starting Fine15P11
+Stage Fine15P11 over [Fine15Data]
+Subset other
+Selected Fine15.mk11._proof_1_1
+Selected Fine15.va15
+Selected Fine15.mk11
+Selected Fine15.va15._proof_1_1
+Selected Fine15.ad11._proof_1_1
+Selected Fine15.ad29
+Selected Fine15.ad11
+Selected Fine15.ad29._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 8 declarations above Std, including 8 theorem declarations (including auxiliaries).
+Stage Fine15P11 over [Fine15Data]
+Subset low
+Selected Fine15.cv3._proof_1_1
+Selected Fine15.cv3
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P11 over [Fine15Data]
+Subset high
+Selected Fine15.cv21._proof_1_1
+Selected Fine15.cv21
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Starting Fine15P12
+Stage Fine15P12 over [Fine15Data]
+Subset mk12
+Selected Fine15.mk12
+Selected Fine15.mk12._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P12 over [Fine15Data]
+Subset va16
+Selected Fine15.va16
+Selected Fine15.va16._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P12 over [Fine15Data]
+Subset ad12
+Selected Fine15.ad12._proof_1_1
+Selected Fine15.ad12
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P12 over [Fine15Data]
+Subset ad30
+Selected Fine15.ad30
+Selected Fine15.ad30._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P12 over [Fine15Data]
+Subset cv4
+Selected Fine15.cv4
+Selected Fine15.cv4._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P12 over [Fine15Data]
+Subset cv22
+Selected Fine15.cv22._proof_1_1
+Selected Fine15.cv22
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Starting Fine15P13
+Stage Fine15P13 over [Fine15Data]
+Subset mk13
+Selected Fine15.mk13._proof_1_1
+Selected Fine15.mk13
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P13 over [Fine15Data]
+Subset va17
+Selected Fine15.va17._proof_1_1
+Selected Fine15.va17
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P13 over [Fine15Data]
+Subset ad13
+Selected Fine15.ad13
+Selected Fine15.ad13._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P13 over [Fine15Data]
+Subset ad31
+Selected Fine15.ad31._proof_1_1
+Selected Fine15.ad31
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P13 over [Fine15Data]
+Subset cv5
+Selected Fine15.cv5
+Selected Fine15.cv5._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P13 over [Fine15Data]
+Subset cv23
+Selected Fine15.cv23
+Selected Fine15.cv23._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Starting Fine15P14
+Stage Fine15P14 over [Fine15Data]
+Subset va0
+Selected Fine15.va0
+Selected Fine15.va0._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P14 over [Fine15Data]
+Subset va18
+Selected Fine15.va18._proof_1_1
+Selected Fine15.va18
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P14 over [Fine15Data]
+Subset ad14
+Selected Fine15.ad14._proof_1_1
+Selected Fine15.ad14
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P14 over [Fine15Data]
+Subset ad32
+Selected Fine15.ad32._proof_1_1
+Selected Fine15.ad32
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P14 over [Fine15Data]
+Subset cv6
+Selected Fine15.cv6
+Selected Fine15.cv6._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P14 over [Fine15Data]
+Subset cv24
+Selected Fine15.cv24
+Selected Fine15.cv24._proof_1_1
+Stage total 12
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Starting Fine15P15
+Stage Fine15P15 over [Fine15Data]
+Subset va1
+Selected Fine15.va1._proof_1_1
+Selected Fine15.va1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P15 over [Fine15Data]
+Subset va19
+Selected Fine15.va19.left._proof_1_1
+Selected Fine15.va19.right
+Selected Fine15.va19.right._proof_1_1
+Selected Fine15.va19.join._proof_1_1
+Selected Fine15.va19.left
+Selected Fine15.va19.join
+Selected Fine15.va19
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 7 declarations above Std, including 7 theorem declarations (including auxiliaries).
+Stage Fine15P15 over [Fine15Data]
+Subset ad15
+Selected Fine15.ad15._proof_1_1
+Selected Fine15.ad15
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P15 over [Fine15Data]
+Subset ad33
+Selected Fine15.ad33
+Selected Fine15.ad33._proof_1_1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P15 over [Fine15Data]
+Subset cv7
+Selected Fine15.cv7
+Selected Fine15.cv7._proof_1_1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P15 over [Fine15Data]
+Subset cv25
+Selected Fine15.cv25._proof_1_1
+Selected Fine15.cv25
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Starting Fine15P16
+Stage Fine15P16 over [Fine15Data]
+Subset va2
+Selected Fine15.va2
+Selected Fine15.va2._proof_1_1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P16 over [Fine15Data]
+Subset va20
+Selected Fine15.va20.right._proof_1_1
+Selected Fine15.va20.join._proof_1_1
+Selected Fine15.va20
+Selected Fine15.va20.join
+Selected Fine15.va20.right
+Selected Fine15.va20.left._proof_1_1
+Selected Fine15.va20.left
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 7 declarations above Std, including 7 theorem declarations (including auxiliaries).
+Stage Fine15P16 over [Fine15Data]
+Subset ad16
+Selected Fine15.ad16
+Selected Fine15.ad16._proof_1_1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P16 over [Fine15Data]
+Subset ad34
+Selected Fine15.ad34._proof_1_1
+Selected Fine15.ad34
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P16 over [Fine15Data]
+Subset cv8
+Selected Fine15.cv8
+Selected Fine15.cv8._proof_1_1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P16 over [Fine15Data]
+Subset cv26
+Selected Fine15.cv26
+Selected Fine15.cv26._proof_1_1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Starting Fine15P17
+Stage Fine15P17 over [Fine15Data]
+Subset va3
+Selected Fine15.va3
+Selected Fine15.va3._proof_1_1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P17 over [Fine15Data]
+Subset va21
+Selected Fine15.va21.left
+Selected Fine15.va21.join
+Selected Fine15.va21
+Selected Fine15.va21.right._proof_1_1
+Selected Fine15.va21.join._proof_1_1
+Selected Fine15.va21.right
+Selected Fine15.va21.left._proof_1_1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 7 declarations above Std, including 7 theorem declarations (including auxiliaries).
+Stage Fine15P17 over [Fine15Data]
+Subset ad17
+Selected Fine15.ad17._proof_1_1
+Selected Fine15.ad17
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P17 over [Fine15Data]
+Subset ad35
+Selected Fine15.ad35._proof_1_1
+Selected Fine15.ad35
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P17 over [Fine15Data]
+Subset cv9
+Selected Fine15.cv9._proof_1_1
+Selected Fine15.cv9
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Stage Fine15P17 over [Fine15Data]
+Subset cv27
+Selected Fine15.cv27
+Selected Fine15.cv27._proof_1_1
+Stage total 17
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above Std, including 2 theorem declarations (including auxiliaries).
+Starting final
+Stage final over [ThirdBand, CornerCriterion, Fine15Data, Fine13, Fine11, Fine9, Fine7, Fine15P0, Fine15P1, Fine15P2, Fine15P3, Fine15P4, Fine15P5, Fine15P6, Fine15P7, Fine15P8, Fine15P9, Fine15P10, Fine15P11, Fine15P12, Fine15P13, Fine15P14, Fine15P15, Fine15P16, Fine15P17]
+Subset whole
+Stage total 60
+Replayed Exact.one
+Replayed Exact.two
+Replayed Exact.binaryBands
+Replayed Exact.thresholdBands
+Replayed W1.fine_third
+Replayed W1.thirdBand
+Replayed Exact.pathLift
+Replayed Exact.cycleLift
+Replayed Exact.everyBase
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 60 declarations above Std, including 60 theorem declarations (including auxiliaries).

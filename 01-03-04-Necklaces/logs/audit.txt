@@ -1,0 +1,133 @@
+def DD.BandCycle : {n : Nat} → 0 < n → Nat → Prop :=
+fun {n} hn r => ∃ l, 3 ≤ l.length ∧ DD.Spans hn r l ∧ ∃ a b, DD.Route (DD.OrbAdj hn) a l b ∧ DD.OrbAdj hn b a
+def Opus02.FineBand : {n : Nat} → 0 < n → Nat → Prop :=
+fun {n} hn r => ∃ l, 3 ≤ l.length ∧ DD.Spans hn r l ∧ ∃ a b, DD.Route (DD.FineAdj hn) a l b ∧ DD.FineAdj hn b a
+def W1.Ring : {n : Nat} → (W1.W n → Prop) → W1.Wheel n → (W1.W n → W1.W n → Prop) → Nat → Prop :=
+fun {n} V G E a =>
+  ∃ s t l z,
+    W1.Road E s t l ∧
+      3 ≤ l.length ∧
+        (∀ (x : W1.W n), x ∈ l → V x) ∧
+          List.Pairwise (fun x y => ¬G.R x y) l ∧
+            (∀ (w : W1.W n), V w → ∃ y, y ∈ l ∧ G.R w y) ∧ E t z ∧ ∀ (i : Fin n), z i = s (G.p a i)
+def W1.Level : {n : Nat} → Nat → Nat → Nat → W1.W n → Prop :=
+fun {n} p q r => W1.Over p q (W1.BandW r)
+def W1.BandW : {n : Nat} → Nat → W1.W n → Prop :=
+fun {n} r x => W1.Bin x ∧ r ≤ W1.wt x ∧ W1.wt x ≤ n - r
+def W1.Over : {n : Nat} → Nat → Nat → (W1.W n → Prop) → W1.W n → Prop :=
+fun {n} p q V w => W1.Under (W1.K (p + q + 1)) w ∧ V (W1.side p w)
+def W1.side : {n : Nat} → Nat → W1.W n → W1.W n :=
+fun {n} p w i => if w i ≤ p then 0 else 1
+def W1.Step : {n : Nat} → W1.W n → W1.W n → Prop :=
+fun {n} x y => W1.Up x y ∨ W1.Up y x
+def W1.Rise : {n : Nat} → W1.W n → W1.W n → Prop :=
+fun {n} x y => W1.Step x y ∧ (W1.Flat x ∨ W1.Flat y → W1.Up x y)
+def W1.Tour : {I : Type} → (I → Prop) → (I → I → Prop) → (I → I → Prop) → I → I → Prop :=
+fun {I} V R E s t =>
+  ∃ l,
+    W1.Road E s t l ∧
+      (∀ (x : I), x ∈ l → V x) ∧ List.Pairwise (fun x y => ¬R x y) l ∧ ∀ (w : I), V w → ∃ y, y ∈ l ∧ R w y
+def W1.Tame : {n : Nat} → W1.Wheel n → Nat → W1.W n → W1.W n → Prop :=
+fun {n} G p x y => W1.Rise x y ∧ (p = 0 → W1.MonoSupport G x → W1.Up x y)
+def W1.MonoSupport : {n : Nat} → W1.Wheel n → W1.W n → Prop :=
+fun {n} G x => ∀ (i j : Fin n), x i ≠ 0 → x j ≠ 0 → ∃ b, G.Fix x b ∧ G.p b i = j
+def W1.SameNecklace : {n b : Nat} → 0 < n → W1.Letters n b → W1.Letters n b → Prop :=
+fun {n b} h x y => ∃ k, ∀ (i : Fin n), x i = y ⟨(↑k + ↑i) % n, ⋯⟩
+def W1.full : {n : Nat} → 0 < n → n % 2 = 1 → W1.Wheel n :=
+fun {n} hn o => { h := n, odd := o, p := fun a i => ⟨(a + ↑i) % n, ⋯⟩, zero := ⋯, add := ⋯, free := ⋯ }
+def W1.Wheel.R : {n : Nat} → W1.Wheel n → W1.W n → W1.W n → Prop :=
+fun {n} G x y => ∃ a, ∀ (i : Fin n), x i = y (G.p a i)
+def DD.Spans : {n : Nat} → 0 < n → Nat → List (DD.Word n) → Prop :=
+fun {n} hn r l =>
+  (List.map (DD.rep hn) l).Nodup ∧
+    (∀ (a : DD.Word n), a ∈ l → DD.band r a) ∧ ∀ (a : DD.Word n), DD.band r a → DD.rep hn a ∈ List.map (DD.rep hn) l
+def DD.FineAdj : {n : Nat} → 0 < n → DD.Word n → DD.Word n → Prop :=
+fun {n} hn a b => ∃ i j, DD.Fine n (DD.stream hn (DD.rot hn a i)) (DD.stream hn (DD.rot hn b j))
+def DD.Fine : Nat → DD.W → DD.W → Prop :=
+fun n x y =>
+  DD.Edge x y n ∧
+    (DD.Spaced n x → ∀ (i : Nat), x i = true → y i = true) ∧ (DD.Spaced n y → ∀ (i : Nat), y i = true → x i = true)
+def DD.band : {n : Nat} → Nat → DD.Word n → Prop :=
+fun {n} r a => r ≤ DD.weight a ∧ DD.weight a ≤ n - r
+inductive W1.Road : {I : Type} → (I → I → Prop) → I → I → List I → Prop
+number of parameters: 2
+constructors:
+W1.Road.one : ∀ {I : Type} {E : I → I → Prop} (x : I), W1.Road E x x [x]
+W1.Road.cons : ∀ {I : Type} {E : I → I → Prop} {x y z : I} {m : List I},
+  E x y → W1.Road E y z m → W1.Road E x z (x :: m)
+def W1.Up : {n : Nat} → W1.W n → W1.W n → Prop :=
+fun {n} x y => ∃ i, y i = x i + 1 ∧ ∀ (j : Fin n), j ≠ i → x j = y j
+def W1.HasGrayPath : {n : Nat} → 0 < n → Nat → Prop :=
+fun {n} h b =>
+  ∃ l,
+    l.Nodup ∧
+      (∀ (w : W1.Letters n b),
+          ∃ y, y ∈ l ∧ W1.SameNecklace h w y ∧ ∀ (z : W1.Letters n b), z ∈ l → W1.SameNecklace h w z → z = y) ∧
+        ∀ (x y : W1.Letters n b) (u v : List (W1.Letters n b)), l = u ++ x :: y :: v → W1.UnitChange x y
+def W1.UnitChange : {n b : Nat} → W1.Letters n b → W1.Letters n b → Prop :=
+fun {n b} x y => ∃ i, (↑(x i) + 1 = ↑(y i) ∨ ↑(y i) + 1 = ↑(x i)) ∧ ∀ (j : Fin n), j ≠ i → x j = y j
+@DD.propertyS : ∀ {n : Nat} (hn : 0 < n),
+  n % 2 = 1 →
+    ∃ w,
+      DD.Code hn ((fun x => false) :: w ++ [fun x => true]) ∧
+        DD.Constructed hn ((fun x => false) :: w ++ [fun x => true]) ∧
+          DD.PropertyS hn ((fun x => false) :: w ++ [fun x => true]) ∧
+            DD.BothAdd hn ((fun x => false) :: w ++ [fun x => true])
+@W1.constructive : ∀ {n b : Nat} (h : 0 < n),
+  2 ≤ b → n % 2 = 1 ∨ n = 2 ∧ b = 2 → W1.Tour (W1.V n (b - 1)) (W1.RR h) W1.Rise (W1.K 0) (W1.K (b - 1))
+@W1.literal_classification : ∀ {n b : Nat} (h : 0 < n), 2 ≤ b → (W1.HasGrayPath h b ↔ n % 2 = 1 ∨ n = 2 ∧ b = 2)
+@W1.liftPath : ∀ {n p q : Nat} (h : 0 < n) (o : n % 2 = 1),
+  p = 0 ∨ p % 2 = 1 ∧ W1.Plain p →
+    q % 2 = 1 ∧ W1.Plain q →
+      W1.Tour W1.Bin (W1.full h o).R (W1.Tame (W1.full h o) p) (W1.K 0) (W1.K 1) →
+        W1.Tour (W1.Valid (W1.U n) (p + q + 1)) (W1.full h o).R W1.Step (W1.K 0) (W1.K (p + q + 1))
+@W1.liftRing : ∀ {n p q : Nat} (h : 0 < n) (o : n % 2 = 1),
+  p = 0 ∨ p % 2 = 1 ∧ W1.Plain p →
+    q % 2 = 1 ∧ W1.Plain q →
+      ∀ {V : W1.W n → Prop},
+        (∀ (x : W1.W n), V x → W1.Bin x ∧ ¬W1.Flat x) →
+          ∀ {a : Nat},
+            W1.Ring V (W1.full h o) (fun x y => W1.Step x y ∧ (p = 0 → W1.MonoSupport (W1.full h o) x → W1.Up x y)) a →
+              W1.Ring (W1.Over p q V) (W1.full h o) W1.Step a
+@Exact.binaryBands : ∀ {n r : Nat} (hn : 0 < n), n % 2 = 1 → 5 ≤ n → 1 ≤ r → r ≤ 3 → 2 * r < n → Opus02.FineBand hn r
+@Exact.thresholdBands : ∀ {n r p q : Nat} (hn : 0 < n) (o : n % 2 = 1),
+  5 ≤ n →
+    1 ≤ r → r ≤ 3 → 2 * r < n → p = 0 ∨ p % 2 = 1 → q % 2 = 1 → ∃ a, W1.Ring (W1.Level p q r) (W1.full hn o) W1.Step a
+'DD.propertyS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W1.constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W1.literal_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W1.corner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W1.interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W1.liftPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W1.liftRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opus02.two_widest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W1.thirdBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W1.firstThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.binaryBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.thresholdBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.pathLift : ∀ {n p q : Nat} (hn : 0 < n) (o : n % 2 = 1),
+  p = 0 ∨ p % 2 = 1 →
+    q % 2 = 1 →
+      W1.Tour W1.Bin (W1.full hn o).R (W1.Tame (W1.full hn o) p) (W1.K 0) (W1.K 1) →
+        W1.Tour (W1.Valid (W1.U n) (p + q + 1)) (W1.full hn o).R W1.Step (W1.K 0) (W1.K (p + q + 1))
+'Exact.pathLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.cycleLift : ∀ {n p q : Nat} (hn : 0 < n) (o : n % 2 = 1),
+  p = 0 ∨ p % 2 = 1 →
+    q % 2 = 1 →
+      ∀ {V : W1.W n → Prop} {a : Nat},
+        (∀ (x : W1.W n), V x → W1.Bin x ∧ ¬W1.Flat x) →
+          W1.Ring V (W1.full hn o) (fun x y => W1.Step x y ∧ (p = 0 → W1.MonoSupport (W1.full hn o) x → W1.Up x y)) a →
+            W1.Ring (W1.Over p q V) (W1.full hn o) W1.Step a
+'Exact.cycleLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.everyBase : ∀ {n r : Nat} (hn : 0 < n) (o : n % 2 = 1),
+  5 ≤ n →
+    1 ≤ r →
+      r ≤ 3 →
+        2 * r < n →
+          ∀ (b : Nat),
+            3 ≤ b →
+              ∃ p q a,
+                p + q + 2 = b ∧ (p = if b % 2 = 1 then 0 else 1) ∧ W1.Ring (W1.Level p q r) (W1.full hn o) W1.Step a
+'Exact.everyBase' depends on axioms: [propext, Classical.choice, Quot.sound]

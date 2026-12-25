@@ -1,0 +1,44 @@
+\appendix
+\section{Proof of the adjacency input}\label{adj}
+For completeness we reconstruct the odd-length argument for the prior ordering result \cite{dd,spark,em}. The notation $\prec$ is as in Section~\ref{start}. Here $<$ means the opposite, forward order, comparing running parities in increasing lexicographic order. Write $R_i$ for left shift by $i$ positions and $p_i(x)$ for the parity of the first $i$ letters. Compare periodic continuations, since unequal words of the same length first differ within their original length.
+
+\subsection{Last-bit partners and powers}
+Let $A$ be primitive canonical of length $d$. No nonempty proper border (a prefix also occurring as suffix) can be even. Indeed if its length is $j$, the inequality $A>R_{d-j}A$ after cancelling this even prefix gives $R_j A>A$, a contradiction.
+
+Put $B=\barw A$. For $1\le j<d$, the length-$j$ suffix of $B$ is at most its length-$j$ prefix in forward order, and equality requires that prefix to be odd. The suffix of $A$ is at most the same prefix. A comparison decided before its last letter persists. If it was tied, the border is odd so the toggle decreases the suffix. Otherwise a last-letter comparison can only become equality with an odd prefix. For a rotation of $B$ starting with this suffix, a tie is followed by the length-$(d-j)$ prefix of $B$ against its suffix. The odd common prefix reverses the comparison and proves $B$ canonical.
+
+For any canonical odd/even pair $A,B$ differing only at their final bit, $A^k,B^k$ are consecutive among canonical words of length $dk$. They are canonical by repetition. A canonical stream $Z$ strictly between them satisfies $B^k<Z<A^k$ and starts in $A$ or $B$. An initial $A$ implies $R_d Z>A^k>Z$, impossible. An initial $B$ implies $B^k<R_d Z\le Z$. As $Z$ and $B^k$ agree for the first $d$ bits, so does $R_d Z$. Iteration of this prefix agreement forces equality.
+
+For odd $d$ the partner of a primitive canonical word is primitive as well. If the even member were $E^r$, $r>1$, with primitive $E$, then $r$ is odd and $E$ even. The preceding argument makes $(\barw E)^r$ its immediate predecessor in reverse order, but the raw predecessor is the odd partner. This contradicts primitivity of that partner. If the odd member were a proper power, the same argument uses its immediate successor. Thus for odd $n$ the asserted successor of every odd-weight canonical word follows by using its primitive root, necessarily odd. The root $1$ only accounts for the end of the nonzero list.
+
+\subsection{The forward comparison for an even left word}
+A nonzero forward minimum among rotations ends in 1 since it starts with a longest run of zeros (the constant case is immediate). Moving this last 1 to the front makes a forward maximum, since among rotations starting in 1 the tails are compared in reverse. This bijection takes increasing forward minima to increasing reverse-order canonical words and preserves Hamming distances. It remains to prove the one-bit assertion for consecutive forward minima $x<y$ with $x$ of even weight. A minimum always refers to its own rotation class. Positions are numbered from 1.
+
+Every period of $x$ has even prefix parity, since its primitive root repeats an odd number of times. A prefix $W W$ of the infinite periodic stream with $W$ odd is impossible. For $a=|W|$, if $x<R_a x$, cancelling $W$ gives $R_a x>R_{2a}x$. At the first difference of this last comparison, $x$ still agrees with $R_a x$ because the first comparison has $a$ extra common letters. This contradicts minimality of $x$. Equality would give an odd period prefix. Every occurrence in $x$ of a prefix containing a one is preceded cyclically by a one, by maximality of the initial zero run.
+
+\lead{An increasing flip.} Choose $1\le k\le n$ maximizing $R_k x$ among cuts with $p_k(x)=0$. This set contains $n$. For every proper odd border of length $r$, one has $k>r$. Indeed put $s=n-r$. Then $p_s(x)=1$ and $x_s=1$, so $R_{s-1}x\le R_k x$ by the choice of $k$ (use $n$ for cut zero). Consequently $x_{k+1}=1$ cyclically and
+\[
+ x\le R_{k+1}x\le R_s x.
+\]
+The endpoints agree in their first $r$ letters. If $k\le r$, parity gives $k<r$, and $x$ starts with a forbidden odd square of block length $k+1$.
+
+Let $z$ be obtained by flipping bit $k$ of $x$. Then $x<z$ and \emph{every} rotation of $z$ exceeds $x$. To prove the latter, suppose that
+\[
+ R_s z\le x\le R_s x,\qquad 0\le s<n.
+\]
+Let $j\in[1,n]$ be the position of the flip in these rotations. Their first $j-1$ bits agree with $x$, and their length-$j$ prefixes have parities 0 and 1 respectively. If $x$ agrees through $j$ with the lower word, $p_j(x)=0$ makes $j$ eligible in the maximization, and cancellation gives $R_k z\le R_j x\le R_k x$, contradicting $z>x$ after removal of the common even suffix of length $n-k$ from the front of those rotations.
+
+If $x$ agrees through $j$ with the upper word, then $p_s(x)=1$ since $s+j$ reaches cut $k$ modulo $n$ and $x$ is even. The common length-$j$ prefix contains a one, so $x_s=1$. The same preceding-one comparison as above gives $x_{k+1}=1$ and $R_{k+1}x\le R_s x$. Cancelling the odd common prefix in $x\le R_s x$ shows $R_j x\ge R_k x$, so $x_{j+1}=1$ as well. Cancelling through $j+1$ now gives
+\[
+ x\le R_{j+1}x\le R_{k+1}x\le R_s x.
+\]
+The outside streams agree through $j+1$. Whenever they agree through $h$, the inside streams agree through $h$, hence the outside streams agree through $h+j+1$. Thus $R_s x=x$, contradicting the odd prefix parity at $s$.
+
+\subsection{Excluding a second difference}
+Let $t$ be the first difference between $x$ and $y$, so $p_t(x)=0$ and $p_t(y)=1$. We use a short overlap observation for either choice $(u,v)=(x,y)$ or $(y,x)$. If $0<s<t$ and $R_s u$ agrees with $u$ through $t-s$, then $p_{t-s}(u)=0$. Indeed $v$ and $R_s v$ first differ at $t-s$, since the bit at position $t$ was changed. The smaller stream $v$ has even prefix there, and $u$ shares it.
+
+Suppose the two tails of length $n-t$ differ. Choose $u$ with the smaller tail, and let $w$ consist of the first $t$ bits of $u$ and the tail of the other word $v$. Then $x<w<y$, by the parities at $t$. For $0<s<t$, one has $R_s w>u$. Either $R_s u>u$ is decided within $t-s$ letters, or the overlap observation allows cancellation of this even prefix. In the second case $R_t w>R_t u$ by the tail comparison, so $R_s w>R_s u\ge u$. By consecutiveness the minimum rotation of $w$ cannot be strictly between $x,y$, and there must be $t\le s<n$ with $R_s w\le x$. Set $r=n-s>0$.
+
+If $w$ is obtained by flipping $y$, then $R_s w\le x<y\le R_s y$. The common prefix of length $r$ implies $r<t$. It is even, since $w<y$ and an odd prefix would reverse the comparison of the two outside streams. Cancelling it in $y\le R_s y$ gives $R_r y\le y$, hence $R_r y=y$. The overlap observation at shift $r$ makes the prefix of length $t-r$ even, contrary to $p_t(y)=1$.
+
+If $w$ is obtained by flipping $x$, then $R_s w\le x\le R_s x$ exhibits a border of length $r$ in $x$. It is odd since $w>x$. Cancellation gives $x\le R_r x\le w$. If $r<t$, the streams $x,R_r x$ agree through $t-r$, so the overlap observation makes $p_t(x)=1$, impossible. Equality $r=t$ also contradicts parity. Therefore $r>t$. The increasing flip proved above is at $k>r>t$ and gives $z<y$ with every rotation larger than $x$, contradicting consecutiveness. Thus the tails agree, completing Proposition~\ref{input}.\done

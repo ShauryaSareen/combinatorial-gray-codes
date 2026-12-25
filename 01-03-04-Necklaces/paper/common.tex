@@ -1,0 +1,26 @@
+\section{A lift preserving the closing rotation}\label{common}
+Let $p$ be zero or a positive odd integer, let $q$ be positive and odd, and let $\sigma(w)$ be the bit vector with ones at the digits above $p$. A nonconstant binary word is \emph{spaced} if the rotations fixing it act transitively on its ones. Such words are precisely rotations of $(10^{d-1})^k$, where $dk=n$ and $d>1$. This follows because a transitive support is a coset of a subgroup of the cyclic group. Recall that Property~S forbids deleting a one on departure from a spaced word.
+
+\begin{thm}[Common lift]\label{transfer}
+Let $n\ge3$ be odd. Consider either a binary path as in Theorem~\ref{binary}, without requiring its support conditions, or a one-bit cycle on a rotation-closed family $V$ of nonconstant binary words, with at least three classes. If $p=0$, require Property~S in the direction of traversal, including closure for a cycle. The path lifts to a unit-step path between the extreme constants of $[p+q+2]_0^n$. The cycle lifts to a unit-step cycle on the rotation classes of $\sigma^{-1}(V)$. Any closing rotation achieved by the given oriented listing is preserved.
+\end{thm}
+\begin{proof}
+The stabilizer of a binary word $x$ partitions the positions into blocks of a common odd size. A gate over $x$ is a fine word projecting to $x$, constant on each such block at an extreme digit of its part. Each low block has choices $0,p$ and each high block has choices $p+1,p+q+1$. Ignore fixed low blocks when $p=0$.
+
+Lemma~\ref{corners} also applies when the blocks have different even alphabet sizes. In its induction the first block uses the ordinary path for its own alphabet, supplied by Theorem~\ref{mainthm}. Each remaining block splits into smaller blocks retaining its alphabet. Every active block can still change parity. Translating the high digits by $-(p+1)$ changes both endpoint parities by the same amount. Consequently any two gates of opposite digit-sum parity can serve as entry and exit of a fibre with at least one active block.
+
+Put $\epsilon=0$ on a path with odd $p$ and $\epsilon=1$ otherwise. At each binary edge choose exit parity $1-\epsilon$ and entry parity $\epsilon$. At the changed position $i$ use the crossing $p\leftrightarrow p+1$, keeping all other digits fixed.
+For odd $p$, at most one side has a nontrivial stabilizer by Lemma~\ref{sep}. Impose its block constraints, or use singleton blocks if both stabilizers are trivial. The block of $i$ is forced on the constrained side. Any other block can correct parity there. The other side then has the required opposite parity. When there is just one block the constrained side is constant. The first exit is then $p^n$ and the last entry $(p+1)^n$, with the required odd and even sums, respectively.
+
+For $p=0$ use Proposition~\ref{ports} with $b=q+2$. An addition needs even parity on the smaller support. A deletion needs odd parity there, and the sole forbidden situation is excluded by Property~S or by the placement of the constants.
+
+On a path use the extreme fine words as first entry and last exit. Their parities are correct, except that over $0^n$ for $p=0$ the unique word is both entry and exit and needs no traversal. On a cycle let the last step end over $\rho^a x_1$, where $\rho$ generates rotations. If its chosen terminal gate is $v$, use $\rho^{-a}v$ for entry over $x_1$. This has the required parity. Traverse each fibre by the mixed version of Lemma~\ref{corners}. The fibre identification in Section~\ref{fibres} ensures exact coverage. The closing rotation is $a$ as claimed.
+\end{proof}
+
+\begin{prop}\label{divisor}
+If at most one divisor $k$ of $n$ satisfies $r<k<n$, every Hamilton cycle of $G_r$ admits an orientation satisfying Property~S.
+\end{prop}
+\begin{proof}
+There is one spaced class per proper divisor $k$, its weight. All deletions from it are equivalent. Only weights $k>r$ can have a lighter neighbour in the band. If the unique possible class uses its lighter neighbour, orient the cycle to enter from that neighbour. Its other neighbour must be heavier.
+\end{proof}
+In particular this applies at prime and prime-square lengths and for $r\ge n/3$. Together with \cite{mmm} this proves the lifted middle band for every odd $n\ge5$. This corollary uses the cited binary theorem. Our proof of Theorem~\ref{bands} is independent of it.

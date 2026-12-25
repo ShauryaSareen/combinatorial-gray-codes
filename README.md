@@ -4,6 +4,14 @@
 
 ## Preprints
 
+### [Unit-step Gray paths and cycles for necklaces](01-03-04-Necklaces/paper/main.pdf)
+
+25 December 2026 · Version 1.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25633739)
+
+For words of length *n* on *b* ≥ 2 ordered symbols, a unit-step Gray path through all rotation classes exists exactly when *n* is odd or (*n*, *b*) = (2, 2). The paper also constructs one-bit cycles in the three widest nontrivial symmetric weight bands at admissible odd lengths.
+
+[Reproduction instructions](01-03-04-Necklaces/README.md) · [Lean statements](01-03-04-Necklaces/proof/Exact.lean) · [Proof guide](01-03-04-Necklaces/FORMAL.md) · [Licenses](01-03-04-Necklaces/LICENSE.md)
+
 ### [Balanced Hamilton cycles in the permutahedron](02-P62/P62-preprint-v0.1.0.pdf)
 
 25 December 2026 · Version 0.1.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25618399)

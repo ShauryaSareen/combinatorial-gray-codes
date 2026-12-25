@@ -1,0 +1,6 @@
+em https://raw.githubusercontent.com/emzeay/degni-drisko-conjecture/552531811e549974f0018d9048b37df5209f8b1c/README.md 11272 64447910fe1053614fa66f4de4d3d131363459a1434de44d7c9b02d131c015f5
+spark https://raw.githubusercontent.com/sparklesviii23/solved-conjectures/086dad32d4914a38049bfa8e3eadcede7d37dc57/results/combinatorics/degni-drisko/README.md 2869 c52787715e2b55f1a5de4ad8c8bf1af67ac142c64e3b222a7cf8d70c9b75c94b
+Dzoba https://arxiv.org/abs/2610.24758 52414 19cd1e21b19cd0cdf56f99770fe6091e59d0d8fde5e5cf296a86f43b2ef912e0
+kprw https://arxiv.org/pdf/1605.03319 292317 3367d8b31a03e0668d194913eee528f6070b79f4a43ab29ea910a19f490f4a68
+DzobaPDF https://arxiv.org/pdf/2610.24758 346959 f11ecacb7cf74df61f863c1c09383ea2744a25d01206adae75571da930d0ebe0
+survey https://tmuetze.de/papers/survey.pdf 3258388 50293b08d9c07aeaea6a3387bbc71812fb1df91529275c14c1559d4f9b34948b

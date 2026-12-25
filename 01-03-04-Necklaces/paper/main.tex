@@ -1,0 +1,103 @@
+\input{preamble}
+\newcommand{\shorttitle}{Gray paths and cycles for necklaces}
+\begin{document}
+\thispagestyle{plain}
+\heading{Unit-step Gray paths and cycles for necklaces}
+\begin{abstract}
+We determine when all rotation classes of length-$n$ words on $b\ge2$ ordered symbols can be listed by changing one digit by one at each step. Such a path exists exactly for odd $n$ and for $(n,b)=(2,2)$. The binary construction repairs the exceptional jumps of a reflected order at composite lengths. Control of the neighbours of equally spaced supports allows the path to lift to larger alphabets. A related lift preserves the closing rotation of a cycle. For odd $n\ge5$ we construct one-bit cycles on binary necklaces of weights $r$ through $n-r$ for $1\le r\le3$ and $2r<n$, and obtain cycles on corresponding threshold bands over larger alphabets. The proofs include computer-assisted case checks in Lean~4.
+\end{abstract}
+\input{intro}
+\section{The obstruction at even length}
+Colour a word by the parity of its digit sum. This descends to rotation classes and every edge changes colour. Let $\Delta$ be the number of even classes less the number of odd classes. A spanning path requires $|\Delta|\le1$. Summing the sign of each word over its stabilizer counts every class with its sign exactly $n$ times. A rotation whose position cycles have length $d$ has $n/d$ independent choices of a repeated digit. Consequently
+\[
+ n\Delta=\sum_{d\mid n}\varphi(d)
+ \left(\sum_{j=0}^{b-1}(-1)^{dj}\right)^{n/d},
+\]
+where $\varphi(d)$ counts the generators of the rotation subgroup of order $d$. All terms are nonnegative. For even $n$, the half-turn alone gives $\Delta\ge b^{n/2}/n$. For $n\ge6$ this exceeds one since $2^3>6$ and doubling dominates adding two. It also exceeds one at $n=2,4$ with $b\ge3$. At $(4,2)$ the quarter-turns and the half-turn give $\Delta=2$. At $(2,2)$ the path $00,01,11$ works.
+
+\section{The binary input and the geometry of fibres}\label{fibres}
+The relevant binary theorem has an additional orientation property, essential in the odd alphabet case.
+\begin{thm}[Binary input]\label{binary}
+For every odd $n\ge1$ there is a listing of one representative per binary necklace by single-bit changes, from $0^n$ to $1^n$. Whenever the support is nonempty, proper and a single orbit of the rotations fixing the word, its outgoing step adds a one. If such a support has at least two points, both neighbours have one more one than the word.
+\end{thm}
+Call the outgoing condition \emph{Property S}. We include a self-contained proof of this theorem in Section~\ref{start} and the subsequent binary sections. An arbitrary endpoint path need not provide the local condition used here.
+
+\begin{lem}\label{sep}
+Two words differing in exactly one coordinate cannot both have nontrivial rotational stabilizer.
+\end{lem}
+\begin{proof}
+Let $i$ be the differing coordinate. Suppose nonzero shifts $s,t$ modulo $n$ fix $x,y$, respectively. If $s+t=0$ then $s$ fixes both words, so they differ at $i+s$ as well. Otherwise $i+s,i+t,i+s+t$ are all different from $i$. Hence
+\[
+ x_i=x_{i+s}=y_{i+s}=y_{i+s+t}=x_{i+s+t}=x_{i+t}=y_{i+t}=y_i,
+\]
+a contradiction.
+\end{proof}
+
+Project each digit of a fine alphabet to a coarse digit. Fix an actual coarse representative $x$. Every fine class projecting to its class can be rotated to project to $x$ itself. Two such fine words are equivalent exactly under the subgroup fixing $x$, since projection commutes with rotation. If this subgroup has order $h$, each position orbit has size $h$. Order the positions of each orbit using the same generator. Then the action is simultaneous cyclic shift on these blocks. Any union of active blocks may be retained if the other digits are fixed invariantly.
+
+\begin{lem}[Paths between corners]\label{corners}
+Let $a$ be even and suppose ordinary necklace paths on $[a]_0$ between extreme constants exist at all odd lengths. Consider $\ell\ge1$ blocks of common odd length $h$ under simultaneous cyclic rotation. A corner is a word constant on each block, with value $0$ or $a-1$ there. Between any two corners differing on an odd number of blocks there is a unit-step listing of representatives of all classes for this action.
+\end{lem}
+\begin{proof}
+Write $\pi(w)$ for the digit sum modulo two. Two corners have opposite parities exactly when they differ on an odd number of blocks, since $h(a-1)$ is odd. Let the prescribed corners be $s,t$. Induct on the total number $\ell h$ of positions. For $\ell=1$ take the ordinary path in the required direction.
+
+Otherwise put a differing block first. Follow its ordinary path $x_1,\ldots,x_L$ from the first block of $s$ to the first block of $t$. For each $j<L$, choose a corner $z_j$ of the remaining blocks with
+\[
+  \pi(x_j z_j)=\pi(t).
+\]
+Both choices of parity are possible by switching one remaining block. Exit the fibre of $x_j$ at $x_j z_j$ and enter the next at $x_{j+1}z_j$. This is a unit step, so the new entry has parity $\pi(s)$. With the initial and final corners prescribed, every fibre now has entry and exit of opposite parities.
+
+If the stabilizer of $x_j$ has order $d$, every remaining block splits into $h/d$ subblocks of odd length $d$. Its action on these subblocks is simultaneous rotation. Entry and exit agree on the first block, so the remaining corners differ on an odd number of subblocks. The induction parameter drops to $(\ell-1)h$. Apply the smaller result in this fibre. The connecting corners are fixed under the original action, so the prescribed words themselves meet at each boundary. The fibre identification gives exact coverage.
+\end{proof}
+
+\section{Induction on the alphabet}\label{lift}
+For $n=1$ take the digits in increasing order. Prove Theorem~\ref{mainthm} at all odd lengths simultaneously by strong induction on $b$, starting with Theorem~\ref{binary}. Below $n\ge3$ is odd. Use actual successive words in the coarse listing. A boundary specifies the exit of one fibre and the entry of the next. We choose these independently at each boundary, relying on the corner lemma to connect them within each fibre.
+
+\subsection{Even alphabet size}
+For $b=2c\ge4$, project $2j+u$ to $j$, where $u\in\{0,1\}$. Use the $c$-symbol path. Prescribe even bit sum on entry to every fibre and odd bit sum on exit. Use all zero bits at the start and all one bits at the finish.
+
+For a coarse increase at $i$ choose exit bit 1 and entry bit 0 there, producing the fine step $2j+1\to 2j+2$. A decrease requires the reverse pair. Keep the remaining bits unchanged. By Lemma~\ref{sep} at most one coarse word has nontrivial stabilizer. Choose bits constant on its position orbits, or on singletons when both words have trivial stabilizer. Prescribe the forced bit on the orbit containing $i$. Any spare orbit can adjust parity because its size is odd. The opposite side is free and automatically gets the required parity.
+
+If only one orbit exists on the constrained side, the coarse word is constant. Its incident steps increase by induction. An entry then requires all bits zero, and an exit all bits one, just as prescribed. This also accounts for the global endpoints.
+
+Within each fibre the entry and exit differ on an odd number of orbits since their parities differ. Apply Lemma~\ref{corners} with $a=2$. Only constant coarse words have fine constants in their fibres. These are exactly the two endpoint corners of each such fibre. The first and last internal steps increase by extremality, and the external ones increase by the coarse induction invariant.
+
+\subsection{Odd alphabet size}
+For odd $b\ge3$, use binary support as projection and the binary path with Property S. The fibre over the empty support has only $0^n$. In nonempty fibres prescribe corner values $1,b-1$ on the support. Enter with odd digit sum, leave with even sum, and finish at $(b-1)^n$.
+
+\begin{prop}[Exact boundary criterion]\label{ports}
+Let $X\subset Y$ be supports with $Y\setminus X=\{i\}$. Require a fine corner over each support, constant on every orbit of its own stabilizer, and a unit step between the corners. An even digit sum on the smaller side is always possible. An odd digit sum on the smaller side is possible exactly when $Y$ contains at least two orbits of its stabilizer.
+\end{prop}
+\begin{proof}
+The larger corner must have value $1$ at $i$. All common digits must agree. If $Y$ is a single active orbit then the larger corner has $1$ throughout $Y$. Its digit sum is odd because that orbit has odd size, forcing even sum on the smaller side. This includes $X=\varnothing$.
+
+Now suppose $Y$ has at least two active orbits. Start with $1$ on every positive position on each side. If the stabilizer of $Y$ is nontrivial, choose an active orbit missing $i$. Switching it to $b-1$ in both corners preserves the larger stabilizer, and the smaller one is trivial by Lemma~\ref{sep}. If the stabilizer of $Y$ is trivial, choose any active orbit of the stabilizer of $X$, possible since $X$ is nonempty. Again switch that orbit on both sides. Either switch changes both parities, since its size and $b-2$ are odd.
+\end{proof}
+
+On an addition the smaller side is an exit and requires even sum. On a deletion it is an entry and requires odd sum. Property~S excludes every forbidden deletion from a proper nonempty support, and the full support occurs last. The criterion thus supplies all boundaries independently.
+
+Subtract one on all positive coordinates within a fibre. The local alphabet now has even size $b-1$. The difference of the endpoint parities is preserved and an odd number of blocks differ, because all blocks have odd length and $b-2$ is odd. Apply Lemma~\ref{corners} at $a=b-1$, then restore the ones. The final fibre has transitive stabilizer and entry $1^n$. It uses the ordinary increasing-at-constants path supplied by induction after translation. Its first step increases, as does the step into $1^n$. Every positive constant lies here. The initial step out of $0^n$ increases as well.
+
+The fibre identification gives each fine class exactly once. Only the specified coordinate changes between consecutive fibres. This completes the proof of Theorem~\ref{mainthm}, subject to the binary proof given next.\done
+
+\begin{thm}[Corner classification]\label{iffcorners}
+Let $a\ge2$ be even. Simultaneously rotate $\ell\ge1$ blocks of common odd length $h$, with letters from $[a]_0$. Two corners are the endpoints of a unit-step listing of all classes if and only if they differ on an odd number of blocks.
+\end{thm}
+\begin{proof}
+Theorem~\ref{mainthm} discharges the hypothesis of Lemma~\ref{corners}, proving sufficiency. For necessity, complement the digits in the first block by $j\mapsto a-1-j$. This involution commutes with simultaneous rotation, so it descends to classes. It reverses the digit-sum parity because $h$ and $a-1$ are odd. The two colour classes thus have equal cardinality. A spanning path alternates colours and must have opposite-coloured endpoints. At corners this is exactly the stated condition.
+\end{proof}
+
+\input{binary}
+\input{common}
+\input{bands}
+\section{Verification and scope}
+The accompanying source distribution uses Lean 4.26.0 with its standard library. The files \texttt{PropertyS} and \texttt{BinaryBridge} connect the binary ordering to actual representatives. The formal list uses the common rotation moving the initial bit to the end, preserving Hamming distances. The statements \texttt{W1.constructive} and \texttt{W1.literal\_classification} concern ordinary necklaces. The simultaneous action and the gate criterion are treated in \texttt{W1.corner\_iff} and \texttt{W1.interface\_iff}. The general lifts \texttt{W1.liftPath} and \texttt{W1.liftRing} take the within-block paths as hypotheses, supplied here by the ordinary path theorem for even alphabet sizes. The declarations \texttt{Exact.pathLift} and \texttt{Exact.cycleLift} discharge these internal hypotheses. The two conclusions of Theorem~\ref{bands} are assembled in \texttt{Exact.binaryBands} and \texttt{Exact.thresholdBands}. The alphabet choice is explicit in \texttt{Exact.everyBase}. The divisor observation and the interval count are separate written consequences. Neither is an input to the formal constructions.
+
+The supplement also enumerates small examples independently of Lean's proof terms. These tests check the quotient convention, the exceptional descent and the final cyclic order. Finite tests alone would give no extrapolation to larger lengths. We make no claim about the running time of an output-sensitive generator or about the remaining band widths.
+
+\paragraph{Contributions and computational assistance.}
+Shaurya Sareen directed the research and selected the problems. Claude and ChatGPT (including Codex) were used extensively for mathematical discovery, proof construction and criticism, programming, Lean formalization, and writing and revising the manuscript. The cited earlier contributions to the ordering and to the band problem are independent of this work.
+\input{adjacency}
+\input{chains}
+\finish
+\end{document}

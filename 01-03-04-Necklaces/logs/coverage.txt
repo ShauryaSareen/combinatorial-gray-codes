@@ -1,0 +1,21 @@
+core 198 modules, 14812 declarations checked
+Fine15P0 1 modules, 14 declarations checked
+Fine15P1 1 modules, 14 declarations checked
+Fine15P2 1 modules, 14 declarations checked
+Fine15P3 1 modules, 14 declarations checked
+Fine15P4 1 modules, 12 declarations checked
+Fine15P5 1 modules, 12 declarations checked
+Fine15P6 1 modules, 12 declarations checked
+Fine15P7 1 modules, 12 declarations checked
+Fine15P8 1 modules, 12 declarations checked
+Fine15P9 1 modules, 12 declarations checked
+Fine15P10 1 modules, 12 declarations checked
+Fine15P11 1 modules, 12 declarations checked
+Fine15P12 1 modules, 12 declarations checked
+Fine15P13 1 modules, 12 declarations checked
+Fine15P14 1 modules, 12 declarations checked
+Fine15P15 1 modules, 17 declarations checked
+Fine15P16 1 modules, 17 declarations checked
+Fine15P17 1 modules, 17 declarations checked
+final 3 modules, 60 declarations checked
+All stages covered. 15111 safe declarations, 12865 theorem declarations including auxiliaries.

@@ -1,0 +1,35 @@
+5 1 6 classes, fine cycle verified
+5 2 4 classes, fine cycle verified
+7 3 10 classes, fine cycle verified
+9 3 48 classes, fine cycle verified
+11 3 174 classes, fine cycle verified
+13 3 616 classes, fine cycle verified
+15 3 2174 classes, fine cycle verified
+7 1 18 classes, pivot cycle verified
+7 2 16 classes, pivot cycle verified
+9 1 58 classes, pivot cycle verified
+9 2 56 classes, pivot cycle verified
+11 1 186 classes, pivot cycle verified
+11 2 184 classes, pivot cycle verified
+13 1 630 classes, pivot cycle verified
+13 2 628 classes, pivot cycle verified
+15 1 2190 classes, pivot cycle verified
+15 2 2188 classes, pivot cycle verified
+17 1 7710 classes, pivot cycle verified
+17 2 7708 classes, pivot cycle verified
+Path intervals 17 [1, 1, 15, 65, 215, 513, 943, 1345]
+cuts, additions 75 90
+descending cuts []
+17 third band 7692 vertices, 4 components merged. All checks passed.
+19 1 27594 classes, pivot cycle verified
+19 2 27592 classes, pivot cycle verified
+Path intervals 19 [1, 1, 17, 85, 323, 901, 1955, 3349, 4607]
+cuts, additions 102 119
+descending cuts []
+19 third band 27574 vertices, 1 components merged. All checks passed.
+21 1 99878 classes, pivot cycle verified
+21 2 99876 classes, pivot cycle verified
+Path intervals 21 [1, 1, 19, 109, 461, 1477, 3695, 7381, 11999, 16001]
+cuts, additions 134 153
+descending cuts [(16, 15)]
+21 third band 99856 vertices, 2 components merged. All checks passed.

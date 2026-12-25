@@ -1,0 +1,141 @@
+\section{Restricting a path to a band}
+Let $P$ be the repaired binary path above, written in canonical representatives. Retaining only the edges internal to a band can break the path in many places. The number of resulting intervals is independent of the particular path.
+
+\begin{prop}\label{intervals}
+For any binary necklace Hamilton path at $n=2m+1\ge5$, let $C_j$ count edges between weights $j$ and $j+1$. Then
+\[
+ C_0=1,\qquad C_j=2N_j-C_{j-1}\quad(1\le j<n),\qquad
+ N_j=\frac1n\sum_{d\mid\gcd(n,j)}\varphi(d)\binom{n/d}{j/d}.
+\]
+The path meets $G_r$ in exactly $C_{r-1}$ maximal intervals, counting isolated vertices.
+\end{prop}
+\begin{proof}
+A rotation with position cycles of length $d$ fixes precisely the words formed by choosing $j/d$ cycles to carry ones, provided $d\mid j$. Counting stabilizers gives the formula for the number $N_j$ of classes at weight $j$. The extreme constants are the ends. Summing degrees at each interior weight gives the recurrence. As $N_j=N_{n-j}$, starting from the other end gives $C_{n-1-j}=C_j$. Both ends of the path lie outside the band. Each interval accounts for two crossings, and the two boundaries contribute $C_{r-1}$ crossings each.
+\end{proof}
+Thus for $r=1,2,3$ the counts are $1,1,n-2$, respectively, since $N_1=1$ and $N_2=m$. For $r=4$ there are $2N_3-(n-2)$ intervals. At $n=21$ these last two counts are $19$ and $109$. Thus for the third band one must first link pieces before applying any reversal that requires a spanning path.
+
+\subsection{The two widest bands}
+At $n=5$ the cycles are $(1,3,7,15,11,5)$ and $(3,7,5,11)$ for $r=1,2$ respectively, with each integer read in five bits. Every step works modulo rotation, and the singleton in the first cycle has two heavier neighbours.
+
+For $n\ge7$ the first two and last two nonconstant words of $P$ are
+\[
+ E=10^{n-1},\quad F=10^{n-2}1,\quad G'=101^{n-3}0,\quad H'=101^{n-2}.
+\]
+Use the path from $E$ to $H'$ for $r=1$ and from $F$ to $G'$ for $r=2$. At a pivot $v$ with successor $v'$, join the current end to $v$, remove $vv'$ and reverse the suffix starting at $v'$. This gives a path ending at $v'$. Use the rows for the chosen band in the order shown, with $z$ increasing by two within a row.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Range & Pivot & Successor\\\midrule
+$r=2,\ z=2,\ldots,n-5$ & $10^z1^{n-z-2}0$ & $10^z1^{n-z-4}010$\\
+$r=2,\ z=n-3$ & $10^{n-3}10$ & $10^{n-4}110$\\[2pt]
+$r=1$, first & $101^{n-5}011$ & $101^{n-5}010$\\
+$r=1,\ z=3,\ldots,n-6$ & $10^z101^{n-z-3}$ & $10^z101^{n-z-4}0$\\
+$r=1,\ z=n-4$ & $10^{n-4}101$ & $10^{n-4}100$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The local order checks in \texttt{PivotClose} and its dependencies show that these pairs are consecutive on $P$ and occur in reverse order of use. Thus each successive pair remains in the untouched prefix. For $r=2$ move the last two letters of each successor to the front to compare with the next pivot or finally with $F$. For $r=1$ move four letters for the first successor, two for each intermediate one and three for the last, closing at $E$. The initial pivots are one flip from the respective terminal words. This proves closure. No new edge is incident to a spaced class of weight greater than one, as checked in \texttt{FinePivot}. At the singleton, the only lighter neighbour is excluded. Theorem~\ref{binary} therefore gives Property~S in both directions.
+
+\section{The third band}\label{third}
+For $n=7,9,11,13,15$, the supplement gives explicit cycles of lengths $10,48,174,616,2174$, respectively. The checker in \texttt{FineCert} verifies membership, uniqueness modulo rotation, coverage, adjacency including closure, and the spaced-support condition. We treat every odd $n=2m+1\ge17$ uniformly below. Appendix~\ref{recipes} specifies all the edge families. We give the argument assembling them and indicate where the formal proof discharges each parametric word check.
+
+\subsection{Filling the missing incidences}
+Write $\langle z_1,o_1,\ldots,z_k,o_k\rangle$ for the class of $0^{z_1}1^{o_1}\cdots0^{z_k}1^{o_k}$. In our tables the canonical representative takes the last one to the front. The weight is $\sum o_i$. Removing the out-of-band edges leaves $n-2$ missing incidences at each boundary. The lower incidences, called sources, are
+\[
+\begin{aligned}
+ \sigma&=\langle n-3,3\rangle &&\text{twice},\\
+ X^+_c&=\langle n-3-c,2,c,1\rangle &&(1\le c\le m-1),\\
+ X^-_c&=\langle n-3-c,1,c,2\rangle &&(1\le c\le m-2).
+\end{aligned}
+\]
+The sinks are the upper incidences $Z_a(j)$ for $0\le j\le m-1$ and $Z_g(j)$ for the same range except $j=1$, given by \texttt{za}, \texttt{zg} in Appendix~\ref{recipes}. The formal incidence calculation compares the two neighbours of each weight-two or weight-$(n-2)$ class with these lists, retaining multiplicities. This is important even at the bottom, since $\sigma$ is isolated after restriction.
+
+Use one alternating chain per source occurrence. Write it as
+\[
+ y_0,\ x_1,y_1,\ x_2,y_2,\ \ldots,\ x_L,y_L,\ x_{L+1},
+\]
+where $y_0$ is its source and $x_{L+1}$ its sink. Remove the $L$ path edges $x_i y_i$ (cuts) and insert the $L+1$ edges $y_{i-1}x_i$ (additions). Each $x_i$ has even weight and each $y_i$ odd weight. For example, the first chain from $\sigma$ uses $L=m-3$ and
+\[
+ y_i=\langle n-3-2i,3+2i\rangle,\quad
+ x_i=\langle n-3-2i,1+2i,1,1\rangle\quad(1\le i\le L)
+\]
+with sink $\langle 2,n-4,1,1\rangle$. Clearing the final bit of $y_i$ in canonical form gives $x_i$. In the zero-first notation, $y_{i-1}$ has a zero run two longer than that of $x_i$ and the same first ones-run as $x_i$. Splitting off one final one by a flip in the zero run gives $x_i$ up to rotation.
+
+A switch $(a,b,c,d)$ reserves two path edges $ab,cd$ and offers $ad,cb$ in their place. There are switches $\Lambda_c$ for $2\le c\le m-1$, two further switches $\Sigma,M$, and an additional $R$ when $3\mid n$.
+\begin{lem}[Local checks, computer-assisted]\label{local}
+On the same repaired path $P$ the following hold.
+\begin{enumerate}
+\item The missing incidences are precisely the sources and sinks above.
+\item The cuts and all reserved edges are distinct edge occurrences of the restricted path.
+\item All additions and alternative edges are one-bit edges in the band. Their endpoints each contain two cyclically adjacent ones.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+We describe the checks to make their dependence on the order explicit. Outside the intervals used by repairs, consecutive pairs and the relative order of protected words persist. The exceptional trace below supplies the extra adjacencies inside a repair. The formal proof constructs these properties jointly in \texttt{Board4.fine\_path\_exists}. The incidence equality is \texttt{Board4.deficit\_ok}. The proof of \texttt{Board4.valid} in \texttt{Facts4} checks placement, distinctness and adjacency using the run lists of Appendix~\ref{recipes}. The adjacent ones follow by locating a ones-run of length at least two in each indicated list, including after clearing the bit, as verified by \texttt{Board4.add\_pairs} and \texttt{Board4.switch\_two}. These are proofs with variable $n$ and variable chain indices. The supplement gives the case derivations.
+\end{proof}
+Every internal occurrence loses one edge and gains one. The endpoints gain exactly their missing incidences. Thus the resulting multigraph $D$, with switches still in their original positions, is spanning and 2-regular. This argument counts occurrences even when a word occurs in several chains.
+
+\subsection{A descending step within one chain}
+When $3\mid n$ put $n=3(x+1)=6h+3$ with $x=2h\ge6$. Set
+\[
+ A=10\,1^{x-2}0,\qquad B=10\,1^{x-1},\qquad C=10\,1^{x-4}010 .
+\]
+Here $C$ immediately precedes $A$ at length $x+1$. The repair of $A^3,B^3$ supplies the consecutive trace
+\[
+ CAB,\ CAA,\ A^3,\ ABA,\ CBA,\ CBB.
+\]
+It also places $B^3$ immediately before $\langle1,x,1,2x+1\rangle$ of weight $n-2$. This latter edge accounts for the missing incidence at $Z_g(x)=B^3$. These two facts occur together in \texttt{Board4.Chain5} in \texttt{Exc4}.
+
+By counting the terms of each list in Appendix~\ref{recipes} one gets $L=m-3$, except at $X^+_x$ in this case. Its list \texttt{t1sp} has
+\[
+ L=1+(h-1)+2+2(h-3)+3=3h-1=m-2.
+\]
+A chain gains $n-6$ in weight in $2L+1$ unit steps. Hence all ordinary chains rise throughout, whereas this chain has exactly one descent. It is the cut $ABA,CBA$ from weight $n-5$ to $n-6$. For example, at $n=21$ there are $18\cdot7+8=134$ cuts, including the step from weight 16 to 15. Degree balance did not require monotonicity.
+
+\subsection{Connecting the cycles}
+Let $T$ be the union of $D$ with all the switch alternatives. Write $v\sim w$ for connectivity in $T$. Paths in $T$ may use both options of a switch. We separate this auxiliary connectivity statement from the simultaneous choice of switches.
+
+\begin{lem}\label{merge}
+If $T$ is connected, some choice of the switches makes $D$ a Hamilton cycle.
+\end{lem}
+\begin{proof}
+A loopless 2-regular multigraph consists of cycles, possibly doubled edges. Whenever the two reserved edges of a switch lie on different cycles, use its alternative. Removing the two edges opens two paths whose ends are joined crosswise to give one cycle. Thus components only merge. Previously used switches now have all four endpoints in one component forever. Every unused switch retains its two reserved occurrences by Lemma~\ref{local}. If several components remain, connectivity of $T$ forces an unused alternative joining distinct components. Its two reserved edges are in those respective components, so we can continue. At the end a single cycle on more than two vertices is simple.
+\end{proof}
+
+\lead{Descent in the order of $P$.}
+Break the restricted path at the cuts. Inside any resulting piece, a vertex other than its first is connected to its predecessor. At a first vertex $v$, the local order checks give one of the following possibilities.
+\begin{enumerate}
+\item The vertex is $\sigma$ or $X^+_1$.
+\item The vertex is connected in $T$ to an earlier band vertex.
+\item For $3\mid n$ it can be the exceptional word
+\[
+ u_0=\langle1,x-4,1,3,1,x,1,x-2,1,1\rangle .
+\]
+\end{enumerate}
+Here the comparison uses the positions on the full repaired path. For clarity, the formal case split in \texttt{Join4} inspects the edge entering $v$. At a lower boundary entry $X^+_c$ with $c\ge2$, the switch $\Lambda_c$ and a retained edge connect to the earlier $X^-_{c-1}$. Upper boundary entries have an addition to an earlier vertex. At ordinary cuts the connection is again via an addition, with the exception of $u_0$. The reversed cut between \texttt{mLo} and \texttt{mHi} is bridged by $M$. At the cut into $CBA$, the alternative $CBA$--$CAA$ of $R$ gives the connection. The local order inequalities and exclusions in this case split are proved in \texttt{Disp4} and \texttt{Board4.descend} in \texttt{Join4}.
+
+\lead{The exceptional vertex.}
+The addition $CBA$--$u_0$ points the wrong way for descent from $u_0$. Instead, no new piece starts strictly after $u_0$ and up to and including $CAB$ (\texttt{cu\_avoid}). This connects $u_0$ to $CAB$. The retained edges of the displayed trace in $D$ continue up to $ABA$, including the reserved edge $CAB$--$CAA$. At the far end of this piece there is an addition from
+\[
+ p'=\langle3,x,1,x-2,1,1,1,x-2\rangle
+\]
+to $ABA$, and $p'$ precedes $u_0$. Thus $u_0\sim p'$ (\texttt{Theorem4}, exceptional case).
+
+\lead{Connecting the two roots.}
+In the following route brackets denote run lists. Write $\leftrightarrow$ for a retained interval in either direction, $-$ for an addition, and $\approx$ for a connection using a switch and possibly retained edges.
+\[
+\begin{aligned}
+ X^+_1&\leftrightarrow[n-4,1,1,2]-[n-6,1,1,2,1,1]\\
+ &\leftrightarrow[n-6,1,3,2]\approx X^+_4-[n-7,2,1,1,2,1]\\
+ &\leftrightarrow[n-7,7]-[n-9,7,1,1]\\
+ &\leftrightarrow[n-9,3,1,2,1,2]\approx[n-9,3,2,4]\\
+ &\leftrightarrow[n-9,3,1,2,2,1]-[n-6,3,1,2]\\
+ &\leftrightarrow[n-6,2,1,1,1,1]-X^+_3\approx[n-5,1,2,2]\\
+ &\leftrightarrow[n-5,3,1,1]-\sigma .
+\end{aligned}
+\]
+The interval checks exclude all intervening piece starts in the appropriate direction. They are used in \texttt{roots\_joined} in \texttt{Theorem4}. Strong induction on position now connects every band vertex to $\sigma$. This proves connectivity of $T$.
+
+By Lemma~\ref{merge} the band has a Hamilton cycle. Every retained edge satisfies the bidirectional condition at spaced words by Theorem~\ref{binary}. A nonconstant spaced word has no adjacent ones, so Lemma~\ref{local} excludes such words at every new edge. This proves Property~S in either direction. Applying Theorem~\ref{transfer} to each of the three bands proves Theorem~\ref{bands}.\done
+
+For odd $b$, reversing all digit values by $j\mapsto b-1-j$ gives the same conclusion for bands counting occurrences of the maximum digit. Indeed that count becomes the number of zeros before reversal, and the allowed interval is symmetric under $k\mapsto n-k$.
