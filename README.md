@@ -14,6 +14,14 @@ For every *n* ≥ 5, the construction visits every permutation exactly once in a
 
 The Lean theorem establishes the cycle and equal swap counts. The explicit count follows by summation. See the paper for the proof and the disclosure of substantial generative AI assistance in research, formalization, testing and writing.
 
+### [Optimal binary single-track Gray codes at odd prime powers](05-SingleTrack/05-SingleTrack-v0.3.0.pdf)
+
+25 December 2026 · Version 0.3.0 · Unrefereed preprint
+
+For odd prime powers *n* = *p*^*k* with *k* ≥ 2, the maximum period is $2^n - 2^{n/p}$ for arbitrary head positions. The construction gives a tour of full-period binary necklaces for every closing rotation.
+
+[Proof guide and disclosure](05-SingleTrack/README.md) · [Lean statements](05-SingleTrack/lean/Main.lean) · [Kernel replay](05-SingleTrack/verification.log)
+
 ### [One-bit Gray codes for unlabeled neckties](06-Neckties/main.pdf)
 
 25 December 2026 · Version 0.2.1 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25620361)
@@ -24,4 +32,4 @@ Under reversal and complementation, one-bit paths exist exactly when the positiv
 
 ## Reuse
 
-The manuscript, LaTeX sources and documentation are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean, Python and shell code uses the [MIT License](02-P62/LICENSE-MIT.txt).
+The manuscript, LaTeX sources and documentation are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean, C++, Python and shell code uses the [MIT License](02-P62/LICENSE-MIT.txt).

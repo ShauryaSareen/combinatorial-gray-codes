@@ -1,0 +1,107 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+lean -j1 -DwarningAsError=true -o Neck.olean Neck.lean
+lean -j1 -DwarningAsError=true -o Symmetry.olean Symmetry.lean
+lean -j1 -DwarningAsError=true -o Row/Order.olean Row/Order.lean
+lean -j1 -DwarningAsError=true -o Allocation.olean Allocation.lean
+lean -j1 -DwarningAsError=true -o Cert5.olean Cert5.lean
+lean -j1 -DwarningAsError=true -o Foundation06.olean Foundation06.lean
+lean -j1 -DwarningAsError=true -o Lift.olean Lift.lean
+lean -j1 -DwarningAsError=true -o Base.olean Base.lean
+lean -j1 -DwarningAsError=true -o Bounds.olean Bounds.lean
+lean -j1 -DwarningAsError=true -o Row/Cuts.olean Row/Cuts.lean
+lean -j1 -DwarningAsError=true -o Orbit.olean Orbit.lean
+lean -j1 -DwarningAsError=true -o Parity.olean Parity.lean
+lean -j1 -DwarningAsError=true -o Mixed.olean Mixed.lean
+lean -j1 -DwarningAsError=true -o Transfer.olean Transfer.lean
+lean -j1 -DwarningAsError=true -o Rigidity.olean Rigidity.lean
+lean -j1 -DwarningAsError=true -o Row/Gap.olean Row/Gap.lean
+lean -j1 -DwarningAsError=true -o Raw.olean Raw.lean
+lean -j1 -DwarningAsError=true -o OrbitBound.olean OrbitBound.lean
+lean -j1 -DwarningAsError=true -o Row/Original.olean Row/Original.lean
+'Tracks.oddSymmetryBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Row/Finite.olean Row/Finite.lean
+lean -j1 -DwarningAsError=true -o Columns.olean Columns.lean
+lean -j1 -DwarningAsError=true -o Row/Prime.olean Row/Prime.lean
+lean -j1 -DwarningAsError=true -o Rows.olean Rows.lean
+lean -j1 -DwarningAsError=true -o Corollaries.olean Corollaries.lean
+lean -j1 -DwarningAsError=true -o Rotation.olean Rotation.lean
+'RowPair.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Normalized.olean Normalized.lean
+lean -j1 -DwarningAsError=true -o Residues.olean Residues.lean
+'RowPair.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Components.olean Components.lean
+lean -j1 -DwarningAsError=true -o Decomposition.olean Decomposition.lean
+lean -j1 -DwarningAsError=true -o Generator.olean Generator.lean
+lean -j1 -DwarningAsError=true -o Maximal.olean Maximal.lean
+lean -j1 -DwarningAsError=true -o Count.olean Count.lean
+lean -j1 -DwarningAsError=true -o Power.olean Power.lean
+'Gray06E.primePowerUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gray06E.primePowerCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gray06E.primePowerLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Sands.olean Sands.lean
+lean -j1 -DwarningAsError=true -o Dilation.olean Dilation.lean
+lean -j1 -DwarningAsError=true -o Bridge.olean Bridge.lean
+'Gray06F.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gray06F.exactNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gray06F.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gray06F.optimumPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Factor.olean Factor.lean
+'Multiplier.reducedFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Results.olean Results.lean
+'PrimeTracks.sands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTracks.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTracks.fromTour' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Equality.olean Equality.lean
+'PrimeTracks.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gray06D.q9_correct' depends on axioms: [propext, Quot.sound]
+'Gray06F.exactNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Circuit.olean Circuit.lean
+lean -j1 -DwarningAsError=true -o Root.olean Root.lean
+'PrimeTracks.root_for_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Insertion.olean Insertion.lean
+'PrimeTracks.fromPlan' depends on axioms: [propext, Quot.sound]
+'PrimeTracks.nineTours' depends on axioms: [propext, Quot.sound]
+'PrimeTracks.optimum_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Lace.olean Lace.lean
+'LocalCube.lace' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Double.olean Double.lean
+'LocalCube.two_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o CellDefs.olean CellDefs.lean
+lean -j1 -DwarningAsError=true -o CellRows.olean CellRows.lean
+lean -j1 -DwarningAsError=true -o CellCube.olean CellCube.lean
+lean -j1 -DwarningAsError=true -o CellFree.olean CellFree.lean
+lean -j1 -DwarningAsError=true -o CellTour.olean CellTour.lean
+lean -j1 -DwarningAsError=true -o CellGeometry.olean CellGeometry.lean
+lean -j1 -DwarningAsError=true -o CellHop.olean CellHop.lean
+lean -j1 -DwarningAsError=true -o Growth.olean Growth.lean
+lean -j1 -DwarningAsError=true -o CellChain.olean CellChain.lean
+'Growth.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Select.olean Select.lean
+'RowCell.chain_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o CellOffset.olean CellOffset.lean
+'Select.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Blocks.olean Blocks.lean
+'RowCell.every_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Low.olean Low.lean
+'Assemble.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Keep.olean Keep.lean
+'Assemble.core_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Fill.olean Fill.lean
+'Assemble.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assemble.hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Final.olean Final.lean
+'Assemble.every_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Main.olean Main.lean
+@PrimeTracks.everyTour : ∀ {p k a : Nat},
+  Gray06E.PrimeDiv p → p % 2 = 1 → 1 ≤ k → a < p ^ k * p → PrimeTracks.Tour (p ^ k * p) a
+@PrimeTracks.optimum : ∀ {p k : Nat},
+  Gray06E.PrimeDiv p → p % 2 = 1 → 1 ≤ k → Gray06F.Optimum (p ^ k * p) (2 ^ (p ^ k * p) - 2 ^ p ^ k)
+def Gray06E.PrimeDiv : Nat → Prop :=
+fun p => 1 < p ∧ ∀ (i : Nat), i ∣ p → i = 1 ∨ i = p
+def Gray06F.Optimum : Nat → Nat → Prop :=
+fun n L => Nonempty (Tracks.Code n L) ∧ ∀ (P : Nat) (a : Tracks.Code n P), P ≤ L
+'PrimeTracks.everyTour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTracks.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -DwarningAsError=true -o Plain.olean Plain.lean
+'Plain.plain_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replay passed [Plain]: 2439 safe declarations, 2024 theorem declarations (including generated helpers); skipped 14 unsafe/partial compiler declarations

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: Please cite the associated preprint.
+title: Optimal binary single-track Gray codes at odd prime powers
+version: 0.3.0
+date-released: 2026-12-25
+authors:
+  - family-names: Sareen
+    given-names: Shaurya
+    orcid: https://orcid.org/0009-0007-6564-8050
+    affiliation: Independent Researcher, New Delhi, India
