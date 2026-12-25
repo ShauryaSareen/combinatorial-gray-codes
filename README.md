@@ -16,7 +16,7 @@ The Lean theorem establishes the cycle and equal swap counts. The explicit count
 
 ### [One-bit Gray codes for unlabeled neckties](06-Neckties/main.pdf)
 
-25 December 2026 · Version 0.2.1 · Unrefereed preprint
+25 December 2026 · Version 0.2.1 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25620361)
 
 Under reversal and complementation, one-bit paths exist exactly when the positive length is not divisible by four. Cycles additionally require length at least five. The paper extends the classification to arbitrary coordinate involutions.
 
