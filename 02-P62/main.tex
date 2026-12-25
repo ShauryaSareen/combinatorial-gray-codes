@@ -1,0 +1,169 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,tikz}
+\definecolor{ink}{HTML}{142F44}
+\definecolor{teal}{HTML}{05695F}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Shaurya Sareen}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily\shorttitle}
+\fancyhead[R]{\small\color{ink}\sffamily Shaurya Sareen}
+\fancyfoot[C]{\thepage}
+\newcommand{\front}[1]{%
+\thispagestyle{plain}\hypersetup{pdftitle={#1}}
+\begin{center}
+{\color{ink}\LARGE\bfseries #1\par}\vspace{11pt}
+{\large Shaurya Sareen\par}
+\smallskip
+{\small Independent Researcher, New Delhi, India\\
+\href{https://orcid.org/0009-0007-6564-8050}{ORCID 0009-0007-6564-8050}\\[5pt]
+25 December 2026 $\cdot$ Unrefereed preprint v0.1.0\\
+\href{https://doi.org/10.5281/zenodo.25618399}{doi.org/10.5281/zenodo.25618399}}
+\end{center}}
+\raggedbottom
+\newcommand{\shorttitle}{Balanced Hamilton cycles in the permutahedron}
+\begin{document}
+\front{Balanced Hamilton cycles in the permutahedron}
+\begin{abstract}
+For every $n\ge5$ we construct a cyclic ordering of the permutations of $[n]$ using each of the $n-1$ adjacent position swaps exactly $n(n-2)!$ times. Two synchronized walks on $n-2$ letters specify the order of the insertion classes of two new letters. Within a pair of classes we arrange a deficit of two occurrences of any prescribed swap. The two transitions to the next classes make up this deficit. A finite family of local path modifications suffices for all orders.
+\end{abstract}
+
+\section{Balance on a line}
+
+Write $s_i$ for the interchange of positions $i,i+1$ in a word, $1\le i<n$. We label the corresponding edge of the permutahedron by $i$. For example, both $1234\to1324$ and $2143\to2413$ have label 2. A cycle is \emph{balanced} if the numbers of edges of the different labels are equal, counting the closing edge.
+
+\begin{theorem}\label{thm}
+For every $n\ge5$, the permutahedron on $S_n$ admits a balanced Hamilton cycle.
+\end{theorem}
+
+The question appears in Gregor, Merino and M\"utze \cite[Q7]{GMM} and in M\"utze's survey \cite[P62]{survey}. Order five was known, and order four is impossible. Lauff and Tiemens \cite[\S5.2]{LT} ask for balance in odd orders and for the largest common edge multiplicity in a simple cycle in even orders. Theorem~\ref{thm} gives this maximum for every $n\ge5$, since $(n-1)r\le n!$ and the construction attains $r=n(n-2)!$.
+
+Allowing the extra swap of positions $n$ and 1 gives a different problem, with $n$ generators and target $(n-1)!$, solved for odd $n$ by \cite[Theorem 5.7]{GMM} and even $n$ by \cite[Theorem 3]{LT}. The unrestricted problem in \cite{LT} allows every pair of positions. In the ordinary permutahedron the generalized prism construction of \cite[\S3]{KM} traverses each prism with a fixed unordered pair of last letters in one piece. For $n>5$ it therefore uses $s_{n-2}$ only $\binom n2$ times. Our insertion classes allow the positions of two distinguished letters to vary throughout the class.
+
+\section{Two walks with a common label sequence}
+
+A walk of length $a$ has $a$ \emph{departures}, one vertex for each outgoing step. Its final vertex is omitted from this list.
+\begin{lemma}\label{sync}
+For $m\ge4$ there are two walks of length $m!/2$ in $S_m$ with identical label sequences. Each ends at the start of the other, and their combined departures contain every permutation exactly once.
+\end{lemma}
+\begin{proof}
+At $m=4$ apply the string $232123232121$ to both $1234$ and $2143$. Their departures are respectively
+\[
+\begin{array}{rrrrrr}
+1234&1324&1342&1432&4132&4312\\
+4321&4231&4213&4123&1423&1243\\ \midrule
+2143&2413&2431&2341&3241&3421\\
+3412&3142&3124&3214&2314&2134
+\end{array}
+\]
+and the last swaps exchange the starts. To increase $m$ by one, append the new letter on the right in both starting words. Before each old step sweep it all the way to the opposite end, then perform the old step, increasing its label by one if the new letter is on the left. The two walks remain synchronized. As $m!/2$ is even, both end with the new letter on the right. For every old departure the sweep and the old step depart from all $m+1$ insertions of that word. Deletion distinguishes different old departures.
+\end{proof}
+
+Fix $n\ge8$, let $m=n-2$, and denote the two new letters by $X,Y$. For $w\in S_m$, the \emph{fibre} over $w$ consists of all $n(n-1)$ words obtained by inserting $X,Y$ into $w$. Define
+\[
+ R(w)=wYX,\qquad L(w)=
+ \begin{cases}YwX& n\text{ odd},\\XYw& n\text{ even}.\end{cases}
+\]
+A path within one fibre depends only on the positions of the new letters.
+\begin{lemma}\label{pair}
+For every $1\le j<n$ there are two spanning paths from $R(w)$ to $L(w)$ in the fibre over $w$ whose combined number of edges of label $i$ is $2n-2[i=j]$. Here brackets denote indicators.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm} assuming Lemma~\ref{pair}]
+For $n=5,6,7$ use the explicit certificates in the appendix. For $n\ge8$ use Lemma~\ref{sync}. At each even step index, starting at zero, traverse the current fibre from $R$ to $L$, and at each odd index from $L$ to $R$. Then apply the ordinary step. The ordinary letters are contiguous at both endpoints. Its label at $R$ is unchanged and at $L$ is increased by one or two according to the parity of $n$. Thus both walks have the same connecting label $j$ at this index.
+
+Use the two paths of Lemma~\ref{pair}, one in each of the two distinct fibres, in the required direction. Each label now occurs $2n$ times across the paths and the two connecting edges. After an even number $m!/2$ of steps the walks end at each other's starts at $R$. Concatenation gives a single cycle covering every fibre once and using each label $2n(m!/2)$ times.
+\end{proof}
+
+\section{Switching paths in an insertion array}
+
+Let $x$ be the position of $X$ and let $r$ be the position of $Y$ after deleting $X$. This gives an array of $n$ columns and $n-1$ rows. Moving between columns $x,x+1$ in a row has label $x$, including when $X$ passes $Y$. Moving between rows $r,r+1$ at column $x$ has label $r+1$ if $x\le r$ and label $r$ if $x\ge r+2$. At $x=r+1$ the inserted $X$ separates the two letters of the proposed swap.
+
+Start at $(n,n-1)$ and sweep the rows in decreasing order, alternating directions. The turn between rows $r,r+1$ is at column 1 if $r\equiv n\pmod2$ and at column $n$ otherwise. The last vertex is $L(w)$. Each label occurs horizontally $n-1$ times. A turn contributes once to $r+1$ on the left and to $r$ on the right, giving counts $b_i$ as follows.
+\[
+\begin{array}{c|ccc}
+& b_i=n-1 & b_i=n & b_i=n+1\\ \hline
+n\text{ odd}&i\text{ odd}&i=n-1&i\text{ even},\ i<n-1\\
+n\text{ even}&i\text{ even}&i=1,n-1&i\text{ odd},\ 1<i<n-1
+\end{array}
+\]
+
+An operation $(r,x,y)$ replaces the two horizontal edges at label $x$ in rows $r,r+1$ by the vertical sides of that square, and does the same at label $y$ in rows $r+1,r+2$. Require $1\le r\le n-3$, $1\le x,y<n$, and
+\[
+ x\notin\{r,r+1\},\qquad y\notin\{r+1,r+2\}.
+\]
+If the turn between $r,r+1$ is on the left require $x>y$, otherwise $x<y$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.51cm]
+\foreach \a in {0,10.6}{
+\foreach \j in {0,1,2}\foreach \i in {1,...,9}{\fill[ink] (\a+\i,\j) circle(1.55pt);}
+\draw[thick,ink] (\a+1,2)--(\a+1,1) (\a+9,1)--(\a+9,0);}
+\draw[thick,ink] (9,2)--(1,2) (1,1)--(9,1) (9,0)--(1,0);
+\draw[thick,ink] (18.6,2)--(11.6,2) (11.6,1)--(12.6,1) (13.6,1)--(18.6,1) (19.6,0)--(13.6,0) (12.6,0)--(11.6,0);
+\draw[very thick,teal] (18.6,2)--(18.6,1) (19.6,2)--(19.6,1) (12.6,1)--(12.6,0) (13.6,1)--(13.6,0);
+\draw[->] (9.55,1)--(11.05,1);
+\end{tikzpicture}\\
+\small The operation $(3,8,2)$ for $n=9$, with row 3 on top.
+\end{center}
+
+Write $A,B,C$ for the three rows in increasing order and $A[u,v]$ for an inclusive segment in either direction. With a left turn the new path, read from $A$ to $C$, is
+\[
+A[n,x+1],\ B[x+1,n],\ C[n,y+1],\ B[y+1,x],\ A[x,1],\ B[1,y],\ C[y,1].
+\]
+The segments partition each row even at $x=y+1$. The right-turn case follows by exchanging $A,C$ and $x,y$. Thus endpoints are preserved, and operations on disjoint row triples compose. In units of two uses the count change is
+\[
+ \Delta(r,x,y)=e_{r+[x<r]}+e_{r+1+[y<r+1]}-e_x-e_y ,
+\]
+where $e_i$ is the $i$th unit vector. Both new vertical edges in a square have the same label by the exclusions above.
+
+\section{Prescribing the deficit}
+\begin{proof}[Proof of Lemma~\ref{pair}]
+Start with two copies of the sweep. The sum of their operations' change vectors must equal $(n-b_i)_{i=1}^{n-1}-e_j$. Partition the $n-1$ rows and identically numbered labels into blocks. If at most 14 remain, take them all. Otherwise first remove a block of size 7 if the remaining size is odd, and then take blocks of size 8 until at most 14 remain. The final size is at least 7 and is even whenever there are several blocks.
+
+For a block of size $k$ following $h$ rows, add $h$ to each entry of its local operations. The local left-turn condition is $r\not\equiv k\pmod2$ since $h+k\equiv n-1\pmod2$. Put $a_i=1$ for $i\not\equiv k\pmod2$, and $a_i=-1$ otherwise. For each $7\le k\le14$ and $1\le t\le k$ the two columns in the appendix have combined change
+\begin{equation}\label{id}
+ a+e_k+[k\text{ odd}]e_1-e_t.
+\end{equation}
+This finite identity can be checked row by row. For each column mark the triples of rows and check disjointness, the ranges, exclusions and ordering above. For each listed operation add one at both positive indices in $\Delta$ and subtract one at $x,y$. For instance $(k,t)=(8,1)$ gives positive indices $3,5,7,8$ and negative indices $8,2,4,6$. For each even $k$ the row $t=2$ also contains exactly one operation $(3,x,2)$ across its two columns.
+
+Choose $t=k$ in all nonfinal blocks. Their right corrections cancel. Only the initial block can be odd, precisely for even $n$, giving the needed correction at label 1. The translated alternating vectors together with this correction and $e_{n-1}$ equal $(n-b_i)_i$ by the count table.
+
+Let the last block begin after $h$ rows. If $j>h$ use $t=j-h$ there. Otherwise use $t=2$ in this even block and replace the unique translated operation $(h+3,h+x,h+2)$ just identified by $(h+3,h+x,j)$. Both possible third entries are below $h+4$ and smaller than $h+x$, so the changed operation stays admissible. Its contribution changes by $e_{h+2}-e_j$. Reuse of a column in an earlier block causes no conflict because the affected rows are disjoint. This establishes the required deficit.
+\end{proof}
+
+\clearpage
+\section{The exceptional order}
+
+For completeness we give a short argument for the known exception $n=4$ in \cite[P62]{survey}. In fact no spanning 2-regular subgraph has eight edges of each label. Its complement in the cubic permutahedron would be a perfect matching using four edges of each label, since each label occurs twelve times in the graph.
+
+Partition $S_4$ into six squares by the unordered set $A$ of letters in the first two positions. Within a square the moves are $s_1,s_3$. Each $s_2$ edge goes to a set $B$ meeting $A$ in one letter, and there is exactly one such edge for each adjacent pair $A,B$. Indeed, the deleted letter must be in position 2, the inserted letter in position 3, and the common letter in position 1. Thus contracting the squares and retaining the $s_2$ edges gives the octahedral graph, a complete tripartite graph with complementary pairs as parts.
+
+The four matching edges labelled 2 must project to an even subgraph, since the remaining vertices of each square are matched within it. Four edges of a simple even graph must form a 4-cycle. In each visited square the two corners used by those edges must be adjacent, as the other two corners are matched together. Adjacent corners differ by $s_1$ or $s_3$, so their two outgoing $s_2$ moves either insert the same letter or delete the same letter. The two neighboring sets on the projected cycle consequently meet in one letter. Applying this at successive vertices forces both diagonals of the cycle in the octahedral graph, contradicting the absence of a 4-clique.
+
+\paragraph{Independent checks.}
+A direct traversal of all perfect matchings at order four gives 169 matchings and no balanced complement. Of these matchings 44 have connected complements, agreeing with an independent enumeration of 88 oriented Hamilton cycles rooted at the identity. For positive instances a separate checker reads the digits and triples from the appendix source, assembles undirected paths in the insertion arrays and tests each edge on actual permutations. It checks all 609 choices of $(n,j)$ with $8\le n\le36$, as well as complete balanced cycles for $5\le n\le9$. These larger finite examples are implementation tests.
+
+\paragraph{Verification and provenance.}
+The accompanying Lean 4.26.0 development proves \texttt{P62.balanced\_permutations} using symbols $0,\ldots,n-1$ and one-based labels. It gives a closed walk, one departure for each permutation, and equal label counts. The explicit multiplicity follows by summation. The project supplied the formal development and certificates. A fresh kernel replay and an independent implementation checking the printed certificates accompany this preprint. The author synthesised intermediate results, proposed a candidate proof strategy and identified prior work for comparison. Generative AI systems contributed substantially to the construction, formal proofs, computational testing, literature review and drafting. These checks do not establish priority or constitute external peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Finite certificates}
+For each of the three small orders start at the identity. Read the digits as position labels and ignore line breaks. To verify, keep a set of departures and a counter per label. Before each swap check that the current permutation is new, insert it, and increment the counter of the swap. After the last swap check return to the identity. Direct evaluation gives
+\[
+\begin{array}{c|rrr}
+n&\text{block length}&\text{distinct departures}&\text{uses per label}\\\hline
+5&24&120&30\\6&240&720&144\\7&720&5040&840
+\end{array}
+\]
+The two tables that follow give all 84 local witnesses for~\eqref{id}.
+\input{certificates}
+\end{document}

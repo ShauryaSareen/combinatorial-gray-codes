@@ -1,0 +1,30 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Base
+Table
+'P62.table' depends on axioms: [propext, Quot.sound]
+Schedule
+Fibre
+IngredientB
+Parallel
+Seed
+Assembly
+Small
+'P62.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordinary
+'P62.balanced_permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive P62.Follow : P62.P → List (P62.P × Nat) → P62.P → Prop
+number of parameters: 0
+constructors:
+P62.Follow.edge : ∀ {p q : P62.P} {i : Nat}, P62.Adj p q i → P62.Follow p [(p, i)] q
+P62.Follow.join : ∀ {p q s : P62.P} {l m : List (P62.P × Nat)},
+  P62.Follow p l q → P62.Follow q m s → P62.Follow p (l ++ m) s
+def P62.Adj : P62.P → P62.P → Nat → Prop :=
+fun p q i => ∃ a b x y, i = List.length a + 1 ∧ p = a ++ x :: y :: b ∧ q = a ++ y :: x :: b
+P62.balanced_permutations (n : Nat) (h : 5 ≤ n) :
+  ∃ p L,
+    P62.Follow p L p ∧
+      (∀ (z : List Nat), List.count z (List.map Prod.fst L) = if z.isPerm (List.range n) = true then 1 else 0) ∧
+        ∀ (i j : Nat),
+          1 ≤ i → i < n → 1 ≤ j → j < n → List.count i (List.map Prod.snd L) = List.count j (List.map Prod.snd L)
+'P62.balanced_permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean kernel replay passed. 794 declarations above Std, including 608 theorem declarations (including auxiliaries).

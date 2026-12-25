@@ -1,0 +1,9 @@
+Local certificate identities and admissibility: 84
+Order 4, perfect matchings, connected complements, balanced complements: 169 44 0
+Order 4, oriented Hamilton cycles based at identity: [((5, 9, 10), 24), ((6, 12, 6), 32), ((9, 6, 9), 8), ((10, 9, 5), 24)]
+Closed tour 5 120 [30, 30, 30, 30]
+Closed tour 6 720 [144, 144, 144, 144, 144]
+Closed tour 7 5040 [840, 840, 840, 840, 840, 840]
+Closed tour 8 40320 [5760, 5760, 5760, 5760, 5760, 5760, 5760]
+Closed tour 9 362880 [45360, 45360, 45360, 45360, 45360, 45360, 45360, 45360]
+Path pairs checked from 8 to 36, all deficits: 609

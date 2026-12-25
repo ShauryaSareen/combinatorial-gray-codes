@@ -1,0 +1,25 @@
+\begin{thebibliography}{1}
+
+\bibitem{GMM}
+Petr Gregor, Arturo Merino, and Torsten M{\"u}tze.
+\newblock The {Hamilton} compression of highly symmetric graphs, 2023.
+\newblock \href{https://arxiv.org/abs/2205.08126v2}{arXiv:2205.08126v2}.
+
+\bibitem{KM}
+Elena~V. Konstantinova and Alexey~N. Medvedev.
+\newblock Small cycles, generalized prisms and {Hamiltonian} cycles in the
+  bubble-sort graph, 2021.
+\newblock \href{https://arxiv.org/abs/1901.03917v3}{arXiv:1901.03917v3}.
+
+\bibitem{LT}
+Robert Lauff and Lucca Tiemens.
+\newblock Balanced {Gray} codes for permutations and rainbow cycles for
+  associahedra, 2026.
+\newblock \href{https://arxiv.org/abs/2507.19293v2}{arXiv:2507.19293v2}.
+
+\bibitem{survey}
+Torsten M{\"u}tze.
+\newblock Combinatorial {Gray} codes---an updated survey, 2024.
+\newblock \href{https://arxiv.org/abs/2202.01280v4}{arXiv:2202.01280v4}.
+
+\end{thebibliography}
