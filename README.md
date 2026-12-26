@@ -4,6 +4,14 @@
 
 ## Preprints
 
+### [Balanced star transpositions by a cyclic lift](07-P63/paper/balanced-star-transpositions.pdf)
+
+26 December 2026 · Version 1.0.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25647359)
+
+For *n* ≥ 3, a balanced cyclic listing of all permutations by star transpositions exists exactly when *n* ≠ 4. Each star transposition occurs *n*(*n*−2)! times, including the closing step. The paper also classifies prescribed symmetries with two fixed letters for *n* ≥ 6.
+
+[Reproduction instructions](07-P63/README.md) · [Lean theorems](07-P63/lean/Final.lean) · [Verification review](07-P63/docs/REVIEW.md) · [AI disclosure](07-P63/docs/AI-DISCLOSURE.md)
+
 ### [Unit-step Gray paths and cycles for necklaces](01-03-04-Necklaces/paper/main.pdf)
 
 25 December 2026 · Version 1.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25633739)

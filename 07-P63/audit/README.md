@@ -1,0 +1,1 @@
+Files of the independent audit (docs/ADVERSARIAL-AUDIT.md). The two Lean files import the finished build. After `cd lean && lake build`, run `lake env lean ../audit/AuditStatements.lean` and `lake env lean ../audit/Uses.lean`. The Python files need only the standard library: `python3 audit_direct.py 7 6` (n, runs per twist) and `python3 manuscript_checks.py`.

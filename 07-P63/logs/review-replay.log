@@ -1,0 +1,51 @@
+Consolidated staged replay, Lean 4.26.0. One successful result per module.
+replayed Foundation: 0 declarations, 0 theorems, 0 compiler helpers skipped, 0 shared with imports (7.6s)
+replayed LaceDefs: 31 declarations, 12 theorems, 3 compiler helpers skipped, 0 shared with imports (7.8s)
+replayed Lift: 8 declarations, 5 theorems, 0 compiler helpers skipped, 0 shared with imports (8.2s)
+replayed Polygon: 17 declarations, 2 theorems, 3 compiler helpers skipped, 0 shared with imports (9.0s)
+replayed Frame: 73 declarations, 46 theorems, 1 compiler helpers skipped, 0 shared with imports (16.7s)
+replayed Voltage: 29 declarations, 21 theorems, 2 compiler helpers skipped, 0 shared with imports (10.6s)
+replayed Small: 11 declarations, 4 theorems, 1 compiler helpers skipped, 0 shared with imports (11.4s)
+replayed Star: 106 declarations, 71 theorems, 0 compiler helpers skipped, 0 shared with imports (13.7s)
+replayed Four: 5 declarations, 2 theorems, 1 compiler helpers skipped, 0 shared with imports (25.8s)
+replayed Skeleton: 35 declarations, 29 theorems, 0 compiler helpers skipped, 0 shared with imports (9.1s)
+replayed Representatives: 7 declarations, 6 theorems, 0 compiler helpers skipped, 0 shared with imports (10.0s)
+replayed Interface: 89 declarations, 30 theorems, 4 compiler helpers skipped, 0 shared with imports (8.9s)
+replayed Twists: 22 declarations, 16 theorems, 0 compiler helpers skipped, 0 shared with imports (7.6s)
+replayed Three: 28 declarations, 16 theorems, 0 compiler helpers skipped, 0 shared with imports (6.8s)
+replayed LaceFour: 23 declarations, 10 theorems, 1 compiler helpers skipped, 0 shared with imports (17.7s)
+replayed Branch1: 2 declarations, 2 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Group: 78 declarations, 75 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed QuotientDefs: 111 declarations, 52 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Walks: 94 declarations, 65 theorems, 7 compiler helpers skipped, 0 shared with imports
+replayed Branch2: 2 declarations, 2 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Branch3: 2 declarations, 2 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed LaceBase: 115 declarations, 85 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Lift63: 41 declarations, 37 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Root: 2 declarations, 2 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Parity: 116 declarations, 113 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Balance63: 23 declarations, 23 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Lace: 41 declarations, 32 theorems, 1 compiler helpers skipped, 0 shared with imports
+replayed Relabel: 19 declarations, 18 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed NoFour: 60 declarations, 52 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Voltage63: 29 declarations, 25 theorems, 1 compiler helpers skipped, 0 shared with imports
+replayed BoardLace: 62 declarations, 45 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Bridge: 50 declarations, 49 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Quotient63: 71 declarations, 64 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Count: 55 declarations, 48 theorems, 1 compiler helpers skipped, 0 shared with imports
+replayed Final63: 25 declarations, 24 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Direct: 90 declarations, 70 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Original: 45 declarations, 29 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Sufficiency63: 24 declarations, 21 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed OriginalSymmetry: 35 declarations, 28 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Necessity63: 38 declarations, 37 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Cycle: 95 declarations, 64 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Assembly: 15 declarations, 15 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Quotient63Final: 12 declarations, 12 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Direct5: 8 declarations, 7 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed SourceBridge: 17 declarations, 17 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Certified: 117 declarations, 102 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed SmallCases: 1 declarations, 1 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Final: 12 declarations, 12 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed SixOriginal: 3 declarations, 2 theorems, 0 compiler helpers skipped, 0 shared with imports
+REPLAY OK: 49 modules

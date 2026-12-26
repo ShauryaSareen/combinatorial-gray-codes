@@ -1,0 +1,42 @@
+{
+  "title": "Balanced star transpositions by a cyclic lift",
+  "upload_type": "publication",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Sareen, Shaurya",
+      "affiliation": "Independent researcher, New Delhi, India"
+    }
+  ],
+  "description": "<p>A cyclic listing of all permutations of n letters by star transpositions, using each transposition equally often, exists for n at least 3 if and only if n is not 4. The code is MIT licensed. The paper and documentation use CC BY 4.0. This archive contains the manuscript and a complete proof in Lean 4.26.0 (Std only), together with a classification for n at least 6 when the letter permutation fixes at least two letters and its (n−1)st power is the identity. It answers Q8 of Gregor, Merino and M&uuml;tze (P63 in M&uuml;tze's survey). Prepared with substantial use of AI systems; see docs/AI-DISCLOSURE.md. Not externally peer reviewed.</p>",
+  "keywords": [
+    "combinatorial Gray code",
+    "star transposition",
+    "Hamilton cycle",
+    "star graph",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2205.08126",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00026-023-00674-y",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2202.01280",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "publication_type": "preprint",
+  "doi": "10.5281/zenodo.25647359",
+  "license": "cc-by-4.0",
+  "publication_date": "2026-12-26"
+}

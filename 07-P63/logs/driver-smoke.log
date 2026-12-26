@@ -1,0 +1,12 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+build Foundation rc=0 0.8s
+build Lift rc=0 1.1s
+'StarLift.cyclicLift' depends on axioms: [propext]
+'StarLift.totalAfterChange' depends on axioms: [propext, Quot.sound]
+build Star rc=0 5.3s
+'Star.starLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD OK: 3 modules
+replayed Foundation: 0 declarations, 0 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Lift: 8 declarations, 5 theorems, 0 compiler helpers skipped, 0 shared with imports
+replayed Star: 106 declarations, 71 theorems, 0 compiler helpers skipped, 0 shared with imports
+REPLAY OK: 3 modules

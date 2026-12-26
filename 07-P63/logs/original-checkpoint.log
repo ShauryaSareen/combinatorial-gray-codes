@@ -1,0 +1,72 @@
+rc=0 1s :: lean -o Foundation.olean Foundation.lean
+'StarLift.cyclicLift' depends on axioms: [propext]
+'StarLift.totalAfterChange' depends on axioms: [propext, Quot.sound]
+rc=0 0s :: lean -s 200000 -o Lift.olean Lift.lean
+'Star.starLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 2s :: lean -s 200000 -o Star.olean Star.lean
+'Star.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 0s :: lean -s 200000 -o Representatives.olean Representatives.lean
+'Star.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 1s :: lean -s 200000 -o Twists.olean Twists.lean
+'Voltage.joined' depends on axioms: [propext, Quot.sound]
+'Three.cycle' depends on axioms: [propext, Quot.sound]
+rc=0 1s :: lean -s 200000 -o Three.olean Three.lean
+rc=0 1s :: lean -s 200000 -o Voltage.olean Voltage.lean
+'StarSmall.certificate5' does not depend on any axioms
+'StarSmall.certificate6' does not depend on any axioms
+rc=0 1s :: lean -s 200000 -o Small.olean Small.lean
+'Polygon.table' does not depend on any axioms
+rc=0 1s :: lean -s 200000 -o Polygon.olean Polygon.lean
+'Four.none12' does not depend on any axioms
+rc=0 6s :: lean -s 200000 -o Four.olean Four.lean
+'Four.first1' does not depend on any axioms
+rc=0 10s :: lean -s 200000 -o Branch1.olean Branch1.lean
+Mem:              15           0          14           0           0          15
+'Four.first2' does not depend on any axioms
+rc=0 10s :: lean -s 200000 -o Branch2.olean Branch2.lean
+Mem:              15           0          14           0           0          15
+'Four.first3' does not depend on any axioms
+rc=0 11s :: lean -s 200000 -o Branch3.olean Branch3.lean
+Mem:              15           0          14           0           0          15
+'Four.allStarts' does not depend on any axioms
+rc=0 0s :: lean -s 200000 -o Root.olean Root.lean
+Replayed StarLift.cyclicLift
+Replayed StarLift.totalAfterChange
+Replayed StarSmall.certificate5
+Replayed StarSmall.certificate6
+Replayed Star.starLift
+Replayed Star.normalize
+Replayed Star.transversal
+Replayed Polygon.table
+Replayed Voltage.joined
+Replayed Three.cycle
+Excluded 6 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 206 declarations above Std, including 125 theorem declarations (including auxiliaries).
+rc=0 5s :: lean -s 200000 --run Replay.lean
+Replayed Star.untwisted
+Replayed Star.corrected
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 22 declarations above Star, including 16 theorem declarations (including auxiliaries).
+rc=0 2s :: lean -s 200000 --run ReplayTwists.lean
+Replayed Four.none12
+Excluded 1 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 5 declarations above dependencies, including 2 theorem declarations (including auxiliaries).
+rc=0 7s :: lean -s 200000 --run ReplayFour.lean Four
+Replayed Four.first1
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above dependencies, including 2 theorem declarations (including auxiliaries).
+rc=0 13s :: lean -s 200000 --run ReplayFour.lean Branch1
+Replayed Four.first2
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above dependencies, including 2 theorem declarations (including auxiliaries).
+rc=0 12s :: lean -s 200000 --run ReplayFour.lean Branch2
+Replayed Four.first3
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above dependencies, including 2 theorem declarations (including auxiliaries).
+rc=0 12s :: lean -s 200000 --run ReplayFour.lean Branch3
+Replayed Four.allStarts
+Excluded 0 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 2 declarations above dependencies, including 2 theorem declarations (including auxiliaries).
+rc=0 2s :: lean -s 200000 --run ReplayFour.lean Root
+ALLDONE

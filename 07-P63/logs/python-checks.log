@@ -1,0 +1,22 @@
+5 shift 1 letter images (1, 0, 2, 3, 4) verified on 120 vertices
+6 shift 3 letter images (0, 1, 2, 3, 4, 5) verified on 720 vertices
+4 24 rooted paths checked
+5 120 rooted paths checked
+n=4 rooted oriented cycle counts Counter({(4, 10, 10): 36})
+n 5 vertices 120 shift 1 per generator 30
+n 6 vertices 720 shift 3 per generator 144
+n 7 vertices 5040 shift 1 per generator 840
+n 8 vertices 40320 shift 1 per generator 5760
+n 9 vertices 362880 shift 1 per generator 45360
+6 720 rooted paths checked
+n 6 twists 1 all total +1; q values [4]
+n 7 twists 30 all total +1; q values [4, 10, 12, 18, 20, 22, 24, 28]
+n 8 twists 1 all total +1; q values [76]
+exhaustive 7 30 admissible twists, 24 moving 3
+exhaustive 8 1 admissible twists, 0 moving 3
+n 9 twists 3 all total +1; q values [704, 720, 1440]
+one per conjugacy class 9 3 admissible twists, 1 moving 3
+
+real	0m2.976s
+user	0m4.156s
+sys	0m0.149s

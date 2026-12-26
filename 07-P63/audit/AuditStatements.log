@@ -1,0 +1,11 @@
+'auditSymmetry_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.prescribedAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.symmetricAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+prescribedSymmetry_six : ∀ (n : Nat),
+  6 ≤ n →
+    ∀ (t : Star.Board (n - 1)),
+      Admissible t →
+        ((∃ L v, IsHamCycle v ∧ EdgeInvariant v (twist t)) ↔ sign t = (-1) ^ (n - 2)) ∧
+          ∀ (L : Nat) (v : Fin L → Star.Board (n - 1)), IsHamCycle v → EdgeInvariant v (twist t) → IsBalanced v
+'P63.prescribedSymmetry_six' depends on axioms: [propext, Classical.choice, Quot.sound]

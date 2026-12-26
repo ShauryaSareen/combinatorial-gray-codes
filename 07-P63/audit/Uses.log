@@ -1,0 +1,9 @@
+Star.starLift: false
+StarLift.cyclicLift: false
+Polygon.table: false
+Voltage.joined: false
+P63.D.quotient_cycle: true
+P63.layer_laceability: true
+P63.supportedLaceability: false
+Four.allStarts: true
+P63.Q.quotientLift: true

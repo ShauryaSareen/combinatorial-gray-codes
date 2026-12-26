@@ -1,0 +1,181 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+build Foundation rc=0 2.2s
+build LaceDefs rc=0 2.4s
+build Lift rc=0 0.9s
+'StarLift.cyclicLift' depends on axioms: [propext]
+'StarLift.totalAfterChange' depends on axioms: [propext, Quot.sound]
+build Polygon rc=0 2.3s
+'Polygon.table' does not depend on any axioms
+build Small rc=0 1.8s
+'StarSmall.certificate5' does not depend on any axioms
+'StarSmall.certificate6' does not depend on any axioms
+build Voltage rc=0 1.0s
+'Voltage.joined' depends on axioms: [propext, Quot.sound]
+build Frame rc=0 6.3s
+'Frame.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Star rc=0 3.6s
+'Star.starLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Interface rc=0 1.3s
+Interface.lean:128:20: warning: This simp argument is unused:
+  Fin.ext_iff
+
+Hint: Omit it from the simp argument list.
+  simp [succ, F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵,̵ ̵show i.val - 1 + 1 = i.val by omega, Nat.mod_eq_of_lt hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+build Skeleton rc=0 4.7s
+'Frame.skel' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Representatives rc=0 0.7s
+'Star.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Three rc=0 1.1s
+'Three.cycle' depends on axioms: [propext, Quot.sound]
+build LaceFour rc=0 7.5s
+build Twists rc=0 1.1s
+'Star.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Four rc=0 10.8s
+'Four.none12' does not depend on any axioms
+build Group rc=0 1.3s
+build Walks rc=0 2.4s
+build QuotientDefs rc=0 2.5s
+build LaceBase rc=0 6.1s
+LaceBase.lean:275:16: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+build Parity rc=0 3.2s
+build Branch1 rc=0 19.6s
+'Four.first1' does not depend on any axioms
+build Lift63 rc=0 0.8s
+build Branch3 rc=0 19.3s
+'Four.first3' does not depend on any axioms
+build Branch2 rc=0 19.4s
+'Four.first2' does not depend on any axioms
+build Balance63 rc=0 0.9s
+build Relabel rc=0 1.2s
+build Root rc=0 0.5s
+'Four.allStarts' does not depend on any axioms
+build Lace rc=0 2.8s
+Lace.lean:287:33: warning: This simp argument is unused:
+  S
+
+Hint: Omit it from the simp argument list.
+  simp only [List.length_cons, S̵,̵ ̵List.length_map, hn] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Lace.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lace.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Voltage63 rc=0 1.5s
+'P63.Q.voltLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Bridge rc=0 2.5s
+build BoardLace rc=0 2.6s
+'P63.frozen_laceability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.avoid_laceability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.layer_laceability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.supportedLaceability' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Quotient63 rc=0 1.8s
+Quotient63.lean:239:46: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  simp [exch, swap, big, ofFin, h0, hj, h̵v̵,̵ ̵this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+build NoFour rc=0 4.5s
+'P63.Small.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Count rc=0 1.7s
+build Original rc=0 1.1s
+build Final63 rc=0 1.9s
+'P63.Q.quotientLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.edge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.rep_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.rep_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+build OriginalSymmetry rc=0 1.2s
+build Direct rc=0 4.3s
+build Sufficiency63 rc=0 1.3s
+'P63.Q.sufficiency_of_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Assembly rc=0 0.8s
+build SourceBridge rc=0 1.4s
+build Necessity63 rc=0 2.3s
+'P63.Q.necessity_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.shift_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Quotient63Final rc=0 1.2s
+'P63.Q.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.induced_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.orbit_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.gz_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.quotient_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.quotientLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.sufficiency_of_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.step_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.edge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Cycle rc=0 4.8s
+'P63.D.quotient_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Direct5 rc=0 1.0s
+'P63.D.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.D.sufficiency_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Certified rc=0 32.7s
+'P63.Small.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Small.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Small.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+build SmallCases rc=0 0.5s
+'P63.smallCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+build Final rc=0 1.9s
+'P63.D.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.Q.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.smallCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.exactFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.symmetricExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.prescribedSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.invariantBalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.supportedLaceability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.answerExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.symmetricAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P63.prescribedAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD OK: 48 modules
+replayed Foundation: 0 declarations, 0 theorems, 0 compiler helpers skipped, 0 shared with imports (5.1s)
+replayed LaceDefs: 31 declarations, 12 theorems, 3 compiler helpers skipped, 0 shared with imports (5.1s)
+replayed Lift: 8 declarations, 5 theorems, 0 compiler helpers skipped, 0 shared with imports (5.4s)
+replayed Polygon: 17 declarations, 2 theorems, 3 compiler helpers skipped, 0 shared with imports (6.1s)
+replayed Small: 11 declarations, 4 theorems, 1 compiler helpers skipped, 0 shared with imports (4.3s)
+replayed Voltage: 29 declarations, 21 theorems, 2 compiler helpers skipped, 0 shared with imports (3.7s)
+replayed Frame: 73 declarations, 46 theorems, 1 compiler helpers skipped, 0 shared with imports (7.2s)
+replayed Star: 106 declarations, 71 theorems, 0 compiler helpers skipped, 0 shared with imports (5.6s)
+replayed Interface: 89 declarations, 30 theorems, 4 compiler helpers skipped, 0 shared with imports (4.4s)
+replayed Skeleton: 35 declarations, 29 theorems, 0 compiler helpers skipped, 0 shared with imports (5.4s)
+replayed Representatives: 7 declarations, 6 theorems, 0 compiler helpers skipped, 0 shared with imports (3.5s)
+replayed Three: 28 declarations, 16 theorems, 0 compiler helpers skipped, 0 shared with imports (3.8s)
+replayed LaceFour: 23 declarations, 10 theorems, 1 compiler helpers skipped, 0 shared with imports (8.7s)
+replayed Twists: 22 declarations, 16 theorems, 0 compiler helpers skipped, 0 shared with imports (3.7s)
+replayed Four: 5 declarations, 2 theorems, 1 compiler helpers skipped, 0 shared with imports (11.6s)
+replayed Group: 78 declarations, 75 theorems, 0 compiler helpers skipped, 0 shared with imports (3.1s)
+replayed Walks: 94 declarations, 65 theorems, 7 compiler helpers skipped, 0 shared with imports (4.7s)
+replayed QuotientDefs: 111 declarations, 52 theorems, 0 compiler helpers skipped, 0 shared with imports (4.5s)
+replayed LaceBase: 115 declarations, 85 theorems, 0 compiler helpers skipped, 0 shared with imports (4.5s)
+replayed Parity: 116 declarations, 113 theorems, 0 compiler helpers skipped, 0 shared with imports (7.3s)
+replayed Branch1: 2 declarations, 2 theorems, 0 compiler helpers skipped, 0 shared with imports (20.0s)
+replayed Lift63: 41 declarations, 37 theorems, 0 compiler helpers skipped, 0 shared with imports (3.9s)
+replayed Branch3: 2 declarations, 2 theorems, 0 compiler helpers skipped, 0 shared with imports (19.5s)
+replayed Branch2: 2 declarations, 2 theorems, 0 compiler helpers skipped, 0 shared with imports (19.2s)
+replayed Balance63: 23 declarations, 23 theorems, 0 compiler helpers skipped, 0 shared with imports (5.1s)
+replayed Relabel: 19 declarations, 18 theorems, 0 compiler helpers skipped, 0 shared with imports (3.9s)
+replayed Root: 2 declarations, 2 theorems, 0 compiler helpers skipped, 0 shared with imports (3.0s)
+replayed Lace: 41 declarations, 32 theorems, 1 compiler helpers skipped, 0 shared with imports (3.5s)
+replayed Voltage63: 29 declarations, 25 theorems, 1 compiler helpers skipped, 0 shared with imports (3.2s)
+replayed Bridge: 50 declarations, 49 theorems, 0 compiler helpers skipped, 0 shared with imports (4.2s)
+replayed BoardLace: 62 declarations, 45 theorems, 0 compiler helpers skipped, 0 shared with imports (3.3s)
+replayed Quotient63: 71 declarations, 64 theorems, 0 compiler helpers skipped, 0 shared with imports (3.9s)
+replayed NoFour: 60 declarations, 52 theorems, 0 compiler helpers skipped, 0 shared with imports (4.9s)
+replayed Count: 55 declarations, 48 theorems, 1 compiler helpers skipped, 0 shared with imports (3.6s)
+replayed Original: 45 declarations, 29 theorems, 0 compiler helpers skipped, 0 shared with imports (3.2s)
+replayed Final63: 25 declarations, 24 theorems, 0 compiler helpers skipped, 0 shared with imports (3.4s)
+replayed OriginalSymmetry: 35 declarations, 28 theorems, 0 compiler helpers skipped, 0 shared with imports (3.4s)
+replayed Direct: 90 declarations, 70 theorems, 0 compiler helpers skipped, 0 shared with imports (6.5s)
+replayed Sufficiency63: 24 declarations, 21 theorems, 0 compiler helpers skipped, 0 shared with imports (3.2s)
+replayed Assembly: 15 declarations, 15 theorems, 0 compiler helpers skipped, 0 shared with imports (3.2s)
+replayed SourceBridge: 17 declarations, 17 theorems, 0 compiler helpers skipped, 0 shared with imports (3.1s)
+replayed Necessity63: 38 declarations, 37 theorems, 0 compiler helpers skipped, 0 shared with imports (3.6s)
+replayed Quotient63Final: 12 declarations, 12 theorems, 0 compiler helpers skipped, 0 shared with imports (3.1s)
+replayed Cycle: 95 declarations, 64 theorems, 0 compiler helpers skipped, 0 shared with imports (4.7s)
+replayed Direct5: 8 declarations, 7 theorems, 0 compiler helpers skipped, 0 shared with imports (3.1s)
