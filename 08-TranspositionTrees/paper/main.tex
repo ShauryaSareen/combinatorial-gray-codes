@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{162F45}
+\definecolor{accent}{HTML}{096963}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{accent}FRONTIER COMBINATORIAL GRAY CODES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Transposition trees}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent}Unrefereed preprint  /  v1.0.0}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{13pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\banner}[2]{\noindent{\sffamily\bfseries\small\color{accent}#1}\par\vspace{7pt}\noindent{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{7pt}}
+
+\hypersetup{pdftitle={Balanced Hamilton cycles for transposition trees},pdfauthor={Shaurya Sareen}}
+\begin{document}
+\banner{PREPRINT \quad / \quad 28 DECEMBER 2026}{Balanced Hamilton cycles for transposition trees}
+\noindent\textsf{\href{https://orcid.org/0009-0007-6564-8050}{Shaurya Sareen} \quad $\cdot$ \quad Independent researcher, New Delhi, India}
+\begin{abstract}
+For a tree on $n\ge3$ positions, we prove that all permutations admit a cyclic listing using every tree transposition equally often exactly when $n\ne4$. The proof is computer-assisted. It separates the choice of transition counts from the choice of ordered endpoints. A recursive construction first gives one traversal. Local replacements then correct the counts while preserving every boundary word. The finite checks include complete tours through order ten, integer plans through sixteen and exact rational systems for the larger orders. The conclusion concerns existence and imposes no symmetry.
+\end{abstract}
+\section{The classification}\label{sec:main}
+Let $T$ be a tree on $n$ labelled positions. A word assigns the $n$ distinct letters bijectively to the positions. The graph $G(T)$ has these words as vertices. An edge of colour $ij\in E(T)$ interchanges the entries at $i,j$. A Hamilton cycle is \emph{balanced} if its colour multiplicities are equal, including the transition from the last word back to the first.
+\begin{theorem}\label{main}
+For every tree $T$ of order $n\ge3$, the graph $G(T)$ has a balanced Hamilton cycle if and only if $n\ne4$. Its common multiplicity is
+\[
+                     U=\frac{n!}{n-1}=n(n-2)! .
+\]
+\end{theorem}
+This answers the adjacent and star balance questions of Gregor, Merino and M\"utze \cite{gmm} as special cases, recovering the existence results of \cite{path,star}. Lauff and Tiemens \cite{lt} study balance when all transpositions are available. Restricting the generators to the edges of a prescribed tree changes both the legal steps and the required multiplicity.
+
+The count follows by summing the $n-1$ multiplicities. In particular the exception cannot be explained by divisibility. A position isomorphism transports all colours, marks, layouts and auxiliary orderings. An arbitrary common letter renaming commutes with the moves. Thus one construction per tree shape suffices. No symmetry of the cycle is assumed.
+
+\subsection*{How the proof works}
+We prescribe paths on sets of words with two specified boundary words, called ports. Cutting at a leaf splits a path problem into smaller ones. Once the plan of cuts is fixed, we can realize all its joins without changing the requested local counts. The top level uses four joins arranged cyclically.
+
+In large trees we first count paths fractionally. Each part of the tree supplies almost all the swaps on its own edges. Other parts also use those edges while reaching their assigned sites. We solve for this extra load by an affine fixed point. Counting all joins, including the last, converts a provisional amount of path space into exactly the available integer amount. Rounding then incurs small signed errors. Disjoint five-site paths can absorb every such error while keeping both ports fixed.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order & Construction or obstruction & Finite verification\\ \midrule
+$3,4$ & Alternation, matching complements & Both cubic graphs at four\\
+$5$--$9$ & Explicit cycles & 90 strings\\
+$10$--$13$ & Plans and two periodic lifts & 2,191 plans and 2 periods\\
+$14$--$16$ & Plans & 30,220 plans\\
+$17$--$25$ & Shared allocations at joints & 126 profiles, 320,371 systems\\
+$\ge26$ & Two pools of paths & 402 types, 4,702 systems\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ranges have separate entry conditions. The induction is on the size of a path problem, with certified paths on five sites as base. There is no supposition that a balanced cycle on $n-1$ positions extends to $n$.
+
+\paragraph{Census check.}
+Encode a rooted tree by the sorted multiset of its children's codes. This is complete by induction. Multiply their automorphism counts and then multiply by the factorial of each multiplicity to obtain the root stabilizer. For the least rooting multiply by the number of roots with its code to obtain the free automorphism count. Equivalently, at the centre count the two rooted halves of a bicentred tree and allow their exchange exactly when isomorphic. Distinct free shapes cover all trees once the sum of $n!/|\operatorname{Aut}(T)|$ equals $n^{n-2}$. To see the total, delete the least leaf repeatedly, recording its neighbour until two vertices remain. Given any string of length $n-2$, attach the least remaining label absent from the unread string to its first letter, delete that label and read one symbol. Join the last two labels. These operations are inverse since the remaining degrees are one plus the unread multiplicities.
+
+\section{Small orders and period lifts}\label{sec:small}
+On three positions alternate the two colours three times. Their product is a 3-cycle, so the even words are distinct and the intervening odd words are their images under one fixed swap.
+
+At four positions there are just two shapes. In either case the graph is cubic on 24 vertices and each colour gives a matching of size 12. The complement of a balanced cycle would be a perfect matching with four edges of each colour. Process odd words in lexicographic order. Try each of their three neighbours that has not yet been matched. At depth 12 count the matching, test the three multiplicities and trace the cycles of the remaining 2-regular graph. This recursion partitions all perfect matchings by the successive mates of the odd vertices. The complete counts are
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Tree & Matchings & Equal counts & Complement lengths and frequency\\\midrule
+Path &169&0& none\\
+Star &120&9& $12+12$ (3), \quad $8+8+8$ (6)\\\bottomrule
+\end{tabular}
+\end{center}
+No connected complement occurs. A second recursion extends a simple walk from identity with each colour capped at eight, testing closure when all vertices have been reached. It also gives zero in both cases.
+
+For $5\le n\le9$ the data supply respectively $3,6,11,23,47$ distinct shapes. The digit $j$, starting at zero, means the edge from position $j+1$ to its recorded parent. Store the word before each swap from identity. Check $n!$ distinct stored words, exactly $n!$ digits, final identity, and counts $30,144,840,5760,45360$ respectively per colour. These tests cover 18,042,840 steps. Exhaustion of shapes also follows by generating unordered rooted branch multisets.
+
+Two trees at ten use the parent lists
+\[
+ (0,0,0,1,1,2,3,6,7),\qquad(0,0,0,1,2,3,4,5,6).
+\]
+Rotate the two letter sets $0,\ldots,6$ and $7,8,9$ independently modulo 7 and 3. This action is free because every letter occurs. Subtract the first encountered residue of each set within that set to obtain a complete orbit key. Each supplied period of 172,800 digits visits distinct keys before its moves, has 19,200 of each digit and ends at translation $(3,2)$ or $(6,2)$, respectively. Each translation has order 21. Repetition therefore covers all words and closes with $21\cdot19200=403200$ uses per colour. Full expansion checks both conclusions independently. Retaining the digits avoids ambiguity of parallel edges in the quotient.
+
+\section{Paths with prescribed ports}\label{sec:ports}
+Fix the letters outside a connected set of $r$ sites. Inside, permit all bijections of the remaining letters, with at most one restriction: a leaf $v$ may be required to carry a letter from an allowed set of size $h$. Write $i=r-h$ for the number of exclusions. There are $h(r-1)!$ words. Unrestricted problems have $i=0$. Sign always means permutation sign in the ambient positions. Fixing outside entries or relabelling changes both local signs by one common factor.
+
+\paragraph{Terminal data.}
+At $r=5$ use the edge orders in the table. A layout is an isomorphism from the displayed tree to the actual sites, carrying the indicated leaf to the mark when restricted. A vector is universal if \emph{every ordered pair} of admissible words of opposite signs is joined by a spanning path with those counts.
+\begin{center}\small
+\begin{tabular}{@{}llcrl@{}}\toprule
+Shape & Edge order & Mark & Full vectors & Vector used at $h=3$\\\midrule
+Path & $01,12,23,34$ & 0 &85&$(15,18,19,19)$\\
+Fork & $01,12,23,24$ & 0 &86&$(15,19,19,18)$\\
+Fork & same & 3 & same &$(19,19,15,18)$\\
+Star & $01,02,03,04$ & 1 &76&$(15,19,19,18)$\\\bottomrule
+\end{tabular}
+\end{center}
+At $h=4$ the large-order construction uses 33 on the marked edge and all six orders of $18,21,23$ elsewhere. The smaller designs are checked against their own vectors.
+
+To verify the data, take allowed letters $0,\ldots,h-1$. For each row replay its $24h-1$ swaps from the first word, checking membership, distinctness, final word and counts. Under renamings preserving the allowed set an ordered pair is determined by the positions of the allowed letters in the first word and the positions in that word of the letters of the second. Indeed the first words determine the renaming uniquely. Compare the resulting keys for each vector to all opposite-sign keys. Direct expansion by renamings gives the same 281 universal vectors, covering 1,924,992 ordered requests counted with multiplicity over vectors. Of 21,876 supplied walks, 21,468 are five-site walks with $h\ge3$. Additional rows for smaller domains are unused.
+
+\begin{lemma}[Ordered endpoints under substitution]\label{ports}
+Specify a finite tree of cuts on the actual domains of words. For each nonterminal specify its leaf, all its slices, and a child plan for each slice. Require at least five slices, at least three allowed letters at any surviving mark, and a universal vector in an admissible layout at each five-site terminal. Then any ordered pair $(p,q)$ of admissible words of opposite signs can be joined by a spanning path following the plan, provided that at a nonterminal root $p,q$ differ at its cut leaf. The boundary words can be chosen independently of the terminal vectors. Any subset of terminals may subsequently change to other universal vectors in their layouts, with the very same ordered ends at every node.
+\end{lemma}
+\begin{proof}
+The last assertion is part of the induction. At five sites use the orbit test above. For $r>5$ let $\ell$ be the first cut and $u$ its neighbour. If $\ell$ is marked, the slice labels are exactly its allowed letters. Otherwise all $r$ letters occur, since a distinct mark can avoid any single assigned letter. Put the labels in an order $x_1,\ldots,x_d$ with $x_1=p_\ell$ and $x_d=q_\ell$. Choose $x_2\ne p_u$ and $x_{d-1}\ne q_u$ distinct from each other. Each choice has at least two candidates among the interior labels. Arrange the rest arbitrarily.
+
+Set $P_1=p$ and $Q_d=q$. For $j=1,\ldots,d-1$ construct $Q_j$ of sign $\operatorname{sgn}(q)$ with
+\[
+ (Q_j(\ell),Q_j(u))=(x_j,x_{j+1}),\qquad
+ P_{j+1}=Q_j\circ(\ell\ u).
+\]
+Here words map positions to letters. Every $P_j$ has sign opposite to $Q_j$. At $u$ the end values in an interior slice are $x_{j-1}$ and $x_{j+1}$. In the two end slices the inequalities follow from the choice of order. This settles any child cut at $u$.
+
+Let $c_i$ be the first cut of child $i$ if present. For $c_j\ne u$ forbid $Q_j(c_j)=P_j(c_j)$. At the last boundary also forbid $Q_j(c_d)=q(c_d)$ if $c_d\ne u$, since the swap leaves that site alone. Omit a condition for a terminal. The two bans may concern different cuts or the same one.
+
+A surviving mark is a leaf distinct from both $\ell$ and $u$. Choose its letter first, excluding $x_j,x_{j+1}$. At least three letters were allowed. If a ban concerns the mark, some child cuts there, so at least five were allowed in the parent. Even the two extra bans then leave a choice. There remain $k\ge r-3\ge3$ free positions. Each feasible forbidden equality removes exactly $1/k$ of the completions of either sign, since two other positions can be interchanged. As $2/k<1$, the required sign remains. This proves the construction sequentially, including the last child's constraint.
+
+Induct on each child with its now fixed pair $(P_i,Q_i)$. These paths partition the vertices by slice label. The $d-1$ swaps join consecutive paths in order, so following the first entry visits all slices once and ends at $q$. No boundary equation used a terminal count. Replacing paths in disjoint terminals with the same ordered ports leaves the enclosing traversal unchanged outside their interiors.
+\end{proof}
+
+\paragraph{Closing the four regions.}
+At a leaf $v$ with neighbour $u$, take three distinct row letters $a_1,a_2,a_3$ and use their complement as the fourth region. For distinct complementary letters $z,z'$ impose the following outgoing and incoming values.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Region & Entry at $(v,u)$ & Exit at $(v,u)$\\\midrule
+First row & $(a_1,z')$ & $(a_1,a_2)$\\
+Second row & $(a_2,a_1)$ & $(a_2,a_3)$\\
+Third row & $(a_3,a_2)$ & $(a_3,z)$\\
+Complement & $(z,a_3)$ & $(z',a_1)$\\\bottomrule
+\end{tabular}
+\end{center}
+Each exit swaps into the following entry, cyclically. In each region the two values at $u$ differ. Choose a common exit sign. Fill the first exit freely, then each next exit with the ban for its own first cut, already settled if it is $u$. On the fourth exit also impose the first row's ban against its already fixed exit. The fourth region first cuts a different leaf $w$. With $n\ge10$ the same free-position bound suffices. The three rows have $v$ fixed and the last region has its allowed set at $v$. The lemma now gives four disjoint spanning paths in one cyclic order. In particular it fixes the closing transition before any terminal correction.
+
+The $w$ cut has three slices called $Y$ where a row letter is removed, and $n-3$ called $Z$ where a complementary letter is removed. At $v$ these leave respectively two and three exclusions. Cutting away from the mark in a $(j,i)$ problem gives $j-i$ children $(j-1,i)$ and $i$ children $(j-1,i-1)$. Cutting the mark gives $j-i$ unrestricted children. Each cut with $d$ children contributes exactly $d-1$ swaps of its own colour.
+
+\section{Integer plans from ten to sixteen}\label{sec:design}
+The unit of allocation here is an entire subproblem, not a single word. A plan gives the tree, the two leaves, the following integer requests, and the terminal layouts. Records are indexed from zero. A site rank always refers to the original record, even if the physical positions have been permuted.
+
+\begin{description}
+\item[Rows.] In each of the three rows cut the designated leaf of $T-v$. This supplies $n-1$ unrestricted children per row, matched to requests \texttt{R} by cut leaf.
+\item[Fourth region.] After cutting $w$, match slices by class $Y$ or $Z$. A \texttt{C} request cuts $v$ immediately and supplies unrestricted children for \texttt{N}. A \texttt{K} request retains $v$ and specifies a connected target of five sites containing it.
+\item[Descent.] Each target is reached by deleting sites in decreasing distance from the target, breaking ties by decreasing rank. If a retained problem reaches eight sites with three exclusions, cut $v$ instead. Its five unrestricted children are matched to \texttt{F} by the exact seven-site set. All unrestricted requests also prescribe five-site targets.
+\item[Terminals.] Match unrestricted terminals by site set to the specified layouts and vectors. For restricted ones list the marked edge first, then the remaining edges in the first canonical layout in lexicographic site order. Use the supplied four-allowed tuple (default $(30,22,22,21)$) or $(15,19,19,18)$ for three. Test that the resulting physical vector is universal in some layout carrying the mark.
+\end{description}
+
+For an independent count, after cuts away from the mark the number of $(j,i)$ descendants of an $(r,g)$ problem is
+\[
+ B(r,g;j,i)=\binom gi\binom{r-g}{j-i}(r-j)!.
+\]
+Choose the letters that remain and order the others on the cut sites. For $g=3$ subtract $B(r,3;8,3)B(8,3;j,i)$ below eight sites. At eight replace the corresponding ordinary cuts by four marked joins and five unrestricted children each. The verifier checks every tree and legal deletion, equates supplies and requests, and adds the terminal counts and every join including all four cyclic joins. The census includes the two lifts at ten.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$n$ & Plans & Shapes & $U$\\\midrule
+10&104&106&403,200\\11&235&235&3,991,680\\12&551&551&43,545,600\\
+13&1,301&1,301&518,918,400\\14&3,159&3,159&6,706,022,400\\
+15&7,741&7,741&93,405,312,000\\16&19,320&19,320&1,394,852,659,200\\\bottomrule
+\end{tabular}
+\end{center}
+Equal pool sizes suffice because all assignments of the remaining letters with the same restrictions are isomorphic. One may attach plans to actual children before selecting their ports. Every restricted cut has at least five choices when it cuts the mark and no branch reaches five sites with more than two exclusions. Lemma~\ref{ports} now applies. In particular these are certificates of connectivity as well as of the counts.
+
+\subsection*{A complete tour on a nine-edge tree}
+Use the first design at ten, with ordered edges
+\[
+ 01,\ 02,\ 03,\ 04,\ 05,\ 06,\ 07,\ 18,\ 29 .
+\]
+Here $v=8,w=3$ and the three row letters are $0,1,2$. One possible sequence of exit words, written in position order, is
+\[
+ 2134567908,\quad0234657819,\quad0314567928,\quad1023657849 .
+\]
+Read positions $(8,1)$ to get $(0,1),(1,2),(2,3),(4,0)$. Swapping $18$ in each word gives the next entry. Every row cuts position 4. Its 27 children across the rows take targets $\{0,1,3,6,7\}$, $\{0,2,3,7,9\}$ and $\{0,2,5,6,9\}$ with multiplicities $5,21,1$. The fourth region retains all three $Y$ slices and six of the seven $Z$ slices. The last $Z$ cuts the mark, giving six children. Within each retained $Z$, six choices preserve all three exclusions at eight sites. Thus $6\cdot6\cdot5=180$ seven-site children require reassignment, 90 on each of two sets.
+
+The explicit port recursion gives respectively $4680,8280,20808$ terminals with three, four and five allowed letters. Their sizes sum with multiplicities to $10!$. The $33,768$ terminals contribute $10!-33,768$ swaps, with the remaining $33,768$ supplied by joins including closure. Replaying the resulting digits after renaming the starting word to identity visits $3,628,800$ distinct words and uses every colour $403,200$ times. Without the last swap the word is $0823456719$.
+
+A second compiler expanded all 104 integer designs at ten. For each pre-step word it computed the lexicographic rank by counting unused smaller letters at each site and using the falling radices $10,9,\ldots,1$. These digits uniquely recover a word by successive selection. The rank array rejected repeats. The verifier also required exactly $10!$ legal moves, the common quota and return to identity. Together with the two lifts, this tests all 106 shapes at ten.
+
+\section{Common tools for large orders}\label{sec:tools}
+For $n\ge17$ partition the edges into connected parts. The size of a part is its number of edges. A pendant part meets the connected remainder in a single vertex, its attachment.
+\begin{lemma}\label{peel}
+In a rooted tree with at least eight edges one may remove a pendant part of size $5,6$ or $8$, keeping the root in the remainder.
+\end{lemma}
+\begin{proof}
+Take a deepest vertex with at least five edges below it. Each downward branch including its first edge has size at most five. Take a five if available, otherwise accumulate branches to reach five through eight. If the sum is seven, the previous group and the last branch have sizes three and four in some order. A further branch of size $1,2,3,4$ may be combined with the group of size $4,4,3,4$, respectively. If none remains, include the parent edge. It exists because the entire tree has more than seven edges.
+\end{proof}
+Root at any leaf and peel $A$ first, then root the remainder at its attachment and peel $V$. Choose private original leaves $w$ in $A$ and $v$ in $V$. The attachments can coincide. The second removal keeps the first attachment in the remainder, so it can meet the first part only there. If no edges remain, regard the last attachment vertex as the remainder. Write $a,b$ for the final sizes and $A',V'$ for the parts with their private leaves deleted. Other parts are called ordinary. An exterior deletion is always possible while a connected target remains strictly smaller than the current tree, by taking a farthest site.
+
+\paragraph{Accounting.}
+Measure both words and swaps in units of $U$. Write
+\[
+ \rho=(n-4)!/U=\frac1{n(n-2)(n-3)},\qquad D_j=1-1/j!.
+\]
+A full $j$-site path supplies $D_j$ swaps per word. A cut in an unrestricted descent at $j$ sites contributes $(j-1)/j!=1/(j-1)!-1/j!$ per word. We call a subtree of sites on which specified local choices begin a \emph{host}. Stop the preceding cuts at a frontier of host or reserved objects. At most one preceding join can be charged to each frontier object. Indeed each child returns one unused descendant. Charge $d-1$ of those at a $d$-way cut and return one. If a cut is billed separately, discard its charges. The argument extends linearly to nonnegative mixtures.
+
+\paragraph{Top counts and private objects.}
+Use the cyclic join of Section~\ref{sec:ports}. Retain the three $Y$ slices and $t$ of the $Z$ slices. Cut $v$ in the rest. This gives $N=(n-3-t)(n-4)$ unrestricted nodes of $(n-2)!$ words, each of mass $1/n$. The fixed joins above this frontier number
+\[
+      4+(n-1)+(n-3-t)(n-5)=3+(3+t)+N.                 \tag{1}
+\]
+We will reserve two unrestricted objects of $(n-4)!$ words for each link in a tree on the colours. Inside each part connect touching edges by a spanning tree of its line graph. Connect the parts by a tree of contacts at common vertices, using one incident colour on each side, avoiding $w,v$. This gives $n-2$ links. Extend each pair of colours within its available connected host to a connected four-edge target.
+
+Take the internal $A$ reserves after three exterior cuts in one row retaining $A$, from $(n-1)(n-2)(n-3)$ slots. For internal $V$ use one retained $Y$ slice, retaining $V$ through three exterior cuts. Placing the two other row letters first in either order gives $2(n-3)$ unrestricted slots. These supplies exceed $2(a-1),2(b-1)$ respectively. Net masses are
+\[
+ R=\frac{3(n-1)}n-2(a-1)\rho,\quad
+ Y=\frac{3(n-3)}n-2(b-1)\rho,\quad Z=\frac{t(n-4)}n,\quad P=Y+Z.
+\]
+The same letters $Y,Z$ denote the two groups and their masses. Thus $R+P+2(a+b-2)\rho+N/n=n-1$. The other reserves will be specified separately. In every case choose disjoint slots by their ancestry and fix their descent orders, layouts and initial vectors before solving for loads.
+
+\begin{lemma}[Integer correction]\label{correct}
+Let $B_0=2(n-4)!/120$ and $C=72+214(B_0-72)/24$. Any integral error vector of total zero whose absolute sum is at most $2C$ can be cleared using the private objects alone, preserving all ports.
+\end{lemma}
+\begin{proof}
+Descend each link's two objects to its four-edge target. Among their $B_0$ full terminal blocks put 72 copies of $u=(30,30,30,29)$ and $(B_0-72)/24$ batches of all permutations of $(48,33,22,16)$, using $(52,34,21,12)$ for a star. Here $24\mid B_0$ already at 17 and thereafter. Using 60 would leave residue 12. The menus certify these orders and $u+e_i-e_j$ for every ordered coordinate pair.
+
+For either chosen direction the 72 copies give every gain through 72. Swapping the designated coordinates where profitable gives positive gains of at most 40 totalling 214 per batch, or 266 for a star. Adding a gain $g\le M+1$ to a reachable interval $[0,M]$ extends it through $M+g$ on the integers. Thus each link allows every signed transfer up to $C$. Root the colour tree and send each subtree's signed excess towards its parent. The absolute value is at most half the absolute error sum by zero total. Use the disjoint objects on the different links. The sign convention and the port argument are detailed below.
+\end{proof}
+
+\paragraph{Why simultaneous corrections preserve the tour.}
+First round the allocations and assign actual children to the integer requests using the prescribed sites and exclusion classes. Every child domain and first cut is now determined. Apply Lemma~\ref{ports} down the tree and record its ordered boundary words. Let $\delta_e$ be the resulting number of uses of colour $e$ minus $U$. Choose a root of the colour tree. For a nonroot colour $i$ with parent $p(i)$ set $s_i=\sum_{e\text{ below or at }i}\delta_e$. A positive $s_i$ calls for a change $s_i(\mathbf e_{p(i)}-\mathbf e_i)$, with the reverse direction for a negative value. Here $\mathbf e_i$ is a coordinate unit vector. At $i$ the new error is $\delta_i+\sum_{p(j)=i}s_j-s_i=0$, with $s_{\rm root}=0$ by closure. The positive and negative totals coincide, so $|s_i|\le\|\delta\|_1/2$. The assigned blocks of different links are disjoint even when colours coincide at a joint. On every changed block the new path visits exactly the same words and keeps the same ordered ports. Thus all substitutions commute and even a correction involving the colour of the last join leaves that join intact.
+
+\paragraph{A direct test of the substitution.}
+In the nine-edge example take three blocks at zero-based move offsets $1{,}089{,}000$, $1{,}089{,}120$ and $1{,}089{,}240$. Each uses the star on $0,4,5,6,7$ with counts $u$ in colours $3,4,5,6$, numbered from zero in the displayed tree order. Replace the first block by one with change $\mathbf e_3-\mathbf e_4$. The tour still visits $10!$ distinct words and closes, but the counts are wrong by one. Change the next two blocks by $\mathbf e_5-\mathbf e_3$ and $\mathbf e_4-\mathbf e_5$. The resulting cycle is balanced. For each replacement the verifier compares the complete 120-word set and both endpoints in order. It then replays the perturbed and repaired tours from identity. This small example illustrates the operation used in the large-order proof.
+
+\paragraph{Fractional plans and scalar consistency.}
+A column specifies a group, a target, a deletion order and terminal choices. Its coefficients are swaps credited on the host edges per input word. Let $f_e$ be a proposed residual on edge $e$ in units of $U$ and $F_i=\sum_{e\in i} f_e$ on part $i$. Supply credit $1-f_e$ on each edge of that part by nonnegative column masses. The induced residual consists of every physical swap outside these credits, including the fixed reserves. We will obtain an affine self-map of a compact convex load domain. An affine map $L$ of this kind has a fixed point: for $f_{j+1}=L(f_j)$, the difference between the image of the first $k$ iterates' mean and that mean is $(f_k-f_0)/k$. A convergent subsequence of means suffices.
+
+During this argument only one continuation size $J>1$ has a provisional real count $x$ in place of its physical count $m$. All joins above the substitution stay at their physical counts. Each continuation of $J$ words contributes $J-1$ swaps, by the cut identity, also for mixtures. Hence the actual total in unscaled swaps is
+\[
+                       n!+(x-m)(J-1).                  \tag{2}
+\]
+At a fixed point the total is $(n-1)U=n!$, forcing $x=m$. In particular no comparison of two independently varying sizes is needed.
+
+\paragraph{Rounding rule.}
+Given $d$ fractional choices within an integer population, take floors and distribute the remaining units to the largest fractional parts. Each discrepancy has magnitude below one, and at most $d/2$ objects move in total variation. A binary choice moves at most half an object. Reapply the same conditional policies to updated populations at every stage. Redirecting $w_0$ words in one object changes the absolute sum of counts by at most $2w_0$ since its incoming cut is fixed. This bound telescopes over stages, including any arbitrary policy needed on a newly populated branch. A zero option stays empty at its own rounding step. To see the variation bound, if $k$ of $d$ remainders are rounded up, the movement is their total shortfall from one. It is at most both $k$ and the sum $d-k$ of the unit upper bounds for the remainders rounded down. To reduce support while preserving specified linear rows, move along a dependence among the positive columns until one coefficient vanishes, repeatedly. This is valid only for rows that preserve all required physical contributions.
+
+\section{The joint construction for orders 17 to 25}\label{sec:middle}
+\subsection{Geometry and supply}
+After peeling $A,V$, if one to three edges remain, attach them to the smaller special part, breaking ties toward $A$. With no ordinary part the possibilities are
+\[
+                 (a,b)=(8,8),(9,8),(10,8),(11,8),(8,9).
+\]
+Otherwise remove ordinary parts of sizes five to eight by the deepest-vertex rule, now accepting seven. Keep a final four or merge a final one to three with the last ordinary part. Thus $a,b\in\{5,6,8\}$ and there are one to three ordinary sizes in $[4,11]$, at most one outside $[5,8]$. Summing to $n-1$ gives a covering list of 126 profiles. Let $q$ be the number of parts.
+
+At each shared vertex link the incident parts in a path, putting $V$ at an end if present. The union is connected. The sum of part vertex counts is $n+q-1$, so there are $q-1$ links. Root this tree at $V$, a leaf. Part $A$ has degree at most two. For $q=2$ use a certified four-edge target on each reduced side containing the joint and choose the cross pair within their union. For $q\ge3$ the union of any two linked hosts, reducing the special ones, has at most $n-6$ sites by the profile list.
+
+Set $t=1$ for $b\le6$ and $t=2$ otherwise. Give each part link $D$ whole nodes for sharing, where $D=2$ for two parts and $D=5$ otherwise. At the link above child $j$ take $z_j$ private objects, two for the cross pair and, if $j$ is ordinary of size $m$, another $2(m-1)$ for its internal links. Thus $z_j\le22$. In one of its nodes make two cuts outside the retained union and use distinct slots among $(n-2)(n-3)$. The shareable mass is
+\[
+                   c_j=D/n-z_j\rho .
+\]
+In unreserved branches descend to the nine-site union of the two targets when $q=2$, or to $n-6$ sites otherwise. Use the same cuts in the other nodes for that link. The resulting chunks can be given to either side. A shared vertex does not identify the underlying subproblems of two links. Remaining whole nodes go to individual hosts.
+
+\subsection{Local columns}
+Rows descend to $A$. Whole nodes and assigned chunks descend to the intended ordinary or reduced host, except that two-part chunks descend directly to the designated five-site target of a side. In the retained groups descend to 11 sites containing $V$. Keep one fraction uniformly over all exclusion classes in $Y$ and another in $Z$. On the rest, called drops, cut $v$ and descend to $V'$. Among kept objects eject those with three exclusions at
+$S=\max(8,b+1)$ by cutting $v$ and descending to $V'$. These cuts have at least eight and five choices respectively. The survivors reach $V$ itself. The same distribution of columns is used in every surviving class of a given group. For fixed remaining letters all assignments satisfying the mark are present. Thus the counts of future exclusion classes depend only on the number of remaining exclusions, even if different columns prune different sites.
+
+Here are precise rules for reconstructing a column. For a full host select a connected four-edge target and an available full vector $h$ in a valid layout. Grow the target in successive layers of adjacent edges, taking increasing record edge index within a layer. Prune in reverse. Each cut on $j$ sites earns $(j-1)/j!$ on its edge and the target earns $h/120$. Two-part contact columns earn only $h/120$ on the designated target. In the records, orient a path from the smaller ranked end and take the lexicographically least edge-index tuple for a fork or star. Test the supplied counts under every valid layout.
+
+For a kept column the target contains the marked edge. Start the two counts separately at three $(n-1,2)$ objects and $t$ objects $(n-1,3)$. Use the recurrence of Section~\ref{sec:ports}, removing $2(b-1)$ unrestricted $Y$ objects at $n-4$ and ejecting $(S,3)$ objects in $Z$. Let $s$ be the surviving fraction of $Z$ words if all are kept. Normalize by the \emph{input} word count $YU$ or $ZU$ after reserve removal. Each object at $j$ sites within the host, after ejection, earns $j-1$ joins on the pruned edge. Each ejection earns $S-4$ joins on the mark, separately from the unrestricted continuations. At five sites use $h$ on full blocks, the mean $d$ of the six four-allowed orders, and the three-allowed vector $c$ of Section~\ref{sec:ports}. Among marked layouts in the table use the lexicographically least edge-index tuple. Thus multiplying the three vectors by their block counts and dividing by input words gives the terminal contribution exactly.
+
+Let $y,z$ be the kept input masses, $H=y+sz$ the surviving mass, and $O$ the unrestricted $V'$ mass excluding separate two-part contacts. In addition to credit $1-f_e$ on each edge impose
+\[
+ \text{row mass}=R,\qquad 0\le y\le Y,\quad 0\le z\le Z,\qquad O+H\ge P.
+\]
+For two parts also prescribe the contact mass on each side. The last inequality lets $V'$ absorb every drop and ejection.
+
+\subsection{A domain fixed by the profile}
+Define $d_Y,d_Z$ to be the numbers of surviving $(b+1)$-site objects per \emph{surviving} word when all are kept. Thus the $Z$ rate here is the rate per input word divided by $s$. Let $L_0$ be the total of $10-i$ over all eligible $(11,i)$ objects if all drop. Use the following constants, with the ordinary sum over parts including repetitions:
+\begin{align*}
+ M&=\frac{4+n-1+(n-3-t)(n-5)+L_0}{U}
+       +2(n-2)\rho+\mathbf1_{q=2}\frac{2}{120n},\\
+ E_m&=\frac{m}{(m+1)!-1},\qquad
+ E_A=\frac{R}{(a+1)!}+\frac{120a/119-R}{a!},\\
+ E_V&=\max_{\max(0,2-sZ)\le x\le\min(Y,2)}
+            \{d_Yx+d_Z(2-x)\}+\frac{120b/119-2}{b!},\\
+ \tau&=M+E_A+E_V+\sum_m E_m,\qquad \sigma_i=\tau-E_i.
+\end{align*}
+Use $f_e\ge0$, $\sum_e f_e\le\tau$ and $F_i\le\sigma_i$. To reproduce the numerical bounds, use the subset formula of Section~\ref{sec:design} with start $n-1$ and group multiplicity. For $Y$ subtract $2(b-1)(n-4)!/j!$ from the unrestricted count at $j\le n-4$. For $Z$ subtract $tB(n-1,3;S,3)B(S,3;j,i)$ at $j\le S$. Evaluate the maximum at its two endpoints. The 126 profiles give $\tau<0.102$, $\sigma_i<0.095$, and normalized ejection joins below $0.01$.
+
+\paragraph{Finite feasibility.}
+The certificate files index ordered edge lists, roles, sizes, order ranges, caps and supports. For a part use the simplex of loads of total at most its recorded cap, which covers the required $\sigma_i$. Other factors are the interval of row masses across the record's orders for $A$, and $[0,2/n]$ for each applicable two-part contact on its own side. With $d_0$ factors, enlarge each axis from the common lower corner by $d_0$ times its original range. In each factor the normalized coordinates sum to at most $1/d_0$. Thus the enlarged corners and base contain the product in their simplex. Ignore zero-width axes. Interpolation from these corners is affine, even when different corners use different columns.
+
+For each recorded support reconstruct all column entries and the right side. The slack signs for $Y,Z,O+H$ are $+,+,-$ respectively. Clear denominators by positive scalings, solve by integer elimination, and require a nonnegative solution with positive common denominator satisfying every original scaled row by substitution. All 320,371 systems in 25,184 records pass. Coverage uses the largest needed cap per order, role and size, giving 119 requirements. With the marked leaf labelled 0, deletion leaves a rooted tree on $m$ vertices, of total labelled mass $m^{m-1}$. For two parts count a representative only when the available certified targets on that same ordering cover every possible joint other than 0. Ordinary parts use the free census. This checks that the local solutions apply to the chosen physical parts and joints.
+
+\subsection{Allocating whole nodes and shares}
+For $q\ge3$ the masses required after rows at nonroot parts are
+\[
+ h_A=\frac{a-F_A-D_{a+1}R}{D_a},\qquad
+ h_i=\frac{m_i-F_i}{D_{m_i+1}}\quad(i\text{ ordinary}).
+\]
+If part $i$ gets $k_i$ whole nodes, the amount assigned to the child side of the link above a subtree $J$ must be
+\[
+ u_J=\sum_{i\in J}(h_i-k_i/n)-\sum_{\text{links internal to }J}c_j .
+\]
+Each internal link supplies its full mass once. Work upwards. With $k_i=0$ at the current subtree root, take $k_i$ to be the floor of $n$ times the minimum of $u_J$ on the domain. This minimum is nonnegative: the immediate children's links can supply at most their full capacities to $i$, and
+\[
+ a-\sigma_A-R>\min(2,q-1)D/n,\qquad m-0.1>(q-1)D/n
+\]
+by the profile check. After flooring the minimum is less than $1/n$.
+
+For $q=2$ instead use
+$u_A=(a-F_A-D_{a+1}R-D_a k_A/n)/D_5$
+and floor in steps of $D_a/(nD_5)<1.01/n$. In either case all slopes have one sign and absolute values at most $120/119$. Thus variation is at most $120\tau/119$. Each profile satisfies
+\[
+                   1.01+n(120\tau/119+22\rho)<D,
+\]
+so all shares fit. Whole nodes for nonroots plus the contact nodes also fit: the total nonroot demand beyond rows is at most $120(a+\sum m)/119-R$, and adding $D/n+22(q-1)\rho$ for the root receipt and all extracted slots still gives less than $N/n$ in every profile.
+
+More explicitly, a lower bound for the mass of whole nodes physically left at the root is
+\[
+ \frac{N-D}{n}-\frac{a-D_{a+1}R}{D_a}
+      -\sum_{i\ {\rm ordinary}}\frac{m_i}{D_{m_i+1}}
+      -\rho\sum_j z_j .
+\]
+Each contact internal to the nonroot subtree supplies $D/n-z_j\rho$ towards its demand. Discard the root contact entirely in this lower bound. For two parts a positive contact likewise only decreases the whole-node demand. The minimum over the profiles exceeds $1.2476$.
+
+At $V$ write $C'$ for the separate two-part contact mass (zero otherwise), $W=O+H+C'$ and $g$ for the full contact receipt. Use $n(W-P-g)$ provisional whole nodes. This is positive since $W\ge b-F_V$ as proved below and $b-\sigma_V-P-D/n>1.2259$ in every profile.
+
+\subsection{The induced load and integrality}
+Every unrestricted host path credits at least $119/120$ per word including its internal cuts. A surviving core likewise credits all its words less one transition. For $V$, the smallest surviving core has at least $(b-1)b!$ words. Ejection joins have rate $(S-4)/((S-3)(S-1)!)\le1/b!$ per ejected word. They are absorbed in the deficit of $O\ge P-H$ unrestricted words in normalized units. Consequently
+\[
+                   (119/120)W\le b-F_V\le W .
+\]
+Apart from ejections only surviving terminals credit the mark, at rate at most $53/120$. Indeed the three terminal rates are bounded by $53/120$, $33/96$ and $15/72$ respectively, and no surviving cut removes the mark. Therefore $H\ge(1-0.1-0.01)120/53>2$.
+
+Apply the frontier charging argument. The top, drops, entire private objects including one possible preceding join each, and prefixes for separate contacts cost at most $M$. Ordinary host prefixes cost at most $E_m$ by their density. Row and reduced prefixes cost at most $E_A$ by their frontier sizes. For $V$ the corresponding bound is
+\[
+             d_Yy+d_Zsz+(120b/119-H)/b! .
+\]
+Both slopes in $y,sz$ are negative since $d_Y,d_Z<1/b!$. Its maximum on the relaxed box $H\ge2$ is bounded by $E_V$. Before a shared split every relevant host is retained. A prefix charged to a host therefore avoids that host's colours, except cuts already separately counted. This gives total residual at most $\tau$ and residual into each part at most $\tau-E_i$.
+
+Fix representative records and deletion orders. The resulting residual is affine: allocated shares, keeps, ejections and the provisional count are affine, and each conditional column proportion is multiplied back by its group mass. The fixed point and (2), with $J=(n-2)!$, force the physical remainder at $V$.
+
+Preserve all group masses and physical colour rows when eliminating dependencies, leaving at most $m+4\le15$ columns per part. There are $m$ colour rows and at most four groups (on $V$ these are $Y,Z$, reduced and separate contact). The exterior counts and ejections are unchanged. Round link shares to chunks, keeps at 11 sites by class, then column allocations in each updated class. With $J_c=9!$ for two parts and $(n-6)!$ otherwise, a bound $X$ for moved words is
+\begin{align*}
+ 2X={}&(q-1)J_c+7\cdot11!\\
+ &+15\left((a+1)!+a!+6(b+1)!+b!+\sum_m(m+1)!+240\mathbf1_{q=2}\right).
+\end{align*}
+There are at most seven keep classes, six surviving classes and two separate contact groups. Pool the four-allowed terminals by kept column and round their six orders. Since $b\le9$, even $13\cdot6\cdot96<10000$ additional moved words suffice. Across all profiles $(X+10000)/(C-72)<0.194415$, largest at $(n,a,b)=(17,6,6)$ with one ordinary four. Closure makes the total error zero. Lemmas~\ref{correct} and~\ref{ports} finish this range.
+
+\section{Two pools for every order at least 26}\label{sec:tail}
+\subsection{Parts and physical prefixes}
+Start again with Lemma~\ref{peel}. There are at least nine ordinary edges after $A,V$. While at least eight remain apply that lemma. Keep a last four to seven or merge a last one to three into the last removal. If a merged part has size nine, ten or eleven, split it into connected pieces of sizes $4+5$, $4+6$ or $5+5$, or $5+6$, respectively, whenever possible. At most one four or one seven occurs, never both. Join ordinary parts by a tree of contacts and attach each special part separately to an incident ordinary one.
+
+Now $t=1$, $N=(n-4)^2$, $2.88\le R\le3$ and $P=4-13/n-2(b-1)\rho$. Put $K_A=\lceil n(a-2.6)\rceil$ nodes in pool $A$ and the rest in pool $V$. Both counts are positive. In either pool delete four exterior leaves of the opposite reduced pendant part, retaining its attachment. Both pools retain all ordinary edges. Choose the row and $Y$ reserve cuts in the opposite pendant part too. After two pool cuts take the two reserves for the $A$ attachment in pool $A$, and $2(n-1-a-b)$ for all remaining links in pool $V$. Indeed there are $n-1-a-b$ ordinary edges and the ordinary internal and interpart links together number one less than this, with one additional $V$ attachment link. Each pool can place its slots in one node since $(n-2)(n-3)>2(n-1)$.
+
+With $K$ nodes and $z_0$ such slots the unreserved continuations have size $J=(n-6)!$ and number
+\[
+                M_K=[K(n-2)(n-3)-z_0](n-4)(n-5).
+\]
+The prefix has $z_0+M_K-K$ joins. Keep this count fixed even when using a provisional number of pool $V$ continuations. In particular these joins are never recomputed from a fractional frontier.
+
+\subsection{Uniform marked credits}
+Apply the cuts at 11 and $S$ of Section~\ref{sec:middle}, now using a single keep fraction across both groups. Let $H_1$ be the surviving mass if all are kept. Conditional on the letter at $v$, among the other $N_0=n-2$ letters there are $g=2$ or $3$ excluded letters. At $S$ the other $S-1\le8$ sites sample without replacement. Only $Z$ can eject, with probability at most $e=\binom83/\binom{24}3=56/2024$. Removed $Y$ reserves were unrestricted and cannot eject. Thus
+\[
+              H_1\ge (3.5-14\rho)(1-e)>3.402 .
+\]
+For $0\le H\le3.4$ keep fraction $H/H_1$. In each surviving class at $b+1$ use the same proportions of marked columns. Within each object all assignments to unmarked sites are exchangeable conditional on the marked letter. Therefore a given column sees the same terminal class proportions as if used throughout, even when different columns select different sites.
+
+Write $p_4,p_3$ for fractions of surviving \emph{words} with respectively four and three letters allowed at the terminal. Continue even ejected branches hypothetically to the selected sites for an upper bound. The fractions for $i=1,2$ exclusions are at most
+\[
+ \max_{g=2,3}\frac{\binom gi\binom{N_0-g}{4-i}}{\binom{N_0}4}
+               \frac{1}{(1-e)(1-4\rho)} .
+\]
+Indeed the gross mass is at least 3.5 and at most $14\rho$ is removed. The sampling factor decreases from $N_0=24$ by comparing adjacent terms, since $i(N_0+1)\ge4g$. Evaluation gives $p_4<0.38629$, $p_3<0.06100$.
+
+These proportions are computed before integer rounding. After a population changes, keep the original conditional probabilities within each class. The rounding estimate charges the entire redirected population and does not require a new fractional solution.
+
+A marked column has a connected four-edge target containing the mark. Fix a full vector $h$, the mean $d$ with 33 on the mark and $62/3$ elsewhere, and the appropriate three-allowed vector $c$. Credit only
+\[
+       \gamma=\frac{71}{72}
+       \left(0.54\,\frac h{119}+0.39\,\frac d{95}+0.07\,\frac c{71}\right)       \tag{3}
+\]
+per surviving word on those four edges, zero elsewhere. Give restricted words their actual menus $d,c$. Allocate fractions $0.54,\ 0.39-p_4,\ 0.07-p_3$ of all surviving words to full blocks with respective mean vectors $h,119d/95,119c/71$. These sum to the full fraction. To realize either scaled vector as a convex mixture of the batch permutations in Lemma~\ref{correct}, sort its components and compare the first $k$ sums with the sorted batch for $k=1,2,3$. They are no larger, and totals agree at 119, as checked for every layout. Indeed against any linear functional the sorted pairing is maximal by pairwise exchanges, and summation by parts then bounds the pairing by the batch maximum. A point outside the convex hull would violate that bound using the direction from its closest hull point.
+
+Actual densities $119/120,95/96,71/72$ dominate the common factor in (3) coordinatewise after mixing. Internal cuts add further nonnegative surplus. For a weighted number $C_*$ of surviving cores its normalized sum is exactly
+\[
+                 (HU-C_*)/U-71H/72=H/72-C_*/U.        \tag{4}
+\]
+This subtraction is necessary in (2). The induced load includes the actual vector of surplus, not merely its sum.
+
+\subsection{Local feasibility and supply}
+Use the product of load simplexes with respective caps on $F_i$ of $0.04$ on $A$, $0.09$ on $V$, $0.12$ on an ordinary seven and $0.17$ on every other ordinary part. For unrestricted columns on $A,A',V'$ or an ordinary host, choose a connected four-edge target and prune the highest indexed eligible leaf edge repeatedly. Use the full cut rates of Section~\ref{sec:tools} and $h/120$ on the target. A row may omit the edge of $w$ from its target. Ordinary full vectors in these systems have maximum at least 40. Marked columns use (3), with fixed exterior-to-target deletion orders for their physical paths. Require credit $1-f_e$, row mass $R$ and marked mass $H\le3.4$, the latter enforced by a nonnegative slack.
+
+For reproducibility, generate free trees by adding a leaf at every vertex and reducing to the least rooting. Every tree can lose a leaf, proving exhaustion. For a special part attach the distinguished leaf to every distinct rooting of the smaller tree. A connected split groups branches at one joint: the two sides meet at exactly one vertex by the tree property. Test branch subset sums there. Among $106,235,551$ free shapes on $9,10,11$ edges, exactly $4,0,20$ respectively require unsplit systems.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Role & Types & Corners & Maximum support at a corner\\\midrule
+$A$&144&2,458&9\\$V$&144&1,229&9\\Ordinary&114&1,015&11\\\bottomrule
+\end{tabular}
+\end{center}
+For each type enumerate targets in lexicographic edge-subset order, choosing the first valid site embedding with the listed mark orientation when applicable. List allowed modes and full vectors in the order specified in the supplement. Reconstruct the indexed columns and solve by rational elimination with nonnegative substitution. The corners are zero load and each single-edge cap, crossed for $A$ with $R=2.88,3$. Interpolate in $R$ first, since it is fixed for the given tree, then with weights $f_e$ divided by the cap and the remaining weight at zero. These are affine choices.
+
+The demands on $A'$, ordinary part $i$ and $V'$ are respectively
+\[
+ \frac{a-F_A-D_{a+1}R}{D_a},\qquad
+ \frac{m_i-F_i}{D_{m_i+1}},\qquad O=\frac{b-F_V-71H/72}{D_b}.
+\]
+Substituting $a=5,6,8$ bounds the first between $a-3.1$ and $a-2.7$. Pool $A$ supplies at least $a-2.6-2\rho$ and less than $a-2.56$. Send its remainder below $0.54$ to one fixed ordinary demand, which exceeds $3.8$. All other ordinary demand comes from pool $V$. The mark needs at least $0.91$ at rate at most $(71/72)(53/119)$, forcing $H>2$. Since $b-0.09\le O+H\le72b/71$ and $P<4$, all drops and ejections fit in $O$. Take $O+H-P$ from pool $V$ along with the remaining ordinary demand. Only the number of continuing pieces in this pool is provisional.
+
+\subsection{The residual stays in its domain}
+Clear remaining opposite special edges first, and both special branches before an ordinary descent. Starting from $n-2$ sites the two reduced branches have at most 14 edges including the four trims. Thus the last such cut acts at no fewer than $n-15$ sites. Rows and retained slices start at $n-1$ and only clear the opposite branch. A cut with at most three exclusions on $j$ sites in this range costs at most $2/(j-1)!$ per word. Physical starts weigh less than $2n$ and provisional host masses do too by the density bounds. Summing the factorial tail with this combined allowance bounds reserves, early cuts and top joins by
+\[
+        2(n-2)\rho+\frac{16n}{(n-16)!}+\frac{n^2+4}{U}<0.0037 .
+\]
+Each term decreases from 26. This suffices on $A$. The load into $V$ adds at most $H/72$ from (4) and $4/7!$ for the mutually exclusive drops or ejections at eight or more sites. It stays below $0.09$. For virtual continuations charge only below the physical trims.
+
+For ordinary edges the two special hosts contribute at most
+\[
+ \frac{R}{(a+1)!}+\frac{120a/119-R}{a!}<0.0223,\qquad
+ \frac{H}{(b-1)b!}+\frac{72b/71-H}{b!}<0.0300 ,
+\]
+respectively. These are the frontier bounds using $R\ge2.88$, $H>2$ and at least $(b-1)b!$ words per survivor. Including common costs gives $0.056$.
+
+To control contributions from other ordinary hosts, put incident ordinary parts at each joint in a directed cycle. With just one part there are no cross charges. Otherwise the resulting graph is strongly connected since each joint permits travel between any two incident parts. A part of size $m$ has indegree at most $m+1$. From each source host grow the ordinary tree in directed breadth-first order, adding the edges of a newly reached part outwards from its attachment. Reverse this connected growth for pruning in both pools.
+
+A source of size $k$ at distance one from a given receiving part contributes at most $k/((k+1)!-1)$ by its frontier bound. At distance $d\ge2$ at least $d$ earlier parts have at least $5d-1$ edges, as there is at most one four. At least $5d$ sites therefore remain after removing the receiving part. Telescoping the cut rates bounds the charge per word by $1/(5d)!$. There are at most $12^d$ sources, each of mass below 12. Summing by the first ratio gives the bound
+\[
+ L_\infty=\frac{1728/10!}{1-12\cdot10!/15!}.
+\]
+Thus the load into the entire receiving part is at most
+\[
+ 0.056+L_\infty+(m+1)5/719+
+             \mathbf1_{m\ne7}(4/119-5/719).
+\]
+This is below $0.166585$ overall and $0.112110$ for seven, which cannot coexist with a four. This proves the required self-map uniformly. The root survival mix is fixed, the full replacement mixtures can be fixed once, and all actual surpluses scale with the marked column masses. The residual is therefore affine. Applying (2) at a fixed point with $J=(n-6)!$ forces the actual pool $V$ frontier count.
+
+\subsection{Why the support bound must be used with care}\label{sec:support}
+Outside $V$ one can eliminate dependencies preserving colour rows and group masses, leaving at most $m+2\le13$ choices. For $V$ retain the whole union of the $b+1$ corner supports, each of size at most $b+1$. This costs at most $(b+1)^2\le81$ choices, including any slack. If $r$ are reduced and $l$ marked, $r+3l\le243$ covers separate allocations to the three surviving classes.
+
+Two tests explain this distinction. First, sparsity at a corner does not imply sparsity of its interpolation. For the eight-edge representative of zero-based index 3, giving all nine corners equal weight leaves 36 positive reduced columns and one marked column. Of the 144 types, 96 exceed 13 reduced columns in the positive union. This is no lower bound on alternative representations.
+
+Second, preserving credits alone need not preserve the residual. Take $n=26$, $V$ a five-edge star with edge 0 marked. On the target $(0,1,2,e)$ use $h=(52,34,33-x,x)$ with $(x,e)=(12,3),(21,4)$ in proportions $p,1-p$, where $p=7941577/14244119$. Interchange edges 3 and 4 in the whole mixture. Formula (3) gives identical credits. For a direct check, the actual terminal rate is
+\[
+ .54h/120+(.39-p_4)119d/(95\cdot120)+p_4d/96
+       +(.07-p_3)119c/(71\cdot120)+p_3c/72 .
+\]
+The subset recurrence gives $(p_4,p_3)=(7764,720)/25007$ and the omitted edge earns $6857/900252$ from six-site cuts. The first mixture minus its exchange at edge 3 is then $-3196201491/3562026838330$ per surviving word, with opposite change at 4. Keeping all the columns avoids any need to reconstruct that vector from credits.
+
+\paragraph{Completion.}
+Round both pools by destination. Together they redirect at most $nJ$ words since each has at most $n$ destinations. Round keeps, then column allocations on updated groups, then terminal mixtures by marked column and allowed size. There are at most seven keep classes, $n+3$ unrestricted groups outside the allowance for $V$, and at most 86 terminal options per class. The remaining moved words are bounded by
+\[
+ 7\cdot11!+\bigl(13(n+3)+243\bigr)12!/2+81\cdot3\cdot86\cdot120
+                <100n\cdot12!<nJ.
+\]
+Both inequalities hold at 26 and improve after division by $n$. The absolute error sum is below $4nJ$. At 26 the correction capacity is $167038997044727807430$ against $2nJ=126510904425185280000$. In general $C>0.14(n-4)!>2nJ$: the first follows from the formula in Lemma~\ref{correct} at 26 and the decreasing relative constant loss, and $(n-4)(n-5)/n$ increases. Closure makes each subtree error smaller than $2nJ$. The reserves correct it exactly. The rounded objects already admit a traversal by Lemma~\ref{ports}. The corrections preserve it at every boundary. This gives a single balanced cycle. Together with the preceding ranges this proves Theorem~\ref{main}.\hfill$\square$
+
+\section{Verification guide}\label{sec:verify}
+The companion directory \texttt{check} contains the finite evidence. The following table associates each mathematical step with the files that test its finite assertions. Run \texttt{bash replay.sh} from the evidence root with Python assertions enabled, a C++20 compiler and GMP. The verifiers need no numerical optimizer. They verify supplied supports and strings, and do not search for the large designs.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.24\linewidth}p{.36\linewidth}p{.32\linewidth}@{}}\toprule
+Step & Program files & Input or output\\\midrule
+Small orders, lifts & \texttt{direct.py}, \texttt{extra.py} & \texttt{small/}, matching totals\\
+Universal paths & \texttt{walks.py}, \texttt{orbit.py} & \texttt{raw/certs/}, menu equality\\
+Integer plans & \texttt{unified.py} & \texttt{small/}, \texttt{design/}, census\\
+Worked example & \texttt{example.py} & \texttt{logs/example.bin}\\
+All tours at ten & \texttt{literal/literal.py}, \texttt{tour.cpp} & \texttt{replay/literal.log}\\
+Ordered replacements & \texttt{corrections.py} & \texttt{replay/corrections.log}\\
+Profiles and covers & \texttt{profile.py}, \texttt{extra.py} & \texttt{logs/profiles.csv}\\
+Joint systems & \texttt{levels.py}, \texttt{support.py}, \texttt{base.py}, \texttt{solve.cpp} & \texttt{parts/}, exact substitution\\
+Uniform systems & \texttt{systems.py} & \texttt{raw/}, exact weights\\
+Pool and transfer bounds & \texttt{account.py}, \texttt{walks.py} & \texttt{logs/account.log}\\
+Support tests & \texttt{challenge.py}, \texttt{extra.py} & \texttt{logs/positive.csv}, \texttt{logs/surplus.json}\\\bottomrule
+\end{tabular}
+\end{center}
+In the uniform systems, enumerate connected four-edge subsets in increasing lexicographic order. For each target, list row and then reduced modes on $A$ when available. On $V$ use the marked mode if the target contains edge zero and reduced otherwise. Use one unrestricted mode on ordinary parts. Within a mode use lexicographic full vectors, applying the ordinary filter of Section~\ref{sec:tail}. Append $V$ slack once. Each row of the resulting weight file records role, part size, type, corner, physical edges, indices and exact coefficients. The example binary stores one zero-based edge index per byte. The second compiler prefixes its streams with the order and the ordered list of endpoint pairs, one byte per integer. It may select different joins.
+
+The finite checks certify the local data and numerical inequalities. The port induction, affine maps, charging arguments and passage from the finite uniform systems to all orders are written proofs. These checks do not constitute formal verification in a proof assistant.
+
+\section{Attribution and scope}
+The questions about balanced adjacent and star swaps are due to Gregor, Merino and M\"utze \cite{gmm}. The path specialization recovers the existence statement of Shaurya Sareen's permutahedron preprint \cite{path} for $n\ge5$. Adding a wrap-around generator or allowing all transpositions changes the graph and the quota. Neither variant is addressed here.
+
+\paragraph{Star symmetry is a separate theorem.}
+For a star the result here gives the balance classification in Sareen \cite{star}. That preprint also reports a colour-transitive symmetry of order $n-1$ from $n=5$. Its Theorem~3 concerns $n\ge6$ and a letter permutation $t$ fixing at least two letters with $t^{n-1}=1$. An invariant Hamilton cycle for the combination of one leaf rotation with $t$ exists exactly when $\operatorname{sgn}(t)=(-1)^{n-2}$, and any such cycle is balanced. At six the hypotheses force $t$ to be the identity. The proof here is independent of those symmetry assertions.
+
+Even a colour-permuting graph automorphism must preserve which pairs of generators commute. Two distinct transpositions alternate on a four-cycle precisely when their product has order two, equivalently when their position edges are disjoint. On the five-position path each end edge is disjoint from two others, each interior edge from just one. Hence no such automorphism group can be transitive on those colours.
+
+\paragraph{Contributions.}
+Shaurya Sareen directed the research as part of the Frontier Combinatorial Gray Codes project. AI systems were used extensively for mathematical discovery, proof development, programming, verification and manuscript preparation. OpenAI Codex reconstructed the ordered-endpoint argument, checked the correction procedure and edited the exposition. The companion package includes the finite witnesses, two implementations for selected checks and instructions for replay. The two implementations share input data. This preprint has not undergone independent peer review.
+
+\paragraph{Scope of verification.}
+The two five-site tests agree on all 281 accepted vectors. A second compiler expands the 104 designs at order ten, checking 377,395,200 transitions in addition to the two periodic lifts. The middle and large ranges together use 325,073 exact system checks. Above order ten the tests verify the plans and local data, without expanding full cycles. The endpoint lemma guarantees the prescribed counts only for admissible plans and pairs. It leaves open the question of global path counts for arbitrary prescribed endpoints.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{lt} R.~Lauff and L.~Tiemens.
+\emph{Balanced Gray Codes for Permutations and Rainbow Cycles for Associahedra}.
+\href{https://arxiv.org/abs/2507.19293}{arXiv:2507.19293}, 2025.
+\bibitem{gmm} P.~Gregor, A.~Merino and T.~M\"utze.
+\emph{The Hamilton compression of highly symmetric graphs}.
+\href{https://arxiv.org/abs/2205.08126v2}{arXiv:2205.08126v2}, 14 September 2023, p.~34, Questions 7 and 8.
+\bibitem{path} S.~Sareen. \emph{Balanced Hamilton cycles in the permutahedron}.
+Preprint v0.1.0, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25618399}{doi:10.5281/zenodo.25618399}.
+\href{https://github.com/ShauryaSareen/combinatorial-gray-codes/blob/main/02-P62/main.tex}{Manuscript source}.
+\bibitem{star} S.~Sareen. \emph{Balanced star transpositions by a cyclic lift}.
+Preprint, 26 December 2026, Theorems 1 and 3.
+\href{https://doi.org/10.5281/zenodo.25647359}{doi:10.5281/zenodo.25647359}.
+\href{https://github.com/ShauryaSareen/combinatorial-gray-codes/blob/main/07-P63/paper/balanced-star-transpositions.tex}{Manuscript source}.
+\end{thebibliography}
+
+
+\end{document}

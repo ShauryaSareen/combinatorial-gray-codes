@@ -4,6 +4,22 @@
 
 ## Preprints
 
+### [Balanced Hamilton cycles for transposition trees](08-TranspositionTrees/paper/main.pdf)
+
+28 December 2026 · Version 1.0.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25705536)
+
+For every tree on *n* ≥ 3 positions, a Hamilton cycle using each tree transposition equally often exists exactly when *n* ≠ 4. Each occurs *n*(*n*−2)! times, including closure.
+
+[Computer-assisted proof, reproduction instructions and AI disclosure](08-TranspositionTrees/README.md)
+
+### [Hamilton cycles in symmetric necklace bands at cutoffs four, five and six](09-NecklaceBands/paper/main.pdf)
+
+28 December 2026 · Version 1.0.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25705558)
+
+For cutoffs *r* = 4, 5, 6 and every odd *n* ≥ 2*r* + 1, binary rotation classes of weights *r* through *n* − *r* admit a one-bit Hamilton cycle.
+
+[Computer-assisted proof, reproduction instructions and AI disclosure](09-NecklaceBands/README.md)
+
 ### [Balanced star transpositions by a cyclic lift](07-P63/paper/balanced-star-transpositions.pdf)
 
 26 December 2026 · Version 1.0.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25647359)

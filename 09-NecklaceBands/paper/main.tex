@@ -1,0 +1,495 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Hamilton cycles in symmetric necklace bands at cutoffs four, five and six},pdfauthor={Shaurya Sareen}}
+\setlength{\headheight}{15pt}
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=8000
+\definecolor{ink}{HTML}{14344B}
+\definecolor{sea}{HTML}{006A67}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\sffamily\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{sea}}{\thesubsection}{.6em}{}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{sea} COMBINATORIAL GRAY CODES}
+\rhead{\small\sffamily Symmetric necklace bands}\lfoot{\footnotesize\sffamily\color{sea} PREPRINT\enspace /\enspace 1.0.0}\rfoot{\small\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}\newcommand{\kk}{\kappa}
+\newcommand{\p}[1]{\mathsf{#1}}\newcommand{\ve}{\varnothing}
+\newcommand{\fl}{\lfloor}\newcommand{\fr}{\rfloor}
+\newcommand{\ord}{\operatorname{ord}}
+\allowdisplaybreaks\raggedbottom\emergencystretch=2em
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\color{sea}\bfseries UNREFEREED PREPRINT \hfill 28 DECEMBER 2026}\par
+\vspace{12pt}
+{\LARGE\sffamily\bfseries\color{ink} Hamilton cycles in symmetric necklace bands\par}
+\smallskip
+{\large\sffamily A computer-assisted proof for cutoffs four, five and six\par}
+\smallskip
+\noindent Shaurya Sareen \quad {\small Independent researcher, New Delhi, India}\\
+{\small \href{https://orcid.org/0009-0007-6564-8050}{ORCID 0009-0007-6564-8050} \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\par
+\vspace{8pt}\hrule\vspace{9pt}
+\noindent\textbf{Abstract.} For each $r\in\{4,5,6\}$ and every odd $n\ge 2r+1$, we construct a cyclic listing of all binary necklaces of length $n$ with weights between $r$ and $n-r$, including necklaces of smaller period. Consecutive classes admit representatives differing in one bit. Simultaneous deletion of peaks gives a common two-factor. Its high layers attach by lowering one primitive, with separate rules for rotational symmetry. At the bottom we use either a fan of diagonal switches or a matching between translation orbits and unused vertical edges. The proof is computer-assisted. The supplement gives complete finite orders, a symbolic exhaustion with integer arithmetic, and finite matching algorithms.
+\section{Statement and construction plan}
+Write $[w]$ for the orbit of $w\in\{0,1\}^n$ under rotation. Write $B(n,r)$ for the simple graph on these orbits with $r\le |w|_1\le n-r$, two different vertices adjacent when some representatives differ at one position. All intervals below include both endpoints.
+\begin{theorem}\label{main}
+For each row of the table, $B(n,r)$ has a Hamilton cycle for every odd $n$ in the indicated range.
+\end{theorem}
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+$r$&Range&Direct orders&Construction&Lower layers\\\midrule
+4&$n\ge9$&$9$--$13$&$n\ge15$&\S\ref{four}\\
+5&$n\ge11$&$11$--$19$&$n=2m+9,\ m\ge6$&\S\S\ref{bridge}--\ref{match}\\
+6&$n\ge13$&$13$--$27$&$n=2m+11,\ m\ge9$&\S\S\ref{bridge}--\ref{match}\\\bottomrule
+\end{tabular}
+\end{center}
+No condition on the least period is imposed. Each edge may use a different alignment. There is no assertion of a closed choice of representatives, a prescribed final rotation, a Hamilton cycle on the words themselves, or a cycle after identifying reflections. For example, repeating a quotient circuit a fixed number of times cannot cover all words exactly once when orbit sizes differ.
+\par
+\textbf{Context.} The general band question asks for a cycle in $B(2k+1,r)$ for every admissible cutoff $r$ (see Dzoba~\cite{dz} and the discussion in~\cite{prior}). Our cutoff convention gives half-width $k+1-r$. The boundary case $k=r$ follows from the rotationally symmetric middle-level construction of Merino, Mi\v cka and M\"utze~\cite{mmm}. The central levels problem on words~\cite{gmm} uses the same intervals of weights, but a cycle on words may revisit a rotation class many times. Previous work~\cite{prior} treats $r=1,2,3$. Here we extend the range to three further fixed cutoffs by constructing a two-factor directly on rotation classes. A general cutoff remains outside the scope of this argument.
+\par
+We first prove the common construction in \S\S\ref{grid}--\ref{protect}. The lower part must retain specific edge occurrences for the next layer. This extra requirement is why a result for a narrower interval cannot simply be applied recursively. Section~\ref{cert} gives the computational conventions. Digits in sans serif denote parts of a partition, e.g.\ $\p{211}=(2,1,1)$.
+\section{Deletion and a two-factor}\label{grid}
+Delete all cyclic occurrences of $10$ simultaneously until the word is constant. If the counts are $c_i$, then $c_{i+1}\le c_i$, since each new descent straddles a deleted pair. An inverse round inserts an arbitrary number of copies of $10$ in every gap and one additional compulsory copy at each descent. This is bijective since exactly the inserted pairs are deleted. Indices and gap counts rotate together.
+\par
+The positive $c_i-1$ are the column lengths of a partition $\mu$, called the tail. Put $e=|\mu|$, $d=\max\mu$ (zero for the empty tail), $p$ the multiplicity of $d$ for $d>0$, and $f=n-2(e+d)$. After $d$ rounds we have $1^s0^{f-s}$ up to rotation. Thus the weight is $e+d+s$ and we retain
+\[
+ a\le s\le f-a,\qquad a=\max(0,r-e-d).
+\]
+Skip nonexistent tails. Call $a=0$ complete, $a>0$ cut. Reversal followed by complementation, $\kk$, preserves the counts and replaces $s$ by $f-s$. Work in orientation A as printed for $d=1$ or even $d$, and in B for odd $d>1$. B means apply $\kk$ to the entire construction in question, including both ends of a switch.
+\subsection{Grid coordinates}
+At row zero the $f$ remaining zeros are called free. Between them lie Dyck words, with 1 the opening letter. Indeed each inverse insertion introduces matched pairs. Factor at returns to height zero into primitives $1U0$. Their heights are their numbers of nonempty deletion rounds, by induction inside the outer pair. The $p+1$ last pairs come from the height-$d$ primitives. Changing a primitive opening to zero frees it and its closing and decreases only the count at its height.
+\par
+At the innermost expansion, just before deletion $d$, mark a nonempty cluster of pairs in one gap. Write $y$ for the cyclic distances in free zeros between successive pairs. A mark is a positive entry, entering the cluster. Identify marks only under rotations preserving the \emph{whole} decorated word, equivalently by equality of the word rooted just after the entering free zero. Let $J$ count the resulting marks. Interior rows have a rooted residual run and $p$ stationary extra pairs besides the compulsory one.
+\par
+Two lines go up from a mark. The diagonal $D$ fills the free zeros backwards, starting with the entering zero. The vertical $V$ replaces the last $100$ of the cluster and following zero by $110$. Thereafter these operations extend the run to left and right respectively, using the last pair at the compulsory gap for $V$. At the final step the compulsory pair becomes extra in its old gap for $D$, its next gap for $V$. These descriptions work also for $f=1$.
+\par
+To lift a step through each outer expansion keep extra counts at fixed inner indices. The left flip has neighbours $0,1$ and moves no compulsory count. The right flip has neighbours $1,0$ and lifts by
+\[
+ 1(10)^{u+1}0(10)^v0\ \longrightarrow\ 1(10)^u1(10)^{v+1}0.
+\]
+It changes just the predecessor of the old site, with the same neighbour pattern. Thus both are actual edges. They commute whenever two steps are possible, since the run expands at opposite ends, and only the right flip moves a compulsory count. This remains true with two free zeros left. Shrinking the appropriate end inverts either move, with a mark required at a constant row.
+\par
+The permutation $T$ on marked bottoms goes up by $V$ and down by $D$. It changes $100$ via $110$ to $010$, moving one pair to the right past one free zero. The remaining $p$ pairs define a stationary distance list $z$. A marked split $(t,v-t)$ in $y$ corresponds to position $1\le t\le v$ in a block $v$ of $z$. A right step increases $t$, skipping empty blocks. In a $T$-orbit (cylinder) the cell at column $a$, row $s$ lies on $V(a)$ and $D(T^sa)$. A diagonal goes to the preceding column at the next row.
+\par
+To see that no interior cells are counted twice, shrink the entire run of an interior cell on the right. At the last step keep the compulsory pair as the marked extra in its gap. At each outer expansion transport the compulsory count backwards and keep the other counts fixed. This recovers one marked bottom modulo rotations, and the forward moves recover the given cell. Shrinking on the left instead recovers the diagonal label. The commutation of the two moves gives the stated $T^s$ relation by induction. A block is a distance between two consecutive stationary pairs, zero blocks being retained in the list. The insertion at the right endpoint of a positive block is placed first among the pairs there.
+\begin{lemma}\label{turn}
+The turn $T^f$ takes the marks of one bottom to the corresponding marks of a single bottom, preserving stabilizer actions.
+\end{lemma}
+\begin{proof}
+Use fixed cyclic indices on the innermost expansion. Cut before the last pair of the marked cluster. During a turn this token passes $f$ zeros and the $p$ stationary pairs, exchanging identical tokens when necessary. The array $10W$ becomes $W10$, a shift by $-2$ independent of the mark. The marked cluster corresponds under that shift.
+\par
+On expanding one layer, let $m_i$ count compulsory moves from gap $i$ to $i+1$, numbering a gap by the following letter. The net change at $i$ is $m_{i-1}-m_i$, and $\sum m_i=f$. Thus the aligned initial and final arrays determine all counts. Letter $i$ moves by $-2m_i$ in the expansion, as only crossings of that letter move it. This proves independence through every layer. The inverse turn gives the inverse correspondence and rotations commute with it, proving the stabilizer assertion.
+\end{proof}
+Filling all free zeros by $D$ identifies bottoms and tops bijectively, independently of the mark, by reversing this constant-core filling. A full $V$ line has the same result after the turn. We may therefore trace an unwrapped strip, repeating positions even if the period is short. An asymmetric $z$ need only give a multiple of $f$ columns. Lower decorations can change after a turn.
+\subsection{Flags and joining faces}
+For a cut tail pair the retained rows starting at $a$ in steps of two, using both lines at each lower row. This gives a cycle per cylinder per pair since alternating $V,D^{-1}$ acts by $T$. The empty tail gives a labelled digon at each pair. The same description applies to any paired orbit of length one. On a complete tail flag a line to use its even lower rows, leaving the odd lower rows to unflagged lines.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item For $p=1$ flag both lines of the odd entering distance, counting residue zero as $f$.
+\item For $p\ge2$, if $J=1$ flag both. Otherwise flag two verticals and no diagonal. For $p=2,J=3$ omit the entry preceding the sole odd one, or for three odds omit the minimum, choosing the first of two cyclically adjacent equal minima. Break a three-way tie by the least rooted word.
+\item For $p\ge3$ first force the special verticals below. Then prefer larger entries, longer following zero runs, at $f=5$ a successor different from one, then lexicographically smaller cyclic lists starting at the mark and smaller rooted words.
+\end{itemize}
+Each interior cell has one edge per direction. There are two incidences at the bottom and also at the top by Lemma~\ref{turn}, since diagonal flag counts agree and for $p=1$ the entering distance is preserved. No invariance of arbitrary vertical ties is needed.
+\par
+When $J=1$ there is one cluster or a genuinely symmetric bottom with $\sigma\ge3$ equally spaced clusters of $k$ pairs, spacing $h=f/\sigma$ odd, $k\sigma=p+1$. Call the latter special. Its stationary list has a deficient cluster for $k>1$ or one double gap $2h$ among gaps $h$ for $k=1$. Restoration is unique modulo $f$ and the turn repeats actual symmetry. For $p\ge3$ force every vertical on these special cylinders. This is consistent. For $k>1$ a nonrestoring insertion gives a unique overfull cluster or a singleton off the lattice fixed by the remaining clusters. Removing an old singleton would leave the outsider and at least two old clusters. For $k=1$ one splits the double gap into two adjacent non-$h$ parts, splits an $h$ into smaller parts leaving $2h$, or doubles a cluster. Each determines the removal. Two possible orders $\sigma<\tau$ would require at least $\sigma-1$ gaps $f/\sigma$ and $\tau-2$ gaps $f/\tau$, exceeding $f$ since $2/3+3/5>1$. A one-cluster cylinder has every vertical flagged by $J\le2$.
+\par
+More explicitly, a forced mark means that removing the designated moving pair leaves exactly the list of a special strip. A competing restoration of smaller order would have multiplicity at least two, so that after one insertion at most one of its original spacings is split. The larger order may have multiplicity one and lose a second spacing. This explains the two different counts in the preceding inequality. For fixed order and multiplicity one, if a double gap remains then the two pieces smaller than $h$ identify the split, or there is a doubled cluster. If the double gap itself was split away from its midpoint, the adjacent pieces straddle $h$ in size. These tests also separate the restored special from the ordinary columns.
+\par
+For $p=1$ divide into laps $a=1,\ldots,f$ by entering distance. Select verticals at odd $a+s$ and diagonals when $a+s$ reduced to $1,\ldots,f$ is of opposite parity to $s$. Along a fixed odd sum, consecutive verticals in decreasing $a$ bound faces. Except at sum $f$ the two sloping sides are both present or both absent, alternating by the parity rule. Propose switches only on absent-side faces, which have disjoint vertical edges. At sum $f$ one sloping edge always links successive verticals. Diagonals out of column 1 are selected at all rows $s=0,\ldots,f-1$. They link the odd members of $\{s,s+1\}$ and $\{f+s,f+s+1\}$ in neighbouring laps. Changing one label at a time connects all these chains, including the common sum $f$. Thus each cylinder can be joined without consuming a diagonal, also for $f=1$.
+\par
+Throughout, keep parallel occurrences distinct. A proposal cuts one occurrence in each of two cycles and joins the opened paths by the two cross edges. For disjoint old occurrences it suffices that the graph of proposals on initial cycles be connected. Use a spanning tree in any order. Its unprocessed edges still connect different components by acyclicity, even if proposals share vertices. The resulting cycle, once of length greater than two, is simple.
+\section{Lowering a diagonal}\label{lower}
+Use this construction for complete senders of excess at least four, with the specific boundary permissions below. For $p\ge2$, $f\ge3$ look at selected odd-row diagonals leaving position $t=1$ of a block in the \emph{current} column. For $p=1$ try $t=1$ at row zero. At $f=1$ use row zero. In the diagonal bottom $x$, write $q$ for the next free zero to fill, the $(s+1)$st backwards. A stationary cluster precedes $q$ at the reduced level, so a primitive $P$ immediately precedes it physically, possibly shorter. Erase its opening $g$ in both endpoints.
+\par
+If the height stays fixed, this lowers one part by one, increases $f$ by two and preserves the row. The two newly free sites precede $q$ in free order, so the same fills work. Between the exposed sites the interior of the erased primitive remains matched. For height one this interior is empty. For $f=1$ the resulting distance is three with one cluster, hence selected. A short lowering for $p=1$ gives distance three at row zero, also selected.
+\par
+If $p=1$ and $P$ is tall, temporarily erase the other tall opening $z$ as well. The new bottom has height $d-1$, length $f'=f+4$. Its first fill restores $z$, the second fills $q$. Each former tall primitive contains a primitive of height $d-1$. The closing of $P$, $q$ and $z$ give entering distance three unless a height-$(d-1)$ primitive intervenes between $q$ and $z$. Then the distance is \emph{one}, with gaps of both one and two, so $J'\ge2$ and the row-one diagonal is selected. For example, with zero-based indexing in $1010110011000$, take $q=12,g=8,z=4$. Rooting after $z$ gives $1000100010100$ with distances $(1,2,2,0)$.
+\par
+At distance three with $p'=1$ the drop is between heights of opposite orientation (a drop from two into a plain one would start at excess two). The opposite orientation has even distance $f'-3$, selecting the edge. A complete recipient with $p'\ge2$ misses only at a special of spacing three. To see that two successive turns cannot miss, count the exposed height-$(d-1)$ pairs by gap on the $f+4$ circle obtained by opening both tall primitives. These counts are exactly the insertions on the two-pair array, as opening the two leaves all these insertions intact. Each $T$ step moves one compulsory insertion one gap right. Their position sum thus increases by $f$ modulo $f+4$ per turn. At a spacing-three special the sum is zero modulo $\sigma=(f+4)/3$ in any origin by equal multiplicities and odd $\sigma$. Two misses imply $\sigma\mid4$, impossible. Try the next turn, using a short step if available. The vertical faces already connect the cylinder.
+\par
+Here a possible failure is tested at the actual decorated bottom after the turn. The advancing sum is computed in a fixed frame modulo $f+4$, while a change of origin at a symmetric bottom adds a multiple of $\sigma$. A single-cluster miss cannot occur in this test since $f+4>3$.
+\subsection{Three or more stationary pairs}\label{many}
+Let $f=2b+1\ge3$, $K=b+1$. Reserve (exclude) departures from a block of size two at $s=f-2$ if $f\ge5$. We show that every component has an unreserved selected image. Follow ordinary paths from bottom to top in decreasing $t$. A flagged vertical goes up, followed by a forward diagonal. An unflagged vertical goes down, then forward. The $j$th flag gives departure row $2j-1$, the $K$th reaches the top. There is no ordinary ring. Indeed at the last position of a largest block with longest following zero run among largest blocks, the split adds one more following zero. That mark must be selected even with one forced mark. Such a position recurs every $f$ steps.
+\par
+At a first departure from $v$, $s\le2v-1$. Let $u$ be its immediately preceding entry in $z$, possibly zero. Put $a=u$ for tall lowering, $a=0$ for short. The enlarged block is $w=a+v+2$, since tall lowering merges the two blocks and short lowering enlarges $v$ alone. In it $q$ has position $a+3$, and the diagonal bottom lies $s$ further right on the circle of length $f'=f+2$. An odd-row miss requires $J'=1$.
+\begin{enumerate}[leftmargin=1.6em,nosep]
+\item For one cluster $w=f'$ and $s=v-1$. Thus $v$ is even, $u$ positive odd, and the list is $(u,v,0,\ldots)$. Call a path with only this departure X.
+\item For a special $f'=\sigma h$, restoration is at a multiple of $h$ from the start of $w$. If $w=h$, then $s=v-1+(j-1)h$ for $j\ge1$, forcing $j=1$ since $v\le h-2$. Thus $v$ is even, $a=u$ positive odd, and $k>1$ since for $k=1$ restoration is inside a double gap. The $u+v=h-2<K$ columns cannot finish the path.
+\item If $w=2h$ then $k=1$ and $s=h-a-3$ or that value plus $f'$. The latter exceeds $2v-1$ by $v=2h-2-a,\ \sigma\ge3$. Hence $a=u$ is positive odd, $v>h$ odd. The remaining $((\sigma-1)h+1+u)/2$ flags exceed $u$.
+\end{enumerate}
+A second departure in these cases leaves odd $u$, so escapes reservation and the one-cluster test.
+\par
+For clarity, these second departures are needed only if the path has not yet terminated. After the first miss in case 1 the only way it can terminate before the next departure is the path X. In cases 2 and 3 the stated flag bounds require a further departure. In case 2 at least two unchanged $h$ entries existed, one survives, fixing the spacing, but intact even $v<h$ is impossible. In case 3 the other entries are $\sigma-2$ copies of $h$, $\sigma=p$. Short enlargement leaves distinct odd $v,h$. A tall merge with $h$ produces an even block, forcing $k=1$ with the same $\sigma=p$, inconsistent with $v>h$ odd. In case 1 the predecessor of $u$ is zero. Short enlargement leaves only two positive entries in a list of length at least three, impossible for a special. A merge can miss only for $p=3,u+2=h,v=2h$, with bad row $2h-3<v-1$. Rows cannot decrease.
+\par
+A first reservation requires $f=5$ by $s\le3$, with both positions of the two-block flagged. At position one the list starts $(1,1,\ldots)$. If another entry is at least two, the preference selects a larger entry and, when needed, a one ending a run of ones. A forced mark in a list with a two at spacing one must be at a doubled cluster before a zero for $k=1$ (for $k>1$ no such two is possible). Thus the other three units are separate ones. Call the start at the two of $(2,0,\ldots)$ with three other ones Y.
+\par
+\textbf{Changed paths.} Only single-cluster and special strips have a flagged diagonal. All their verticals are flagged. Count columns leftwards from the exceptional column 0. The exceptional edges are $(j,j)$ to $(j+1,j+1)$ for even $j$, repeated every $f$ columns. From bottom $i=1,\ldots,f-1$ the prospective exit at column $l$ is $2(l-i)+1$, meeting the diagonal at $l=2i-1$ exactly for $i\le K$, including top contact. Step backwards down the exceptional edge, up vertically and forward, gaining two rows, or end after the vertical at the top. For $i=1$ this uses the bottom tie. End indices are $i+b-1$ for $i\le K$, $i+b$ otherwise. After wrapping the path stays above the restarted diagonal. These detours exhaust exceptional edges, ruling out additional rings.
+\par
+In a single-block strip a departure is good. For $i\ge K$ there is one, including the forward step just before top contact at $i=K$. For $i<K$ the end list starts $(b+2-i,b-1+i,0,\ldots)$, called N$^*$. In a special strip at least three positive entries preclude one cluster after lowering. A surviving positive entry forces the same odd spacing for another special (compare $h,2h$). It divides $f$ and $f+2$, but spacing one cannot accommodate an enlargement of size at least three. For $f\ge7$ every path crosses since $b-1$ is at least the largest block size, bounded by $f/3$ or $2f/5$ with integer rounding. A two-block requires spacing one and a unique double gap. Start $f-1$ also leaves a unit block, and all other starts begin in unit blocks. At $f=3$ each path crosses a unit block. At $f=5$ in the double-gap case starts 1 through 3 cross a unit block and start 4 is Y.
+\par
+\textbf{Ends of a putative bad component.} Ordinary paths without a departure (N) start at an entry at least $b+1$ and end at a positive entry followed by at least $b$, by their displacement. X starts at $a$ in $(u,a,v-a,0,\ldots)$ and ends at $c$ in $(c,u-c,v,0,\ldots)$, where $u$ is odd and $v$ even. All displayed marked entries are positive. At either end continue at the other flagged mark, keeping positions distinct in the cyclic list. Exceptional ties are internal to detours.
+\par
+At Y the other mark is a one, impossible for N, X (four positive entries), a single-block start or Y. At an N$^*$ end the other mark has two following zeros, impossible for any remaining end. Two N starts exceed $f$ in sum. Two X starts are impossible since $u$ has zero predecessor and marking $v-a$ would require the original $u$ zero. Thus every bottom pairs N with X.
+\par
+Two N ends require consecutive marks by the sum bound, giving $(1,b,b,0,\ldots)$. The first traces back to $(b+1,0,b,0,\ldots)$ with no adjacent positives for X. Two X ends are impossible since at $u-c$ the third entry vanishes, and at $v$ the first two sum to an even number. At a mixed end N must be at $u-c>0$. It traces back to $(c,u-c+t,v-t,0,\ldots)$ with $t\ge b$. Its start cannot be the $u$ of an X bottom because its predecessor is positive, nor the trailing $v'-a'$ because its second predecessor is zero. This proves the assertion.
+\subsection{Two stationary pairs}\label{two}
+At a tall departure the target distance is $u+3+s$ reduced to $1,\ldots,f+2$. An even result suffices, equivalently odd $v$ with $s\le v-2$ or even $v$ with $s\ge v+1$. A short step into a special could miss only with blocks $2h,h$. Enlarging to $2h$ gives offset $h-3$ even ($h=1$ cannot fit), enlarging to $h$ gives $2h-3>v-2$. A single-block short miss requires even $s=f-1$. Thus the tall test suffices. For $(2,f-2)$ with $f\ge5$ only the last position of the two is flagged. A reserved departure either starts there at row one, impossible for reservation, or follows a good departure from $f-2$ at $f-4$.
+\par
+For positive even block $2q$ opposite odd $o$, substitution into the flag rule selects odd positions of $o$ and all positions of $2q$ except the first $h$ odd positions, where
+\[
+ h=\min(\fl(q+1)/2\fr,\fl o/2\fr),\qquad
+ F(t)=\begin{cases}\fl t/2\fr&t\le2h,\\t-h&t>2h.\end{cases}
+\]
+Indeed an odd $t$ in the even block is omitted when $t\le2q-t$ and $t<o$, with the equal triple allowing $h+1$ instead when $q=o$. Use $F$ for the count through $t$ with the chosen omission. For a cell $(a,b,c)=(t,v-t,u)$ require $a>0$. Allow zero $b$ or $c$, otherwise reject if $b$ is the sole odd entry or if all are odd and $a\le b,\ a<c$. This permits all equal triples independently at endpoints.
+\par
+Here are all possible unchanged bad passages, read upwards, requiring eligible ends. A pair in the table gives block and position. $K=(f+1)/2$.
+\begin{center}\small
+\begin{tabular}{clll}\toprule
+&Start&Condition&End\\\midrule
+A&$(f,t)$&$K\le t<f$&$(f,t-K+2)$\\
+B&$(o,o)$&$2q>0$&$(2q,q+1)$\\
+C&$(2q,t)$&$F(t)<q$&$(2q,q+F(t)+1)$\\
+D&$(2q,t)$&$F(t)=q$&$(o,1)$\\
+E&$(2q,t)$&$F(t)\ge K$&$(2q,t'),\ F(t'-1)=F(t)-K$\\\bottomrule
+\end{tabular}
+\end{center}
+A follows from the single-block detour just proved. From $o$ a bad departure needs $t=o$, leaving $q$ flags, hence B. From $2q$ reaching the top before leaving gives E. More than $q$ flags at departure is good. Exactly $q$ ends at the first odd position. Fewer gives a bad odd departure at $2F(t)+o$ and the last $q-F(t)$ flags in the fully flagged suffix of the even block. This proves C and D. An ordinary ring is impossible since flags recur. A bad component without a changed passage would give arbitrarily many successive table steps. Indeed each endpoint ties two different marked positions of the same cyclic list, using Lemma~\ref{turn} at the top. Switching positions requires one of the two nonidentity rotations, even if the numerical entries are equal. The next traversal starts from the opposite end. Thus it suffices to bound the alternating relation, allowing its choices to be more permissive than the geometric ones.
+\par
+\textbf{Finite symbolic lemma.} There is no alternating sequence of sixteen such passages. Between steps rotate the arrival triple by one or two positions to another eligible mark, alternating forward and inverse table use. The following specifies the exhaustive proof in \texttt{code/passages.py}. Start with $(X,Y,2Z+1-X-Y)$, $X,Z\ge1$ and remaining entries nonnegative. Maintain affine integer forms and weak inequalities. Split every table condition, both rotations, eligibility and optional omission. To halve a form with odd variable coefficient at $j$, substitute
+$x_j=2x'_j+\epsilon-\sum_{i\ne j,\ a_i\ {\rm odd}}x_i$ for $\epsilon=0,1$ where $a_i$ are its coefficients. This covers all assignments and makes variable coefficients even. Floor only the constant. Restart the current operation after substitution.
+\par
+The inverse flagged position of rank $j$ is $2j$ for $1\le j\le h$, $j+h$ through $2q-h$ thereafter. Inverse C,D,E use ranks $t'-q-1,q,F(t'-1)+K$ respectively, forward E uses $F(t)-K+1$. Include the omitted equal triple $t=o$ when $q=o,2h=o+1$, with rank $\fl o/2\fr$ at the bottom and one more at the top, including bottom rank zero. The other formulas are direct.
+\par
+Divide each inequality's variable coefficients by their gcd, flooring the constant after division. This is exact for integer points. Keep the strongest identical normal, reject contradictory constants or opposite bounds. Eliminate a variable by every positive-negative pair with positive multipliers cancelling that variable, retaining zero-coefficient rows, and repeat the rounding. These are necessary conditions only, so no solution is lost. Before any final rotation the surviving branch counts at depths $13,14,15,16$ are respectively $(7,4,1,0)$ and $(9,2,1,0)$ for the two directions. Induction over the branches proves the lemma without a length bound.
+\subsection{The special two-pair strip}
+Here $f=3h$ with odd $h$ by actual symmetry of three pairs. First let $h\ge3$. Number columns $i$ leftwards from the special one. The positions are $h-i$ in $2h$ for $0\le i<h$, $2h-i$ in $h$ up to $2h-1$, then $4h-i$ in $2h$. Flag 0, odd indices below $2h$, and all remaining indices from $2h$ on, directly by the omission rule. For even $j=2,4,\ldots,2h-2$ the four cells
+\[
+ (j,j-1),\ (j,j),\ (j+1,j+1),\ (j+1,j)
+\]
+make a separate square by the two parities. Join it to its predecessor using verticals at column and lower row $(j-1,j-2),(j,j-1)$. The first predecessor is on the special passage, and subsequent ones are preceding squares. These faces use distinct verticals.
+\par
+At odd start $i<2h$ the prospective row at odd $j<2h$ is $j-i+2$, so early contact occurs only at $i=j=1$. Later it is $2j+2-2h-i$, giving contact at $j=2h+i-2$ for $3\le i\le h+2$. The backward detour gains two rows or ends at top contact as before. Starts $i\ge2h$ have row $2(j-i)+1$ before wrap and no contact. After wrap the paths stay above the diagonal by the alternating flag bound. This accounts for the remaining even diagonal edges at $0,2h,2h+2,\ldots,3h-1$, so a residual ring would be ordinary.
+\par
+For changed odd starts $i\le h-2$ the other bottom mark in $(h-i,h+i,h)$ is $h$ in odd block $2h-i$, excluding B. Start $h+2$ leaves $h$ at good row $h-2$. Start $h$ ends at $3h-2$ with $(h+2,h-2,h)$. The other mark $h$ is in even block $2h+2$ opposite $h-2$. Only E could apply, but $F(h-1)=(h+1)/2$ exceeds $F(2h+2)-K=3$ for $h\ge7$. For $h=3,5$ the successive starting triples, alternating from downward, are
+\[
+\begin{array}{c|lllll}
+3&(3,5,1)&(1,7,1)&(1,6,2)&(7,2,0)&(5,0,4)\\
+5&(5,7,3)&(3,12,0)
+\end{array}
+\]
+by counting flags. The last crossings leave 5 at row one and 15 at row five respectively. Thus only unchanged bad passages could persist, contradicting the symbolic lemma.
+\par
+For $h=1$ all columns are flagged. Starts 1 and 2 end at 1 and 2 respectively. The other line at start 2 has position one in $(3,0)$ and a good departure. At start 1 use the following square if no ordinary one is used. At the special marked bottom $x$ let $q$ enter the mark, $a$ be the following free zero, $g$ the opening of the tall primitive in the sector following $a$. Use $u=V(x)$ after \emph{one actual right flip}, not the word with $a$ filled. The edge $u$ to $u+q$ is on $D(Tx)$ at row one, distance two. Erase $g$ in both endpoints. The predecessor chain of the right flip lies in the original sector ending at $a$ and is unchanged. The target has one stationary pair, length five and distance two at row one, hence selected. The primitive before $q$ survives in both diagonal bottoms. Invert the right flip with the recovered mark in the target lower word. Then $g$ is the second free site after $q$, proving uniqueness. A reflected height drop into either edge would need row at least three, and the target is not a row-zero source.
+\par
+For instance take $x=(11000)^3$ and index from zero. Here $q=14$, $g=5$, and the lifted right move flips index 2. The lower words of the two diagonals are $111001100011000$ and $111000100011000$. Peeling to the free run gives distance two in both. Flipping index 4 instead gives distance one on the first diagonal and fails the selection test.
+\section{Protection of receiving edges}\label{protect}
+In the same orientation the labelled target determines its diagonal bottom and next fill $q$. The preceding two free sites identify the closing and opening of the erased primitive. Restoring the opening recovers the source lower endpoint and hence its tail and row. Shrinking along $D$ recovers its mark, using $q$ at row zero. Thus arrivals are injective and their free predecessor prevents ordinary reuse as a source. The special length-three square is distinguished by its intact primitive. Use only one departure per joined component.
+\par
+Opposite orientations arise on a height drop, at row one in sender coordinates. An unchanged-height arrival from the other orientation has row at least two in these coordinates, since it comes from length $f'-2$. In recipient coordinates a reflected drop has row $f'-2\ge3$, excluding a one-pair source. To test a multiple-pair departure, read the reversed free circle without the travelling pair of the diagonal mark. In original order the last sites are $g$, the closing, $q$, $z$. The nonempty height-$(d-1)$ interior lies between $g$ and the closing. The travelling pair lies between $z$ and the next free site. A stationary pair before $q$ in reverse requires a pair between $q$ and $z$ in original order. The gap from that cluster over $q$ and the closing to the interior is exactly two, precisely the reserved case. At height one both sending orientations are A and direct inversion suffices.
+\par
+For the row comparison, an ordinary image from length $f'-2$ has lower row at most $f'-4$ when that length is at least three. At length one its row is zero. The exceptional three-site departure reaches row one in length five. These ranges exclude the reflected drop row $f'-2$. At a conflict with an outgoing edge the two-site gap is measured on the stationary circle of the recipient, after deleting the travelling pair. The exit proof uses only a local restriction at that row. Only size two is excluded, and only when $f'\ge5$.
+\par
+Consequently for $r=5,6$ all excesses $e\ge r-1$ can be adjoined in increasing order if the lower cycle keeps their designated arrivals. Indeed all these senders are complete. The only cut recipient at $e=r-2$ has all parts one. Its all-ones sender has $f=n-2r\ge3$ in the construction range and uses odd rows, and its other sender drops height to row one. For $r=4$ apply the same reasoning above excess three, with the special joins below. The shortest lengths are handled directly. In particular at $n=2r+1$ the length-one all-ones sender would target an excluded weight.
+\section{Cutoff four}\label{four}
+\subsection{Notation for the low tails}
+For a cut tail $\p{1}^p$ (meaning $p$ parts equal to one) let $X_f(s,P)$ insert $10$ before each index in a multiset $P$ of $p$ positions of $1^s0^{f-s}$ and one compulsory $10$ before $s$, last among coincidences. Indices start at zero. $V$ keeps $P$, $D$ adds one modulo $f$. The rooted run proves uniqueness. Thus the cycles at a paired row are translation orbits, with shorter orbits counted once. In a two-position orbit use label $1+$ the smaller circular separation.
+\par
+We use two elementary joins throughout. At each lower weight $k=r,r+2,\ldots,n-r-1$ join the empty digon to $\p1$ by the latter's $D$ edge at stationary position $k-2$. Its words read $1^{k-1}01$ and $1^k01$, padded by zeros. Fill the hole or erase the isolated one. Also join consecutive all-one tails at the same weight pair by their all-zero-position verticals when specified. The longer prefix has one more $10$ before the long run. Erase its first opening or the second long-run one of the shorter-prefix upper word, then rotate. In particular the link from $\p1$ to $\p{11}$ uses label one. These joins use distinct occurrences.
+\par
+Write $S=10,H_0=1100,J_0=111000$. A displayed bottom starts after the entering free zero. In a diagonal switch erase the indicated opening in both endpoints. For two plain tall primitives of height $d\ge2$ and no extras the bottom is
+\[
+ (1^d0^d)0^{f-t}(1^d0^d)0^t.
+\]
+Lowering the second at row $s$ with $t\ge s+1$ gives row $s+1$ and distance $t+2$ in the plain tail of height $d-1$. Temporarily opening both tall primitives gives the first fill at the first opening, followed by the trailing $s+1$ zeros. Reflection sends a diagonal row and distance to $f-1-s,f-t$ (zero read as $f$), by reversing the stationary order and interchanging the ends.
+\subsection{A fan from tail 21 to every cycle of tail 11}
+Use odd $n\ge15$ and put $R=n-10$, $L=R+4$. These letters are local to this construction. The tails of excess at most three are
+$\ve,\p1,\p{11},\p2,\p{21},\p3,\p{111}$.
+Only the first three are cut. Use both elementary joins at every weight pair. In $\p{11}$ the lower rows are $1,3,\ldots,L-2$, each with one cycle per distance $0\le z\le(L-1)/2$. We now attach them all by diagonals.
+\par
+The complete tails $\p2,\p{21},\p3$ have $p=1$. Each has just one cylinder. For the plain tails no extra decoration remains once the entering distance is given. For $\p{21}$ its marked bottom after one deletion is
+\[
+ w=10\,0^{R-t}10\,0^t,\qquad j=R-t+3,\quad 1\le t\le R.
+\]
+Insert $S$ before indices $1,j$ and one extra before index $i$ modulo $L$. One turn shifts $w$ by $-2$ and keeps the extra at its absolute index. Rerooting therefore adds two to $i$, transitively since $L$ is odd. A stabilizer divides two and $n$, hence is trivial. Section~\ref{grid} joins each cylinder using only verticals.
+\par
+For each distance $z$ choose $i=j+z\pmod L$, except that $i=j-1$ for $z=1$. Take the following diagonals of $\p{21}$ and erase the surviving inner opening at index $j-1$ from both words after expansion. The letter meant here is the original letter, after any inserts at that index.
+\begin{center}
+\begin{tabular}{cccc}\toprule
+Frame & Lower row $s$ & Distance $t$ & Target row in A\\\midrule
+A & $0,2,\ldots,R-1$ & $s+1$ & $s+1$\\
+B & $0$ & $2$ & $L-2$\\\bottomrule
+\end{tabular}
+\end{center}
+Temporarily open the other tall primitive as well, at surviving index zero. The $L$ free sites now carry pairs at $1,j,i$. Filling zero first and then the last $s$ or $s+1$ free zeros yields exactly the two target words since $t\ge s+1$. Pair 1 is compulsory, leaving distance $z$ also when two copies coincide. Reflection preserves that distance. Thus each square reaches the claimed cut diagonal, and different requests have different targets. Sources in A are selected by odd $s+t$. In B the actual A row and distance are $R-1,R-2$. Their sum is odd and the other use of row $R-1$ has distance $R$. For fixed $s,t$ recover $i$ by inverting the diagonal. Hence sources are distinct.
+\subsection{Two additional links and protection}
+In $\p{21}$ use row zero of
+$H_0\,0^{R-1}H_0S0$
+in A. Erase the short opening to reach $\p2$ at row zero and distance three. This uses $t=1,i=j+1$, precisely the extra avoided by the distance-one substitution. In $\p3$ take the plain B lowering at row zero and distance one, with free length $R-2$. Its target in $\p2$ has B row one and distance three, i.e.\ A row $R$ and distance $R-1$. Both targets are selected and distinct.
+\par
+In $\p{111}$ the free length is $f=R+2$. Every component can descend by an odd departure into $\p{11}$. Indeed four last pairs admit no nontrivial odd symmetry. Thus only the single-block detours and ordinary paths of \S\ref{many} arise. There is no ordinary ring. A path without departure is N or a single-block detour ending at N$^*$. The other top mark there is followed by a zero, whereas both possible end types require a positive successor. With detours excluded, two N starts at a bottom require two entries of size at least $(f+1)/2$. This is impossible. All departing odd rows are accepted by the cut recipient.
+\par
+The two free sites before $q$ in the diagonal bottom of such an arrival are adjacent letters. In the A fan they enclose at least the mandatory pair before $j$, since $t=s+1$. The B fan target is above all those rows. Vertical links on $\p{11}$ therefore remain available, and we use just one descent per remaining component.
+\par
+For excess four the arrivals from $\p{1111}$ and tall $\p{211}$ in $\p{111}$ are protected by direct inversion in A. The short $\p{211}$ arrival in $\p{21}$ has row zero and distance three. At that row every chosen source has distance one. The $\p{22}$ arrivals in $\p{21}$ have odd row, including the special square at $n=15$, and $\p{31}$ arrives there at A row $R-2$. In $\p3$ a short $\p{31}$ arrival has B distance three at zero, while a $\p4$ arrival has B row $R-4>0$ whenever present. This exhausts the boundary. Joining higher excesses by \S\ref{protect} proves the first row of Theorem~\ref{main}, with the three smaller orders supplied in \S\ref{cert}.
+\section{A common modification for cutoffs five and six}\label{bridge}
+Put $m=(n-2r+1)/2$, $R=2m-1$, $\ell=R+2$, $L=R+4$. For $r=5$ the tails through excess three are as in \S\ref{four}, now with $\p2,\p{111}$ also cut. For $r=6$ add $\p{1111},\p{211},\p{22},\p{31},\p4$ and cut $\p{21},\p{1111}$ as well. These lists follow by partitioning the excess and testing $e+d<r$. Set $b=r-3$. The three principal tails are
+\[
+ O=\p1^b\ (f=L),\quad W=(2,1^{b-1})\ (f=R),\quad
+ U=\p1^{b+1}\ (f=\ell).
+\]
+Here $O,U$ are cut beginning at rows two and one respectively. The complete tail $W$ is in A. A marked bottom after one deletion reads
+\[
+ W(a)=10\,0^{R-a}10\,0^a,\qquad 1\le a\le R.
+\]
+Expand with two compulsory pairs and a multiset $I$ of $b-1$ extra indices modulo $L$. A turn shifts the inner array by $-2$, so rerooting translates $I$ by two. Since $L$ is odd, the cylinders are indexed by translation orbits of $I$, one cylinder for $b=2$ and one per distance up to sign for $b=3$. In particular when $a>1$ the preceding column, in its own rooted coordinates, has distance $a-1$ and extras $I+1$ modulo $L$. Treating $I$ as fixed between rooted columns gives incorrect sloping sides. There is no marked endpoint symmetry since two and $n$ are coprime.
+\subsection{Bridges}
+Let $A$ consist of odd positions $3$ through $R$. For $r=6$ remove $F,F+2,F+4$ where $F=2\fl m/2\fr+5$, removing just $F,F+2$ at $m=9,10$. Thus $R$ stays. For each $b$-multiset $Q$ modulo $L$ meeting $A$, choose
+\[
+ x=\max(Q\cap A),\quad a=\ell-x,\quad I=Q\setminus\{x\},
+ \qquad c=(x-3)/2,\quad v=R-a=2c+1.
+\]
+Delete just one copy. These choices specify distinct even columns in $W$.
+In $O$ remove all paired verticals at $Q$, inserting verticals at lower rows $2h+1$, $1\le h\le m-1$. Call the latter ports $(h,Q)$. In the corresponding column of $W$ replace the odd-row verticals by those at $2,4,\ldots,R-3$. Join the exposed vertices of $O,W$ at rows $(2,1)$ and $(L-2,R-1)$. Degrees are two and no diagonal changes.
+\par
+Indeed the second $10$ in $W(a)$ begins at $x$. After $1\le s\le v$ right steps, the initial run has $s+1$ ones, compulsory insertions are at $s+1,x+1$, and $I$ is fixed by the lifting identity. Erase the opening of the first inserted pair before $x+1$. Locally $1\,10$ becomes $1\,00$, giving a stationary pair at $x$ in $X_L(s+1,Q)$. Extras at $x$ precede it and those at $x+1$ follow the new residual zero. This verifies the bottom bridge at $s=1$, and using both ends at even $s=2h\le v-1$ gives a square to port $h$. The reflected column has distance $R-a$ and extras $-I$. Indeed the full turn adds two to each index, and reflection with rerooting sends $j$ to $2-j$. Now $x$ becomes $L-x$, $v$ becomes $a$ and $X$ reflects by negating positions. This verifies the upper bridge and the squares at even $s\ge v+1$ through $R-3$ to port $s/2+1$.
+\subsection{Which bridges need to meet?}
+In each translation orbit of $Q$, list the selected multisets $Q_i$ in cyclic order of translation by one, once each, with indices modulo the list length $N$. Every orbit has a selected translate. The period is $L$ except for an equally spaced triple of period $L/3$. Write $B_i,T_i$ for its bottom and top bridges. In each paired level, $D$ followed by inverse unchanged $V$ walks to the next selected translate. Thus $B_i$ reaches $T_{i+m}$ and port $(h,Q_i)$ lies on the strand from $B_{i-h}$.
+\par
+In $W$ keep the absent-side faces only between unchanged columns. Chains at fixed odd sum $a+s$ are connected between changes by the grid argument. At sum $R$ the diagonals alone suffice until a changed column breaks the chain at $s=v$. From the bottom bridge the path goes from $(a,1)$ to $(a+1,0)$, up to $(a+1,1)$, across to $(a,2)$, up to $(a,3)$, and continues until $(a+1,v)$. For $v=1$ stop after the first up-step. This reaches all new verticals below the break. Reflection accounts for the upper half. Between successive changes every lower chain of sum below $R$ reaches the column just right of the left change and every upper chain reaches the column just left of the right change. The central chain connects these sides. At a lap end the diagonals from column one link all incident chains as proved in \S\ref{grid}, also across unchanged laps. Thus joining $B_i$ with $T_i$ repairs every break.
+\par
+Here is the chain argument in more detail. Contract connections only for the purpose of testing connectivity. In an unchanged column $a$ label a vertical by $a+s$ at its lower row. For a fixed odd label $t<R$ the column interval is $1,\ldots,t$. Within a consecutive unchanged segment all its verticals are connected by present sides or by the proposed faces. Start at any of them and move towards smaller columns. One reaches column 1 or the column just to the right of a change. In the second case its vertical has even lower row $t-a-1$ for changed column $a$, and lies on the displayed bottom path. Reflection gives the statement for $t>R$. For $t=R$ each segment extends from a bottom path or column 1 to a top path or column $R$. There is no face needed there. The boundary diagonals between laps connect the whole collection meeting those two outside columns, by the alternating labels in \S\ref{grid}. Neither outside column is changed. Consequently restoring each break connects the entire cylinder, including segments in laps without changes. The new verticals are all on one of the two displayed paths. They are disjoint as occurrences from the unchanged verticals proposed for faces.
+\par
+It suffices to connect all indices in each list by the following links, where the port is at $Q_i$ and $c=c_i$.
+\[
+\begin{array}{lll}
+1\le h\le c_i & i\sim i-h & V\text{ at }2h,\\
+c_i+2\le h\le m-1 & i-m\sim i-h & V\text{ at }2h-2 .
+\end{array}
+\]
+The ranges use different verticals.
+\par
+In fact, label each strand by the index of its bottom bridge. Port $h$ at $i$ has label $i-h$. The new vertical on the lower side connects to $B_i$, of label $i$, and the upper one connects to $T_i$, of label $i-m$. These are statements of connectivity before the proposed auxiliary switches, with unchanged faces allowed. A connected index graph puts $B_i$ and $T_i$ together for every $i$ without assuming the breaks already repaired. No untouched paired cycle in $O$ remains, because every translation orbit was cut at a selected translate. At six the lists also connect the cylinders. For distance $z=1,\ldots,m+1$ consider $\{u,u,u+z\}$. At $u=R-z$ the singleton is chosen, leaving distance zero. Choose a repeated member by taking $u=3$ for odd $z$, $u=R$ for even $z\ge4$ (the singleton wraps), and $u=F-2$ for $z=2$. These leave distance $z$. This proves the required connectivity once we allocate ports.
+\section{Remaining joins and incoming edges}\label{joins}
+\subsection{Cut tails and exceptional diagonals}
+At five use the elementary digon join at every pair and the $\p1$ to $\p{11}$ join except at the top. At the top instead join the all-zero-position $\p{111}$ cycle by its zero vertical to the zero vertical of $\p{11}$. Join $\p1$ by its vertical at 3 to the reserved port $(m-1,\{3,3\})$ by filling the last stationary hole at 3.
+\par
+At six reserve ports for $\p{11}$ first. At weight $6+2g$, $0\le g<m$, its lower row is $3+2g$. For distance $0\le z\le m+2$ use
+\[
+\begin{array}{lll}
+g<\fl m/2\fr & h=g+1 & Q=\{2,2+z,R\},\\
+g\ge\fl m/2\fr & h=g & Q=\{3,L-1-z,L-1\}.
+\end{array}
+\]
+In the first erase the pair opening at $R$ outside the run, leaving the first two positions fixed. In the second fill the stationary hole at 3 inside the run, increasing the other positions by two. These give the stated vertical squares, distinct even at a shared level. Neither distance-zero target is at two zeros. Use both elementary joins at each pair and the zero-position join of $\p{1111}$ to $\p{111}$ at each pair. The zero multiset was never selected.
+\par
+For $U$ write a cyclic gap list of $b+1$ nonnegative numbers summing to $\ell$. At the top row $\ell-2$ reserve the following exceptional $D$ joins. Put $t=\ell-3$. At five take $(0,1,\ell-1)$, positions $\{t,t,t+1\}$. Erase the opening of the second stationary pair at the repeated position at both ends (positions advance by one). Rotating gives
+\[
+ 0001101000\,1^R,\qquad 000110100\,1^{R+1}.
+\]
+The marked bottom in $W$ is $H_0\,0\,110100\,0^{R-1}$. Fill the last $R-2$ free zeros, then the preceding one. This gives the selected row $R-2$, distance $R-1$.
+\par
+At six put $Z=\{1\}\cup\{\text{removed odd positions}\}$. For $(0,0,X,\ell-X)$, $X\in Z$, use positions $\{t,t,t,t+X\}$ modulo $\ell$. Erase the third stationary opening of the triple cluster at both ends, rotating to start at the cluster. For $X=1$ the results are
+\[
+ 1010001101000\,1^t,\qquad 101000110100\,1^{t+1}.
+\]
+For $X>1$ set $k=X-3$. The results are
+\[
+ 10100011000\,1^k10\,1^{t-k},\qquad
+ 1010001100\,1^{k+1}10\,1^{t-k}.
+\]
+The final two run ones complete the initial $101000$ to $110100$ followed by a free zero.
+\par
+In both formulas the upper endpoint fills the free site immediately before the already filled suffix. The B distance is one. The opening erased in the triple is the last stationary copy in that cluster, even when a compulsory copy shares an index. Then comes $110100$ or $1100$ respectively, then $q$. Empty the $R-2$ free ones to obtain entering distance $R-1$, selected in A. The second primitive or remaining short-pair position distinguishes these edges. This extra family matters. At the top the two types $(0,0,1,\ell-1)$ and $(0,0,2,\ell-2)$ would both require $\{R,R,R\}$ under the port formulas below, since only shifts $0,-1$ are available.
+\subsection{The remaining tall tails}
+In either cutoff join $W$ to every pair of $E=(2,1^{b-2})$ of length $R+2$. Put $a=b-1$. At odd A rows $s=1,3,\ldots,R-2$ use
+\[
+ H_0\,0^{R-s-1} H_0\, S^a0^{s+1}.
+\]
+Erase the opening of the last $S$. Source distance $s+1$ is even and the target has row $s$, distance $s+3$ since the two exposed zeros precede $q$. For the last pair use B row one on $H_0\,0^{R-2}S^a0 H_0 0$, again erasing the last short opening. Its B distance one gives A distance $R-1$ at $R-2$. The target has B row one, distance one, hence A row $R$. At the shared source row the short pairs are before $q$ in the first and after it in the reflected second. Neither has the expanded $110100$ of the exceptional joins.
+\par
+At five attach $\p3$ by plain B lowering at row zero, distance one, to $E$ at B row one, distance three, distinct from the last pair's other edge.
+\par
+At six $\p{22}$ attaches to $\p{21}$ by \S\ref{two} at length $R\ge17$. Use only the proved exits, maintaining the size-two reservation. All are tall with odd targets through $R-2$. Their two exposed zeros enclose a short pair, whereas the preceding joins expose consecutive zeros. The cut tails $\p2,\p{21}$ each have a single cylinder as proved earlier. Complete $\p3,\p4$ each have one, as does $\p{31}$. For the latter the compulsory-only expansion after the two-pair layer also shifts by $-2$ per turn. Indeed with descent indicators $c_i$ at gaps, the move counts are $1-c_i-c_{i+1}$ by their differences and sum. The resulting position of letter $i$ is two expanded sites left of the old position of letter $i+2$ because the intervening insertions number $c_i+c_{i+1}$. Thus the single outer extra advances by two transitively.
+\par
+In $\p{31}$ of length $f=R-2$ take B row zero, distance one on
+\[
+ J_0 S0^{f-1}J_0 0,\qquad J_0 0^{f-1} J_0 S0.
+\]
+Lower the last $J_0$ in the first, the $S$ in the second. Restoring the first tall opening in the first display gives $\p{21}$ at B row one, distance three. The second gives $\p3$ at B row zero, distance three. From $\p4$ plain A lowering at distance one, row zero reaches $\p3$ at A row one, distance three. Finally from $\p3$ of length $R$ use plain B lowering at every odd $s=1,\ldots,R-2$, $t=s+1$, and A at $s=1,t=5$. These reach $\p2$ at even A rows four through $L-3$ and two respectively. The last source has B distance $R-5$ at B row $R-2$, distinct from $R-1$ there and avoiding the A arrival of distance three.
+\subsection{Boundary check}
+This table lists all possible arrivals by lowering one part. Entries are in sender coordinates. Write $o$ for ordinary odd rows, $s/t$ for row and distance, $*$ for distance one or three. The $\p{22}$ entry at five is ordinary since $R-2\ge9$.
+\begin{center}\small
+\begin{tabular}{clcl}\toprule
+$r$&Sender&Orientation&Recipients and positions\\\midrule
+5&$\p{1111}$&A&$\p{111}:o$\\
+&$\p{211}$&A&$\p{111}:1/*,\ \p{21}:0/3$\\
+&$\p{22}$&A&$\p{21}:o$\\
+&$\p{31}$&B&$\p{21}:1/3,\ \p3:0/3$\\
+&$\p4$&A&$\p3:1/3$\\\midrule
+6&$\p{11111}$&A&$\p{1111}:o$\\
+&$\p{2111}$&A&$\p{1111}:1/*,\ \p{211}:0/3$\\
+&$\p{221}$&A&$\p{211}:o,\ \p{22}:o$\\
+&$\p{311}$&B&$\p{211}:1/3,\ \p{31}:0/3$\\
+&$\p{32}$&B&$\p{22}:1/*,\ \p{31}:0/3$\\
+&$\p{41}$&A&$\p{31}:1/3,\ \p4:0/3$\\
+&$\p5$&B&$\p4:1/3$\\\bottomrule
+\end{tabular}
+\end{center}
+Only rows marked $*$ have a spare height-$(d-1)$ primitive that can intervene. Ordinary rows stop at the recipient length minus four. Thus the $U$ top departures are safe. The A fan from $W$ has an intact short pair before $q$ unlike ordinary arrivals. The other $W$ joins at A row $R-2$ have B distance one instead of three. No $W$ proposal consumes row zero. The remaining row-zero sources have distance one, and the opposite arrivals at row one reflect to a positive row. The two possible B row-zero images in $\p{31}$ have different erased heights and are distinguished by inversion. For $\p{22}$ use the reflected reservation of \S\ref{protect}. This proves protection. All remaining proposals use verticals only.
+\par
+For example, at $n=29$ the $\p{32}$ sender has $f=13$. Its two-pair inner word at distance one is $10\,0^{12}10\,0$. Insert one extra pair before index zero in the next expansion and use only compulsory insertions in the outermost one. The extra then lies between $q$ and the first tall opening. Opening both tall primitives gives distance one. In $\p{22}$ the reflected row is $17-2=15$, exactly where the block of size two must be reserved. The companion test repeats this calculation for every extra position, including the case where a short primitive appears before $q$.
+\par
+The lists also show where the two inductions differ. At five the complete tail $\p{21}$ carries the bridges and the cut $\p2$ accepts odd target rows. At six $\p{21}$ itself starts at row one and $\p2$ starts at row two. The former receives the odd targets from $\p{211}$, while the latter receives even targets from $\p3$. Reusing the odd-target link into $\p2$ at six would spend a missing edge.
+\section{Allocation of ports}\label{match}
+Let $(a_1,\ldots,a_{b+1})$ be any rotation of the gaps of a cycle in $U$ at $s=2g+1$, $0\le g<m$. Put $P=\{j\}\cup(j+Y)$ modulo $\ell$, where $Y$ is the multiset of the first $b$ partial sums. Use the vertical at $P$ with the following ports, requiring $Q$ selected and $1\le h<m$.
+\[
+\begin{array}{llll}
+\text{Up}&1\le j\le s&h=g+1&Q=Y+j+2\pmod L,\\
+\text{Down}&s-\ell<j\le0&h=g&Q=Y+j\pmod L.
+\end{array}
+\]
+Up fills a stationary hole inside the run, Down erases an opening outside it. At both ends the changed pair supplies two new run letters, giving exactly the stated shifts and rows. At $j=s$ place the compulsory pair last. At $j=s+1\bmod\ell$ on the upper word in Down put it first. At zero the new zeros are trailing. Order coincident stationary copies starting with the one changed. For fixed direction and $j$, subtracting the shift from $Q$ modulo $L$ and sorting recovers $Y$ in $[0,\ell]$ and hence the ordered gaps.
+\par
+Exclude from these requests the special joins in \S\ref{joins}, including zero-position cycles when already joined. The following are the exact ranges of the allocation argument. Here $H$ delimits the central levels $H\le h\le m-H$ and $C$ bounds ports previously used at any central level in a single translation orbit of $Q$.
+\begin{center}\small
+\begin{tabular}{clll}\toprule
+$r$&Direct matching&Finite trees, weighted matching&Unbounded argument\\\midrule
+5&$6\le m\le99$&$100\le m\le399,\ H=\fl m/4\fr+5$&$m\ge400,\ H=48$\\
+6&$9\le m\le67$&$68\le m\le119,\ H=\fl m/3\fr$&$m\ge120,\ H=\fl3m/10\fr-2$\\\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Connecting the lists at five}
+In the two weighted ranges allow central links and the first-level links specified here. At $Q=\{u,y\}$ with $y=u+z\bmod L$, $0\le z\le m+1$, allow $h=1$ when $x=u$, $y$ even in $[4,2H+2]$, $x-y\ge m+2$. These are lower links since $x\ge m+6$. The finite trees of \S\ref{cert} have $C=5$.
+\par
+For $m\ge400$ first use all allowed links. List $u$ in $A\cup(A-z)$, so $m-1\le N\le2m-2$. If adjacent indices $j,j+1$ are disconnected, then at $i=j+h$ for $H+1\le h\le m-H$ neither both lower nor both upper links at $h,h-1$ can be present. Thus
+\begin{equation}\label{boundary}
+ h-2\le c_{j+h}\le h-1 .
+\end{equation}
+For odd $z$ every integer in $[3,R-z]$ occurs, with $x=u$ for odd $u$, $u+z$ for even $u$. Outside there are at most $(z+1)/2+6$ entries, since on the wrap interval both tests need the same parity and at most six other positions remain. The $m-2H$ consecutive entries in (\ref{boundary}) contain five consecutive entries inside this interval, whose intersection with the index range has at most two pieces. In four steps $c$ increases by two, contradicting (\ref{boundary}).
+\par
+For even $z$, $N=m-1+z/2$ by overlap, with no wrap overlap. Two boundaries separated forward by $2,\ldots,m-2H-1$ contradict (\ref{boundary}) at offset $H+1$ from the latter. Since $N/2\le m-2H-1$, disconnection requires two adjacent boundaries isolating $j$. Then $c_j<H$ by its lower links, and $c_{j+h}=h-1$ for $H\le h\le m-H$ since otherwise $j$ has an incident link to another index ($h,m-h$ are positive and below $N$).
+\par
+The list consists of $u=y-z\bmod L$, $y=3,5,\ldots,R$, with extra odds $R-z+2,\ldots,R$ in steps of two interspersed. In the progression $x=y$ since $u$ is smaller or even, or equal at $z=0$. Extras have $c\ge m-1-z/2>H$. Thus $j$ is in the progression with $y\le2H+1$. An extra must occur within the next $H$ entries, else $c_{j+H}=c_j+H$. If $y-z\ge0$ this is impossible by $y+2H\le4H+1<R$. Otherwise $u=L+y-z$ is even above $R-z$, and $u+1$ must already be an extra since small entries after wrap are too far away. Its coordinates $u+1,y+1$ differ by $L-z\ge m+2$. The permitted first-level link joins $j$, a contradiction.
+\par
+Take three indices $i$ whose backward windows $[i-m+H,i-H]$ cover the list, possible by $3(m-2H+1)\ge N$. Each window has at most three components from its two stars and one skipped position. Add at most eight links from the connected graph, giving $C=11$ after deleting redundancies.
+\subsection{Connecting the lists at six}
+For $68\le m\le119$ use the finite trees below. For $m\ge120$ put $H=\fl3m/10\fr-2$, $D_0=m-2H+1$, $c_*=\fl m/2\fr+1$. At most one translate per orbit has the early reserved form. Its gaps from $R$ are $6,z,L-6-z$, with last gap greater than six. A second start requires $z=6$ and would place the large gap in the bounded middle position. For the late form the gaps from $L-1$ are $4,L-4-z,z$, with middle gap greater than four. A second start at $z=4$ puts the large gap last, also impossible.
+\par
+The three values $c_*,c_*+1,c_*+2$ are absent among the $c_i$. Use the three central levels $c_*+1,c_*+2,c_*+3$, all strictly late. To connect $j,j+1$ try $i=j+h$ with $h=c_*+2$ or $c_*+3$. Since $c_i\ge h$ or $c_i\le h-3$, both levels $h,h-1$ lead to the same centre. The indices $i$ differ for $N>1$, so at most one is blocked. These three levels alone connect the list.
+\par
+Cover the index circle by at most five backward windows $[i-m+H,i-H]$ avoiding both reserved centres. Start at the first uncovered index or one or two earlier. There are more than two distinct choices modulo $N$, since a full orbit has at least $|A|$ selected translates and a short one at least $L/3-5$ by the parity count below. Each window covers at least $D_0-2$ new positions until completion and $5(D_0-2)\ge L$. Each has at most two stars and one skipped position. Thus at most fifteen components remain, joined with at most fourteen additional links at the three specified levels. Keep a tree. Including the earlier reservations, this costs at most $C=21$ at those levels and $C=7$ elsewhere.
+\subsection{The two ends at five}
+For $0\le g\le H-2$ use Up with $j=1$. If two gaps are even, one is at most $\ell-5$, so use it first. If all are odd put a gap at least five last. This gives an eligible coordinate. For a first-level reservation the ordered coordinates would have to be $3+a=y$ even at least four and $3+a+b'=x$ odd, where $(a,b',c)$ are the gaps and $b'\ge m+2$. No wrapped value can equal either coordinate. Thus all gaps are odd and $c\ge5$. Rotate to $(c,a,b')$. Its second coordinate is eligible and its difference from the first is $a<m+2$.
+\par
+For $m-H+1\le g<m$ use Down at $j=0$ if a gap is odd in $[3,\ell-2]$ (put it first) or even in $[2,\ell-3]$ (put it last). Avoid $\{d,d\}$ for $d=3,5$ by replacing $(d,0,\ell-d)$ by $(0,\ell-d,d)$ at $j=-1$, giving $\{\ell-d-1,L-1\}$. Avoid $\{3,4\}$ by using $(\ell-4,3,1)$ instead of $(3,1,\ell-4)$. Of the remaining types $(0,\ell-1,1)$ uses $j=-1$, giving $\{L-1,\ell-2\}$. These negative-shift outputs are distinct and outside the zero-shift range. For $(0,0,\ell)$ and $(0,1,\ell-1)$ below the top use Up with $j=3,1$ respectively, giving $\{5,5\},\{3,4\}$ in the next level. At the top use \S\ref{joins}. This leaves the reserved $\{3,3\}$ free. Fixed-shift inversion ensures injectivity.
+\subsection{The two ends at six}
+For $g\le H-2$ use Up with $j=1$. Some proper consecutive segment of gaps has even sum at most $m$. With three even gaps take the smallest. If the only even gap exceeds $m$, take two consecutive remaining odd gaps. Rotate the segment first. Its shifted coordinate is eligible since $F>m+3$, and the shifted interval $[3,\ell+3]$ modulo $L$ excludes 2, avoiding early reservations.
+\par
+For $g\ge m-H+1$ first use Down with $j=0$ if a proper segment sums to an eligible odd position. Apart from the zero-position type, failure requires two zero gaps and positive gaps $X,E=\ell-X$ with $X\in Z$. Indeed discard zero gaps. With at least three positive gaps each odd gap must be one or a hole in $[F,F+4]$, and every even gap has complement in those possibilities. With one odd and at least two even, a large odd is impossible by $F+2(\ell-F-4)>\ell$. With odd gap one, three even gaps already exceed the budget and two each at most $\ell-F$ cannot sum to $\ell-1$ (a single $\ell-1$ leaves no room for another). With three odds at least two are ones. Adjacent ones give eligible complement $\ell-2$. Otherwise the order is one, large odd, one, even, and the even gap plus one lies between three and $F-1$.
+\par
+For $(0,0,E,X)$ and $(0,E,0,X)$ use $j=-1$ as written, giving $\{L-1,L-1,E-1\}$ and $\{L-1,E-1,E-1\}$. They meet $A$, lie outside the zero-shift range, and lack 3, avoiding late reservations. For $(0,0,X,E)$ below the top use Up with $j=1$, giving $\{3,3,3+X\}$ in the next level. At the top use \S\ref{joins}. To free these triples from zero-shift competitors, replace the only possible rotation $(3,0,X,\ell-3-X)$ by one starting with the last gap, eligible odd and different from three. These Up choices lack $L-1$. Fixed-shift inversion prevents other collisions. All end choices stay outside central levels.
+\subsection{Weighted matching}
+For $H-1\le g\le m-H$ allocate proportion $p_g=(m-H-g)/D_0$ to Up, the rest to Down, where $D_0=m-2H+1$. Ignore zero proportions. Only central levels occur. For a direction of weight $w$ there are $k=s$ or $\ell-s$ candidate shifts, $k\ge2H-1$. Count all rotations with multiplicity, retaining available incidences.
+\par
+At five give each incidence weight $w/(k+2)$. A first coordinate traverses $k$ consecutive positions, hitting $A$ at least $k/2-3$ times by parity, wrap and two excluded odds. At most $C$ hits are reserved, since for a fixed directed gap a pair cannot repeat under translation modulo odd $L$. At a port, fixed-shift inversion gives at most one ordered triple per shift. Only the equal triple can have repeated rotations, and it hits this port at most once as the shift varies. Thus the possible multiplicity is $k+2$. The incoming weight is at most $p_{h-1}+1-p_h=1+1/D_0$. The outgoing weight per request is at least the minimum over its active directions of
+\[
+ 3(k/2-3-C)/(k+2).
+\]
+For $100\le m\le399$ use $k\ge59,C=5,D_0\ge41$, giving $64.5/61>1+1/41$. Thereafter $k\ge95,C=11,D_0\ge305$ give $100.5/97>1+1/305$.
+\par
+At six use $w/k$. Quadruples have no repeated rotations since $\ell$ is odd, so incoming weight again is at most $1+1/D_0$. Let $T(k)$ be the fewest eligible positions in any $k$ consecutive residues modulo $L$. Each rotation gives at least $T(k)-C$ available shifts in a full orbit. If $q=L/3$ is integral, an equally spaced triple has an odd coordinate in each translate since $q$ is odd. At most five translates per period can fail by hitting the excluded odd positions $1,L-2,F,F+2,F+4$ (each excluded position lies in just one such translate). Take $B(k)$ to be the smaller of $T(k)-C$ and, when applicable, $k-\lceil k/q\rceil(C+5)$. It suffices that
+\[
+ 4B(k)D_0\ge k(D_0+1)\qquad(2H-1\le k\le\ell).
+\]
+The finite checks verify the inequality through $m=119$. Thereafter $D_0\ge53$ and $T(k)\ge k/2-6$ by splitting at wrap. A port at level $h$ receives Up from $h-1$ and Down from $h$, so $k$ is $2h-1$ or $2m-2h$. At the three levels with $C=21$ we have $k\ge m-8\ge112$. Elsewhere $C=7$ and $k\ge2H-1\ge67$. The full-period ratio $4B/k$ from the first term is thus at least $2-108/112$ or $2-52/67$, respectively, each greater than $1+1/53$. For a short period $q\ge81$ the loss is at most $26,52,78$ according as $k\le q$, $q<k\le2q$, or $k>2q$. The respective lower bounds $67,82,163$ on $k$ prove the same inequality.
+\par
+In either case summing weights over any subset gives at least as many neighbouring ports as requests. Augment along alternating paths to saturate them all, since a failed augmentation would give a reached subset with fewer neighbours. This proves disjoint allocation. Together with the index trees, unchanged faces and specified joins it gives connected incidence with distinct old occurrences. Apply the spanning-tree argument and then \S\ref{protect} in increasing excess. There are finitely many tails. This finishes the constructions subject to the finite checks below.
+\section{Finite verification and reproduction}\label{cert}
+The companion files are part of the proof. See the \href{https://github.com/ShauryaSareen/combinatorial-gray-codes}{project repository} for the supplement. Run \texttt{bash replay.sh} in the supplement with Python 3 and GNU C++17, assertions enabled. No search for Hamilton cycles, numerical optimizer or network access is required for verification.
+\par
+\textbf{Direct orders.} The checker \texttt{orders.cpp} reads least rotations as unsigned little-endian 32-bit integers at four and decimal integers at five. At six read the first such binary integer, then one byte per step giving the bit to toggle from the right starting at zero, taking least rotation after each flip, including the closing step. Reject repeats, bad weights, nonminimal roots, or a missing edge (including closure). For each rank $k$ sum the least positive periods of the visited words and require $\binom nk$. Each orbit has size its period and the orbits are disjoint, proving coverage. The counts at the required direct lengths in increasing order are
+\[
+\begin{array}{c|l}
+4&28,\ 144,\ 572\\
+5&84,\ 462,\ 1930,\ 7332,\ 27064\\
+6&264,\ 1528,\ 6604,\ 25840,\ 97220,\ 360848,\ 1336708,\ 4963540 .
+\end{array}
+\]
+The extra $n=15,17$ orders at four and $n=21,29$ orders at five and six overlap the first construction cases. They are independent of the matching argument.
+\par
+\textbf{Index and matching certificates.} For five, \texttt{five.cpp} and \texttt{middle5.cpp} enumerate lists by $z=0,\ldots,m+1$ and increasing first coordinate. For six, \texttt{ports.cpp} and \texttt{mid.cpp} enumerate triples by least cyclic gap rotation, translating $L/3$ times for equal gaps and $L$ otherwise. Sorted positions $x\le y\le z$ have consecutive ranks $x+\binom{y+1}2+\binom{z+2}3$ by summing over smaller last and middle entries. Each union of previously distinct sets uses an allowed index link and reserves its port. A list must finish connected. Six also checks connectivity of the remaining-pair distances. In the direct ranges only levels two through $m-2$ are needed for the index trees.
+\par
+In these ranges enumerate requests by least cyclic gap rotation. The counts per pair before exceptions are $(\binom{\ell+2}2+2[3\mid\ell])/3$ for triples and $\binom{\ell+3}3/4$ for quadruples by counting ordered compositions, with only the equal triple having shorter period. Block all reserved ports. Breadth-first augmentation uses only the two displayed formulas. For each request verify its final owner and regenerate an allowed incidence. Thus success certifies an injection independently of the order of exploration. The direct runs assign $16\,887\,830$ requests at five and $101\,400\,765$ at six. The direct tables have fewer than 31 million positions each and probe totals use 64-bit counters.
+\par
+In the middle ranges construct just the trees with the stated restrictions. The replay at six continues through $169$, with $120$ through $169$ providing overlap only. At five check the cap five including the second scan's links, with first-level links accounted separately. At six count the low reservations first, measure the largest per-level load over lists, and check the integer inequality for every $k$ by scanning every starting position. Decimal ratios in diagnostic output play no role. All assertions and the row counts are required. The symbolic calculation of \S\ref{two} uses only unbounded integers. These are finite program checks accompanying a written proof, without proof-assistant verification.
+\clearpage
+\appendix
+\section{The other cutoff-four construction}\label{alternative}
+This appendix gives the alternative used for the connector audit. It also explains why its instructions do not transfer unchanged to \S\ref{four}. Both constructions use the same complete grids. The construction in the main text uses $\p{21}$ to attach the distance classes and leaves $\p{111}$ free to descend. Here $\p2$ joins the weight pairs, and selected $\p{111}$ components connect the distance classes. Only this appendix uses the following redefinition of $R$.
+\subsection{A connected set of low cycles}
+Let $n=2M+1\ge19$, $R=n-8$. The tails through excess three are $\ve,\p1,\p{11},\p2,\p{111},\p{21},\p3$. The first three are cut. Use both elementary joins at every pair. Each plain complete one-stationary-pair tail has one cylinder by the compulsory expansions. Tail $\p{21}$ has just one as well. In its length $f=n-10$ the inner display is $10\,0^{f-t}10\,0^t$, with a single extra index modulo $f+4$ at the next expansion. A turn shifts the display by $-2$, hence advances this index by two on rerooting, transitively. An endpoint stabilizer divides both two and odd $n$.
+\par
+Connect $\p2$ to every paired cycle of $\p1$ by the plain lowering with
+\[
+ \mathrm A:\quad s=1,3,\ldots,R-2,\quad t=s+1,\qquad
+ \mathrm B:\quad s=1,\quad t=3.
+\]
+The B source has A row $R-2$, distance $R-3$, distinct from $R-1$. All sources have opposite row and distance parity in A. In the cut $\p1$ the stationary position is $R-t+3+s=R+2$ for the A choices, and 2 for the reflected choice. This follows by rooting at the first filled site in the plain lowering. The targets have even lower rows $2,4,\ldots,R-1$ and $R+1$ respectively, and distance different from the full length used by the digon link. This joins the weight pairs.
+\par
+From $\p{21}$ use $H_0 0^{f-1} H_0 S0$ at A row zero, distance one. Erasing the $S$ opening gives $\p2$ at row zero, distance three. From $\p3$ of length $u=R-4$ use the plain B lowering at $s=u-2,t=u-1$. Its $\p2$ target in A has row four, distance three. Both targets are selected and avoid the odd-row sources. In particular we do not use a generic row-zero exit from $\p3$.
+\subsection{Connectors through the three-pair tail}
+At odd $s\le R-2$ take $y=(y_0,y_1,y_2,y_3)$ in $\p{111}$ with mark $y_0$. Set $P_i=\sum_{j=1}^i y_j$ for $1\le i\le3$. At $X_R(s,P)$ both lines go up when the vertical is unflagged, since the diagonal bottom has at least two marks (four pairs cannot have nontrivial odd symmetry, and the stationary pairs here are not all coincident). Use the following table. Columns $V,D$ give indices to remove, and the last column gives the resulting labels in $\p{11}$ in that order before any exchange.
+\begin{center}\small
+\begin{tabular}{llllc}\toprule
+Target row&$y$&$V$&$D$&Labels\\\midrule
+$s$&$(1,R-2,0,1)$&2&3&$4,1$\\
+$s$&$(1,R-3,1,1)$&2&3&$5,2$\\
+$s$&$(1,R-d,d-1,0)$, $2\le d\le M-4$&3&2&$d,d+2$\\\midrule
+$R$&$(1,R-d,0,d-1)$, $3\le d\le M-4$&2&1&$d+2,d$\\
+$R$&$(3,R-6,3,0)$&2&1&$6,1$\\
+$R$&$(3,R-7,4,0)$&1&2&$1,7$\\
+$R$&$(2,R-6,3,1)$&2&1&$7,2$\\\bottomrule
+\end{tabular}
+\end{center}
+For the first three rows use every odd $s$ through $R-2$, exchanging the two instructions and labels at $R-2$. For the last four use only $s=R-2$. The mark is unflagged. In the first two lists the large entry wins and a competing one has a longer zero run or a smaller cyclic list. In the third the two competitors are larger or the equal one precedes a zero. In the last four compare $y_1$ and the other large entry to $y_0$, using the zero run at equality. Here $R\ge11$, so the $f=5$ preference never applies. In particular a preference for a successor different from one before the cyclic comparison would wrongly select the initial entry of $(1,R-3,1,1)$.
+\par
+To check a square for index $i$, take $Q$ to be the other two positions, adding two to positions with index greater than $i$. For target row $s$ erase the indicated stationary opening outside the run, replacing $10$ by $00$. Indeed $P_i\ge s+1$ for $V$ and $P_i\ge s$ for $D$, whose upper positions advance by one. Resolve coincidences in index order, placing a compulsory pair as needed among identical copies. In the third line at $s=R-2$ delete the farther of the two coincident stationary copies for $D$. For target row $s+2$ the indicated position is inside the run ($1\le P_i\le s-1$). Fill its hole to replace $10$ by $11$. These rules give $X_{R+2}(s',Q)$ on the same line family at both ends, even when a stationary position wraps on $D$. Subtracting the two entries of $Q$ gives the labels in the table. For each $s'$ the pairs of labels connect $1,\ldots,M-2$, by steps of two and the displayed cross-links. Thus all two-pair cycles and all components meeting these connectors join the low block.
+\par
+For explicit disjointness, the front $R+2-\max Q$ and label determine the two positions here (the directed separation is the displayed label minus one). In the first three rows the fronts before exchange are $(1,4),(1,4),(3,1)$ respectively. In the last four they are $(1,1),(3,3),(3,3),(2,2)$. Thus within each family and row the targets are distinct, and never the all-zero vertical. The lower triples are distinct by their partial sums. Within each connector the two occurrences meet at the same lower vertex, so they belong to a common cycle. A tree of incidence proposals may use both.
+\par
+Only components of $\p{111}$ still outside the block need a departure. Section~\ref{many} applies with the cut recipient $\p{11}$ accepting every odd row. Its ordinary diagonal image cannot have front one since two exposed zeros precede $q$. Front three or four among the connector diagonals below the top occurs only on removing $P_3$ immediately before $q$. Inversion then gives the connector itself, already joined. The top row $R$ is out of reach. No incoming excess-four step hits a connector. At $s=R-2$ incoming rows are at most $R-4$ or one. Else the source front is one, excluding the two exposed zeros of an ordinary $\p{1111}$ arrival. For a tall $\p{211}$ arrival at row one there is another check. In the three ordinary families $y_0=1$ and $P_1>1$. Thus the diagonal bottom at row one has entering distance two, whereas the tall drop has distance one or three. The $\p{21}$ row-zero source has distance one, avoiding short arrivals of distance three and odd-row or reflected arrivals. The $\p3$ source at B row $u-2$ avoids B row zero from $\p{31}$ and A row one from $\p4$ (its A row is one but its A distance is one rather than three). This establishes protection in the alternative range $n\ge19$. The earlier direct orders at $15,17$ suffice if using only this route.
+\paragraph{Two coincidence checks.}
+At the exchanged row the step-two family needs the later of the two stationary copies on $D$. There is also a different coincidence on $V$ in the second row of the table. For $n=19$, $R=11$, $s=9$, $P=(8,9,10)$, the upper word has a stationary and a compulsory copy at 10. Of the openings at physical indices 14 and 16 in $1111111110110110100$, only 16 yields the required orbit with $Q=(8,9)$. These indices count from zero. The target rule, not an undifferentiated instruction to remove a nearby pair, determines the flip.
+\par
+The exit of $\p3$ above hits A row four of $\p2$. The main construction instead hits its last odd row. In this appendix the latter would be in use by the $\p2$ fan. In the main construction the row-zero $\p{21}$ link requires the special $z=1$ choice. The two prescriptions are alternatives throughout.
+\section{Audit record and scope}
+\textbf{Reading the proof.} The following map separates the sufficiency arguments from finite verification. All direct orders include the closing step. A test of a particular order establishes existence at that length independently of any test of a switch.
+\begin{center}\small
+\begin{tabular}{@{}p{.105\linewidth}p{.39\linewidth}p{.42\linewidth}@{}}
+\toprule
+Claim & Written argument & Executable evidence\\\midrule
+Grid & \S\ref{grid}, actual stabilizers and transported marks & Physical bridge and strip samples\\
+Exits & \S\S\ref{lower}--\ref{protect}, ordinary and special strips, reflected reservation & Affine exhaustion in both directions, plus bounded literal check\\
+Four & \S\ref{four} from 15, Appendix~\ref{alternative} independently from 19 given the shared grid & Orders 9--21, fan and connector checks with distinct choices\\
+Five & \S\S\ref{bridge}--\ref{match}, seven tails, $m\ge6$ & Orders 11--21, matching to 99, trees to 399\\
+Six & \S\S\ref{bridge}--\ref{match}, twelve tails, $m\ge9$ & Orders 13--29, matching to 67, trees to 119 with overlap to 169\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Boundary conditions.}
+Appendix~\ref{alternative} reconstructs a sufficient set of links. Section~\ref{four} removes the dependence on the table. At all cutoffs, an entering distance of one is possible on a height drop. The three-site special uses the lifted right flip. A reflected arrival at the high row excludes a size-two exit. At five the short $\p{211}$ arrival must be protected. At six a port-only choice for the two smallest top requests violates the matching inequality. The diagonal exceptions and revised eligible set change the actual requests.
+\par
+\textbf{Transitions at six.} The $m=120$ proof controls the high load at just three levels. A uniform cap of 21 at the shortest windows would not justify that transition. Another sufficient argument from $m=170$ takes $H=\fl(3m-14)/10\fr$. Five windows, starting each new one at the last covered position or up to two earlier, cover since $5(D_0-3)\ge L$. Overlap leaves at most $3+4\cdot2=11$ components. Ten additional links and both earlier reservations give cap 17. Now $k\ge97,D_0\ge71$, and $2-92/97>1+1/71$. For a short orbit lose at most 22 up to $q$, or 66 beyond $q$ where $k\ge116$. Both suffice. The two thresholds use different windows and bounds.
+\par
+\textbf{Checks and unresolved questions.} The direct order checker verifies 20 primary orders, totalling $25\,441\,730$ vertices across instances, including 112 visits to proper-period classes. The supplementary checks include the cutoff-four orders at 19 and 21. Both symbolic depth-16 frontiers are empty. The word tests of the modified bridges cover $m=6,7,8$ at five and $m=9,10,11,12$ at six. Those tests connect each cylinder after identifying its two bridge ends per change and allowing unchanged faces. The proof of the identification uses the index trees. The evidence describes how to rerun both parts.
+\par
+These are written, computer-assisted arguments. No step for the three stated cutoffs is left conditional on a missing historical search. The geometric arguments have no proof-assistant certification, and the local word checks do not generate the entire general construction. The exact earlier connector implementation is unavailable. Prescribed rotations, a cycle on labelled words, bracelet quotients and a construction uniform in a growing cutoff remain outside the result. No claim of priority or external review is made.
+\subsection*{Contributions and computational assistance}
+Shaurya Sareen directed the research and supplied the earlier project materials. The project used Claude and OpenAI tools extensively in mathematical exploration, proof development, programming and writing. OpenAI Codex assisted with the deletion grid, passage reduction, bridge and matching arguments, the alternative cutoff-four fan, adversarial checks, computational certificates and manuscript preparation. The supplement gives file-level provenance and instructions for replaying the calculations.
+\begin{thebibliography}{9}
+\bibitem{dz} C. Dzoba. \emph{Optimal single-track Gray codes from Gray-ordered necklaces}. \href{https://arxiv.org/abs/2610.24758}{arXiv:2610.24758}, 2026.
+\bibitem{gmm} P. Gregor, O. Mi\v cka and T. M\"utze. On the central levels problem. \emph{J. Combin. Theory Ser. B} \textbf{160} (2023), 163--205. \href{https://doi.org/10.1016/j.jctb.2022.12.008}{doi:10.1016/j.jctb.2022.12.008}.
+\bibitem{mmm} A. Merino, O. Mi\v cka and T. M\"utze. \emph{On a combinatorial generation problem of Knuth}. \href{https://arxiv.org/abs/2007.07164}{arXiv:2007.07164v4}, 2021.
+\bibitem{prior} S. Sareen. \emph{Unit-step Gray paths and cycles for necklaces}. Preprint, 2026. \href{https://doi.org/10.5281/zenodo.25633739}{doi:10.5281/zenodo.25633739}.
+\end{thebibliography}
+\end{document}
