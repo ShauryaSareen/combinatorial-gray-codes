@@ -6,7 +6,7 @@
 
 ### [Covering binary words by single-site edits with one extra cell](10-WindowCoverage/paper/main.pdf)
 
-30 December 2026 · Version 1.0.0 · Unrefereed preprint
+30 December 2026 · Version 1.0.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25787829)
 
 A zero-padded board of *k* + 1 writable cells needs $2^k/5 + O(k^4)$ single-bit changes to display every length-*k* binary word. The estimate holds even when at least one cell must remain zero.
 
@@ -14,7 +14,7 @@ A zero-padded board of *k* + 1 writable cells needs $2^k/5 + O(k^4)$ single-bit 
 
 ### [Hamilton cycles with prescribed rotations in symmetric bands of binary necklaces](11-PrescribedRotations/paper/main.pdf)
 
-30 December 2026 · Version 1.0.0 · Unrefereed preprint
+30 December 2026 · Version 1.0.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25787855)
 
 For all sufficiently large odd lengths, each symmetric band of nonconstant binary necklaces has a single one-bit Hamilton cycle supporting every closing rotation. The proof invokes Vine’s realization theorem. At every odd length from five onwards, two changes suffice independently of that theorem.
 
