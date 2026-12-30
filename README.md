@@ -6,7 +6,7 @@
 
 ### [Optimal binary single-track Gray codes at lengths 15 and 18](12-SingleTrack15and18/main.pdf)
 
-30 December 2026 · Version 1.0.0 · Unrefereed preprint
+30 December 2026 · Version 1.0.0 · Unrefereed preprint · [Zenodo DOI](https://doi.org/10.5281/zenodo.25795062)
 
 We determine the maximum periods of binary single-track Gray codes with arbitrary offsets at lengths 15 and 18. They are 32,760 and 262,080. A projection retaining the labels of transition times rules out period 262,116 at length 18. We give five explicit tracks, distinguish reduced coset layouts, and derive further upper bounds at lengths 54 and 162.
 
