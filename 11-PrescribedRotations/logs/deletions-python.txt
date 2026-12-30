@@ -1,0 +1,9 @@
+n=9 1 [73] 57 all rotations verified
+n=9 1 [219] 57 all rotations verified
+n=9 1 [73, 219] 56 all rotations verified
+n=9 2 [73] 55 all rotations verified
+n=9 2 [219] 55 all rotations verified
+n=9 2 [73, 219] 54 all rotations verified
+n=9 3 [73] 47 all rotations verified
+n=9 3 [219] 47 all rotations verified
+n=9 3 [73, 219] 46 all rotations verified

@@ -1,0 +1,32 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Base
+SmallBands
+def ShortBands.check : Nat → Nat → List Nat → List (List Nat) → Bool :=
+fun n r L C =>
+  decide (3 ≤ L.length) && ShortBands.sort L == ShortBands.labels n r &&
+    (List.range n).all fun a => ShortBands.realizes n L a (C[a]?.getD [])
+def ShortBands.realizes : Nat → List Nat → Nat → List Nat → Bool :=
+fun n L a shifts =>
+  have P := L ++ List.take 1 L;
+  (shifts.length == P.length && shifts.head? == some 0 && shifts.getLast? == some a &&
+      shifts.all fun j => decide (j < n)) &&
+    ShortBands.walk n (List.zipWith (ShortBands.rot n) P shifts)
+ShortBands.test51 : ShortBands.check 5 1 ShortBands.order51 ShortBands.rotations51 = true
+'ShortBands.test51' depends on axioms: [propext]
+ShortBands.test52 : ShortBands.check 5 2 ShortBands.order52 ShortBands.rotations52 = true
+'ShortBands.test52' depends on axioms: [propext]
+ShortBands.test71 : ShortBands.check 7 1 ShortBands.order71 ShortBands.rotations71 = true
+'ShortBands.test71' depends on axioms: [propext]
+ShortBands.test72 : ShortBands.check 7 2 ShortBands.order72 ShortBands.rotations72 = true
+'ShortBands.test72' depends on axioms: [propext]
+ShortBands.test73 : ShortBands.check 7 3 ShortBands.order73 ShortBands.rotations73 = true
+'ShortBands.test73' depends on axioms: [propext]
+ShortBands.test91 : ShortBands.check 9 1 ShortBands.order91 ShortBands.rotations91 = true
+'ShortBands.test91' depends on axioms: [propext]
+ShortBands.test92 : ShortBands.check 9 2 ShortBands.order92 ShortBands.rotations92 = true
+'ShortBands.test92' depends on axioms: [propext]
+ShortBands.test93 : ShortBands.check 9 3 ShortBands.order93 ShortBands.rotations93 = true
+'ShortBands.test93' depends on axioms: [propext]
+ShortBands.test94 : ShortBands.check 9 4 ShortBands.order94 ShortBands.rotations94 = true
+'ShortBands.test94' depends on axioms: [propext]
+Lean kernel replay passed. 49 declarations above Std, including 18 theorem declarations (including auxiliaries).

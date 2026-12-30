@@ -1,0 +1,33 @@
+def SmallTwo.Order : {n : Nat} → 0 < n → Nat → Prop :=
+fun {n} hn r =>
+  ∃ x L, 3 ≤ (x :: L).length ∧ DD.Spans hn r (x :: L) ∧ ∀ (t : Nat), t < n → SmallTwo.Follow hn x L (DD.rot hn x t)
+inductive SmallTwo.Follow : {n : Nat} → 0 < n → DD.Word n → List (DD.Word n) → DD.Word n → Prop
+number of parameters: 2
+constructors:
+SmallTwo.Follow.last : ∀ {n : Nat} {hn : 0 < n} {x y : DD.Word n}, SmallTwo.Jump hn x y → SmallTwo.Follow hn x [] y
+SmallTwo.Follow.add : ∀ {n : Nat} {hn : 0 < n} {x p u y : DD.Word n} {L : List (DD.Word n)},
+  SmallTwo.Jump hn x p → DD.rep hn p = DD.rep hn u → SmallTwo.Follow hn p L y → SmallTwo.Follow hn x (u :: L) y
+def SmallTwo.Jump : {n : Nat} → 0 < n → DD.Word n → DD.Word n → Prop :=
+fun {n} hn x y => DD.hamming hn x y = 1 ∨ DD.hamming hn x y = 2
+def DD.Spans : {n : Nat} → 0 < n → Nat → List (DD.Word n) → Prop :=
+fun {n} hn r l =>
+  (List.map (DD.rep hn) l).Nodup ∧
+    (∀ (a : DD.Word n), a ∈ l → DD.band r a) ∧ ∀ (a : DD.Word n), DD.band r a → DD.rep hn a ∈ List.map (DD.rep hn) l
+SmallTwo.band_5_1 : SmallTwo.Order ⋯ 1
+'SmallTwo.band_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallTwo.band_5_2 : SmallTwo.Order ⋯ 2
+'SmallTwo.band_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallTwo.band_7_1 : SmallTwo.Order ⋯ 1
+'SmallTwo.band_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallTwo.band_7_2 : SmallTwo.Order ⋯ 2
+'SmallTwo.band_7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallTwo.band_7_3 : SmallTwo.Order ⋯ 3
+'SmallTwo.band_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallTwo.band_9_1 : SmallTwo.Order ⋯ 1
+'SmallTwo.band_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallTwo.band_9_2 : SmallTwo.Order ⋯ 2
+'SmallTwo.band_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallTwo.band_9_3 : SmallTwo.Order ⋯ 3
+'SmallTwo.band_9_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallTwo.band_9_4 : SmallTwo.Order ⋯ 4
+'SmallTwo.band_9_4' depends on axioms: [propext, Classical.choice, Quot.sound]

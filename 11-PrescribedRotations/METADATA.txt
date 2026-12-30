@@ -1,0 +1,34 @@
+Title
+Hamilton cycles with prescribed rotations in symmetric bands of binary necklaces
+
+Resource type
+Publication / Preprint
+
+Author
+Sareen, Shaurya
+Independent researcher, New Delhi, India
+https://orcid.org/0009-0007-6564-8050
+
+Version
+1.0.0
+
+Manuscript date
+2026-12-30
+
+Language
+English
+
+Description
+For all sufficiently large odd lengths, each symmetric band of nonconstant binary necklaces admits a single Hamilton cycle whose one-bit lifts realize every closing rotation. We allow controlled deletions and prescribed paths and estimate the logarithm of the cycle count up to sublinear error using Vine’s realization theorem. Independently, for every odd length at least five, two changes per step suffice for all rotations after arbitrary short-orbit deletions. This uniform bound is sharp.
+
+Keywords
+binary necklaces, Hamilton cycles, Gray codes, cyclic group actions, hypercubes, combinatorial enumeration
+
+Subject
+Mathematics / Combinatorics (math.CO)
+
+Notes
+Unrefereed preprint. Includes LaTeX source, Lean 4.26.0 sources, verification scripts and archived logs. The manuscript describes AI assistance and the scope of formal verification.
+
+License
+CC BY 4.0 for the manuscript, documentation and data. MIT for code.

@@ -1,0 +1,11 @@
+Replayed SmallTwo.band_5_1
+Replayed SmallTwo.band_5_2
+Replayed SmallTwo.band_7_1
+Replayed SmallTwo.band_7_2
+Replayed SmallTwo.band_7_3
+Replayed SmallTwo.band_9_1
+Replayed SmallTwo.band_9_2
+Replayed SmallTwo.band_9_3
+Replayed SmallTwo.band_9_4
+Excluded 11 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 825 declarations above Std, including 588 theorem declarations (including auxiliaries).

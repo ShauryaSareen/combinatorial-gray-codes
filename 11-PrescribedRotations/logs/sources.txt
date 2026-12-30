@@ -1,0 +1,3 @@
+vineformal https://raw.githubusercontent.com/emmavine/asymptotic-combinatorics/3720ce01fa3c4f05bae8031b412fae48ecdb5735/arc-marginals/lean/Audit/Equivalence.lean 6466 322c076bc0e4559b96ee75ed7e8e53b1aaa1f1cf2e5463c4f5b0dc8936dc79ee
+vineintro https://raw.githubusercontent.com/emmavine/asymptotic-combinatorics/3720ce01fa3c4f05bae8031b412fae48ecdb5735/arc-marginals/article/source/sections/01-introduction.tex 12708 6993a0d3108f9d829d5c83a699108cd617261c1d85acc28958119eaefa873136
+mmm https://arxiv.org/pdf/2007.07164 2440507 bf4af854fc36406349d0545667645c7aeebdd1a90147726ddbf8c63eddc06d7b

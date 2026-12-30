@@ -1,0 +1,158 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Checking Model.lean
+Checking Alignment.lean
+'Alignment.alignment' depends on axioms: [propext]
+'Alignment.exists_fill' depends on axioms: [propext, Quot.sound]
+Checking Packing.lean
+Checking Lower.lean
+'Edits.Packing.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gray.lean
+Checking States.lean
+Checking Walk.lean
+Checking Repair.lean
+Checking Coverage.lean
+Checking Theorem8.lean
+'Edits.theorem8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edits.overhead_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edits.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edits.limit8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Line.lean
+Checking Rectangle.lean
+Checking OneWindow.lean
+'Line.proposition7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.allStarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap.lean
+Checking Deletion.lean
+'Line.Gap.minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Gap.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Gap.insert' depends on axioms: [propext, Quot.sound]
+Checking Batches.lean
+Checking Insertion.lean
+'Line.Gap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hit.lean
+'Line.Sample.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finite.lean
+Checking Greedy.lean
+'Line.Sample.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HittingBound.lean
+'Line.Sample.lemma10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weight.lean
+'Line.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TileBounds.lean
+'Line.Gap.lowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Gap.highBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Enclosure.lean
+'Line.Gap.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Gap.upperFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Gap.lowerCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Gap.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compute.lean
+'Line.Gap.computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Theorem9.lean
+'Line.Gap.theorem9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Gap.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RealLimit.lean
+'Line.Gap.fixedWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge.lean
+'Transfer.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OneFifth.lean
+'Line.Gap.oneFifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lattice.lean
+'Lattice.counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lattice.markerInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Counters.lean
+'Counters.invert_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counters.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Small.lean
+'Edits.Examples.K6B7.witness6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edits.Examples.K6B6.witness6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edits.Examples.K7B8.witness7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edits.Examples.K7B7.witness7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NarrowUpper.lean
+'Line.Gap.narrowUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NarrowLower.lean
+'Line.Gap.narrowLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Narrow.lean
+'Line.Gap.narrowLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rotation.lean
+Checking Doubled.lean
+Checking Necklace.lean
+'Line.Necklace.necklaceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scale.lean
+'Line.Gap.tileExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Gap.scaleBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Balance.lean
+'BoxGrowth.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sections.lean
+Checking SliceCount.lean
+Checking CubeSum.lean
+'BoxGrowth.cubeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Support.lean
+'BoxGrowth.supportBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Positions.lean
+'BoxGrowth.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Converse.lean
+'BoxGrowth.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cubes.lean
+Checking Tilt.lean
+'BoxGrowth.sparseCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteBound.lean
+'BoxGrowth.finiteBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Decay.lean
+'BoxGrowth.gapStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxGrowth.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AsymptoticLower.lean
+'BoxGrowth.asymptoticLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean build passed for 51 modules.
+Checked Alignment / 59
+Checked AsymptoticLower / 30
+Checked Balance / 28
+Checked Batches / 26
+Checked Bridge / 24
+Checked Compute / 52
+Checked Converse / 33
+Checked Counters / 37
+Checked Coverage / 12
+Checked CubeSum / 7
+Checked Cubes / 23
+Checked Decay / 22
+Checked Deletion / 25
+Checked Doubled / 13
+Checked Enclosure / 40
+Checked Finite / 41
+Checked FiniteBound / 10
+Checked Gap / 31
+Checked Gray / 25
+Checked Greedy / 21
+Checked Hit / 32
+Checked HittingBound / 26
+Checked Insertion / 25
+Checked Lattice / 30
+Checked Line / 51
+Checked Lower / 54
+Checked Model / 74
+Checked Narrow / 25
+Checked NarrowLower / 21
+Checked NarrowUpper / 38
+Checked Necklace / 5
+Checked OneFifth / 14
+Checked OneWindow / 37
+Checked Packing / 130
+Checked Positions / 18
+Checked RealLimit / 39
+Checked Rectangle / 35
+Checked Repair / 39
+Checked Rotation / 22
+Checked Scale / 26
+Checked Sections / 30
+Checked SliceCount / 16
+Checked Small / 127
+Checked States / 151
+Checked Support / 22
+Checked Theorem8 / 28
+Checked Theorem9 / 65
+Checked TileBounds / 28
+Checked Tilt / 39
+Checked Walk / 67
+Checked Weight / 30
+Module-wise kernel replay passed

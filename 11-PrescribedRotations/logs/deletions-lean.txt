@@ -1,0 +1,32 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Base
+SmallBands
+def ShortBands.check : Nat → Nat → List Nat → List Nat → List (List Nat) → Bool :=
+fun n r omitLabels L C =>
+  decide (3 ≤ L.length) && ShortBands.sort L == List.filter (fun x => !omitLabels.contains x) (ShortBands.labels n r) &&
+    (List.range n).all fun a => ShortBands.realizes n L a (C[a]?.getD [])
+def ShortBands.realizes : Nat → List Nat → Nat → List Nat → Bool :=
+fun n L a shifts =>
+  have P := L ++ List.take 1 L;
+  (shifts.length == P.length && shifts.head? == some 0 && shifts.getLast? == some a &&
+      shifts.all fun j => decide (j < n)) &&
+    ShortBands.walk n (List.zipWith (ShortBands.rot n) P shifts)
+ShortBands.deletion11 : ShortBands.check 9 1 [73] ShortBands.ord11 ShortBands.witness11 = true
+'ShortBands.deletion11' depends on axioms: [propext]
+ShortBands.deletion12 : ShortBands.check 9 1 [219] ShortBands.ord12 ShortBands.witness12 = true
+'ShortBands.deletion12' depends on axioms: [propext]
+ShortBands.deletion13 : ShortBands.check 9 1 [73, 219] ShortBands.ord13 ShortBands.witness13 = true
+'ShortBands.deletion13' depends on axioms: [propext]
+ShortBands.deletion21 : ShortBands.check 9 2 [73] ShortBands.ord21 ShortBands.witness21 = true
+'ShortBands.deletion21' depends on axioms: [propext]
+ShortBands.deletion22 : ShortBands.check 9 2 [219] ShortBands.ord22 ShortBands.witness22 = true
+'ShortBands.deletion22' depends on axioms: [propext]
+ShortBands.deletion23 : ShortBands.check 9 2 [73, 219] ShortBands.ord23 ShortBands.witness23 = true
+'ShortBands.deletion23' depends on axioms: [propext]
+ShortBands.deletion31 : ShortBands.check 9 3 [73] ShortBands.ord31 ShortBands.witness31 = true
+'ShortBands.deletion31' depends on axioms: [propext]
+ShortBands.deletion32 : ShortBands.check 9 3 [219] ShortBands.ord32 ShortBands.witness32 = true
+'ShortBands.deletion32' depends on axioms: [propext]
+ShortBands.deletion33 : ShortBands.check 9 3 [73, 219] ShortBands.ord33 ShortBands.witness33 = true
+'ShortBands.deletion33' depends on axioms: [propext]
+Lean kernel replay passed. 49 declarations above Std, including 18 theorem declarations (including auxiliaries).

@@ -1,0 +1,3 @@
+18 orders including deletion cases, 148 shifts verified
+Exact rank weights verified for odd n from 5 through 101
+Unit directions and subset sums verified for odd n from 11 through 10001

@@ -1,0 +1,15 @@
+5 1 6 orbits, shifts [0, 1, 2, 3, 4]
+5 2 4 orbits, shifts [0, 1, 2, 3, 4]
+7 1 18 orbits, shifts [0, 1, 2, 3, 4, 5, 6]
+7 2 16 orbits, shifts [0, 1, 2, 3, 4, 5, 6]
+7 3 10 orbits, shifts [0, 1, 2, 3, 4, 5, 6]
+9 1 58 orbits, shifts [0, 1, 2, 3, 4, 5, 6, 7, 8]
+9 2 56 orbits, shifts [0, 1, 2, 3, 4, 5, 6, 7, 8]
+9 3 48 orbits, shifts [0, 1, 2, 3, 4, 5, 6, 7, 8]
+9 4 28 orbits, shifts [0, 1, 2, 3, 4, 5, 6, 7, 8]
+marker tests at all odd lengths 11 through 301 passed
+marker-deleted cores and pruned graphs 2-connected 11 widths 4
+marker-deleted cores and pruned graphs 2-connected 13 widths 5
+marker-deleted cores and pruned graphs 2-connected 15 widths 6
+marker-deleted cores and pruned graphs 2-connected 17 widths 7
+marker-deleted cores and pruned graphs 2-connected 19 widths 8

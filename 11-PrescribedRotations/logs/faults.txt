@@ -1,0 +1,19 @@
+middle deletion lemma 5 representatives 2
+all raw middle fault sets 5 1
+middle deletion lemma 7 representatives 5
+all raw middle fault sets 7 11
+middle deletion lemma 9 representatives 14
+all raw middle fault sets 9 29
+middle deletion lemma 11 representatives 42
+all raw middle fault sets 11 3571
+middle deletion lemma 13 representatives 132
+all raw middle fault sets 13 34981
+middle deletion lemma 15 representatives 429
+middle deletion lemma 17 representatives 1430
+middle deletion lemma 19 representatives 4862
+rooted oriented tours by number of shifts 5 1 [(5, 4)]
+rooted oriented tours by number of shifts 5 2 [(4, 2)]
+rooted oriented tours by number of shifts 7 1 [(7, 294144)]
+rooted oriented tours by number of shifts 7 2 [(3, 144), (4, 1296), (5, 1512), (6, 1584), (7, 39000)]
+rooted oriented tours by number of shifts 7 3 [(4, 24), (7, 24)]
+dyadic directions, all odd n=17..20001

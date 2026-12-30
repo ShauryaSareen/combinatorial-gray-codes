@@ -1,0 +1,37 @@
+import Std
+/-! Direct finite verification on n-bit integers, low bit first.
+No compiler oracle. Each terminal equality is reduced by the kernel. -/
+namespace ShortBands
+
+def wt (n x : Nat) := ((List.range n).filter fun i => x.testBit i).length
+
+def rot (n x j : Nat) := (x >>> j) ||| ((x % (2^j)) <<< (n-j))
+
+def labels (n r : Nat) :=
+  (List.range (2^n)).filter fun x =>
+    decide (r ≤ wt n x ∧ wt n x ≤ n-r) &&
+    (List.range n).all (fun j => decide (x ≤ rot n x j))
+
+def walk (n : Nat) : List Nat → Bool
+  | a::b::l => decide (1 ≤ wt n (a ^^^ b) ∧ wt n (a ^^^ b) ≤ 2) && walk n (b::l)
+  | _ => true
+
+def realizes (n : Nat) (L : List Nat) (a : Nat) (shifts : List Nat) :=
+  let P := L ++ L.take 1
+  shifts.length == P.length && shifts.head? == some 0 && shifts.getLast? == some a &&
+    shifts.all (fun j => decide (j<n)) && walk n (P.zipWith (rot n) shifts)
+
+def ins (x : Nat) : List Nat → List Nat
+  | [] => [x]
+  | y::l => if x ≤ y then x::y::l else y::ins x l
+
+def sort (L : List Nat) := L.foldr ins []
+
+/-- Equality of sorted lists checks multiplicity as well as coverage.
+The row index a forces a literal closing rotation of the starting word. -/
+def check (n r : Nat) (L : List Nat) (C : List (List Nat)) :=
+  decide (3 ≤ L.length) && (sort L == labels n r) &&
+    (List.range n).all fun a => realizes n L a (C[a]?.getD [])
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 8000000

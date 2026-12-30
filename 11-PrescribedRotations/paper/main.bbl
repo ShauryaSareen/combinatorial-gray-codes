@@ -1,0 +1,71 @@
+\begin{thebibliography}{10}
+
+\bibitem{dz}
+Chris Dzoba.
+\newblock Optimal single-track {Gray} codes from {Gray}-ordered necklaces.
+\newblock \href{https://arxiv.org/abs/2610.24758}{arXiv:2610.24758v1}, 17
+  October, 2026.
+\newblock See Section 5, Conjecture 3.
+
+\bibitem{fleischner}
+Herbert Fleischner.
+\newblock The square of every two-connected graph is {Hamiltonian}.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 16:29--34, 1974.
+\newblock
+  \href{https://doi.org/10.1016/0095-8956(74)90091-4}{doi:10.1016/0095-8956(74)90091-4}.
+
+\bibitem{gmm}
+Petr Gregor, Ond\v{r}ej Mi\v{c}ka, and Torsten M\"utze.
+\newblock On the central levels problem.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 160:163--205, 2023.
+\newblock
+  \href{https://doi.org/10.1016/j.jctb.2022.12.008}{doi:10.1016/j.jctb.2022.12.008}.
+
+\bibitem{mmm}
+Arturo Merino, Ond\v{r}ej Mi\v{c}ka, and Torsten M\"utze.
+\newblock On a combinatorial generation problem of {Knuth}.
+\newblock \href{https://arxiv.org/abs/2007.07164}{arXiv:2007.07164v4}, 2021.
+
+\bibitem{br}
+Jaikumar Radhakrishnan.
+\newblock An entropy proof of {Bregman}'s theorem.
+\newblock {\em Journal of Combinatorial Theory, Series A}, 77:161--164, 1997.
+\newblock
+  \href{https://doi.org/10.1006/jcta.1996.2727}{doi:10.1006/jcta.1996.2727}.
+
+\bibitem{bands}
+Shaurya Sareen.
+\newblock Hamilton cycles in symmetric necklace bands at cutoffs four, five and
+  six, 2026.
+\newblock
+  \href{https://doi.org/10.5281/zenodo.25705558}{doi:10.5281/zenodo.25705558}.
+
+\bibitem{exactpaper}
+Shaurya Sareen.
+\newblock Unit-step {Gray} paths and cycles for necklaces, 2026.
+\newblock
+  \href{https://doi.org/10.5281/zenodo.25633739}{doi:10.5281/zenodo.25633739}.
+
+\bibitem{vaj}
+Vincent Vajnovszki.
+\newblock More restrictive {Gray} codes for necklaces and {Lyndon} words.
+\newblock {\em Information Processing Letters}, 106(3):96--99, 2008.
+\newblock
+  \href{https://doi.org/10.1016/j.ipl.2007.10.011}{doi:10.1016/j.ipl.2007.10.011}.
+
+\bibitem{v}
+Emma Vine.
+\newblock Prescribing the arc marginals of a random {Hamilton} cycle.
+\newblock Zenodo, v1, 23 December,
+  \href{https://doi.org/10.5281/zenodo.25555561}{doi:10.5281/zenodo.25555561},
+  2026.
+\newblock Definition 1.1 and Theorem 1.3. See also Section 16.
+
+\bibitem{ws}
+Terry Min~Yih Wang and Carla~D. Savage.
+\newblock A {Gray} code for necklaces of fixed density.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 9(4), 1996.
+\newblock
+  \href{https://doi.org/10.1137/S089548019528143X}{doi:10.1137/S089548019528143X}.
+
+\end{thebibliography}

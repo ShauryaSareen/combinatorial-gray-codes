@@ -1,0 +1,1 @@
+Both cycles at n=5 and all pivot pairs for odd n=7..81 passed.

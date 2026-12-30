@@ -1,0 +1,317 @@
+\input{preamble}
+\newcommand{\shorttitle}{Hamilton cycles in necklace bands}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\heading{Hamilton cycles with prescribed rotations in symmetric bands of binary necklaces}
+\begin{abstract}
+For all sufficiently large odd $n$, every symmetric weight band of nonconstant binary necklaces admits a single Hamilton cycle whose one-bit lifts realize every closing rotation. We allow parity-balanced deletions and prescribed visits through short orbits, with a shared bound on full-orbit deletions and additional prescribed paths. We determine the logarithm of the number of such cycles up to an error sublinear in the vertex count. This gives an asymptotic solution of Dzoba's Conjecture~3. The proof applies Vine's realization theorem to two restrictions of a walk on the cube. Independently, for every odd $n\ge5$, we prove connectivity of the full-period subgraph under linearly many orbit deletions. With at most two bit changes per step, one cyclic order realizes every rotation even after arbitrary short-orbit deletions. This uniform bound is sharp. For large odd $n$, the two-change construction tolerates nearly $\varphi(n)/4$ full-orbit deletions if each surviving short orbit retains two neighbours.
+\end{abstract}
+
+\section{The band and its lifts}
+Identify a word with a subset of $\Z/n\Z$. Translation by $s$ is written $\rho_s$. A necklace $[x]$ is a translation orbit, of weight $|x|$. A full orbit has $n$ members. Other orbits are short. For $n=2m+1\ge5$ and $1\le r\le m$, let $G$ have the necklaces of weights $r,\ldots,n-r$ as vertices. Two vertices are adjacent when representatives differ in one coordinate. Edges have no multiplicity.
+
+Dzoba asks whether $G$ is Hamiltonian for every odd $n\ge5$ and every admissible $r$ \cite[Conjecture 3]{dz}, with half-width $\ell=m+1-r$. We prove this for all sufficiently large odd $n$ with a single threshold independent of $r$. In fact, we find one cyclic order that works for every closing rotation. The representatives may change with the rotation. This distinction matters already at $n=5$, where a Hamilton cycle of the middle band cannot close with shift zero.
+
+The middle two levels ($r=m$) are covered by Merino, Mi\v{c}ka and M\"utze \cite{mmm}. The prime-length outermost case is tied to single-track codes \cite{dz}. The central levels theorem of Gregor, Mi\v{c}ka and M\"utze \cite{gmm} concerns individual words. Its cycles need not descend to Hamilton cycles on orbits. At composite lengths a short orbit can have very few neighbours, even in a wide band.
+
+For an oriented cycle $V_0,\ldots,V_{N-1},V_0$ and $x_0\in V_0$, a lift with shift $s$ consists of representatives $x_i\in V_i$ followed by $x_N=\rho_s x_0$, with Hamming distance one at each step. Call the cycle \emph{universal} if all $s\in\Z/n\Z$ are possible, allowing different representatives. Reversing the tour negates the shift. Extending by $x_{i+N}=\rho_s x_i$, rebasing and translating shows that the definition is independent of starting data.
+
+\begin{thm}\label{main}
+For all sufficiently large odd $n$, uniformly in $r$, delete equal numbers of even- and odd-weight short orbits. At each remaining short orbit prescribe any ordered pair of distinct neighbours, one for entry and one for exit. There is a universal Hamilton cycle respecting all prescriptions in one orientation.
+\end{thm}
+
+Here is a stronger version. Write $\varphi$ for Euler's totient function.
+\begin{thm}\label{faults}
+In Theorem~\ref{main}, permit deletion of full orbits as well, requiring parity balance only for the combined deletion. Each surviving short orbit must still have two distinct prescribed surviving neighbours. In addition, prescribe any family of vertex-disjoint directed simple paths on surviving full orbits, disjoint from the short orbits' prescribed neighbours. If the number of deleted full orbits plus the number of vertices of these additional paths is at most $\varphi(n)/10^5$, the same conclusion holds, including the traversal of each additional path in its given direction.
+\end{thm}
+
+In particular the conclusion applies both to $G$ and to its induced subgraph on full orbits. In the latter case developing a lift of shift one by all translations visits each retained raw word once, with one-bit steps including at closure. Its coordinate columns are time shifts of one another. The same development would repeat words on short orbits.
+
+\begin{thm}\label{count}
+Write $v_i$ for the number of retained vertices at rank $i$, $N=\sum_i v_i$, and $c_{r-1}=0$, $c_i=2v_i-c_{i-1}$. Under the hypotheses of Theorem~\ref{faults}, the number $Z$ of undirected universal Hamilton cycles meeting the prescriptions in some orientation satisfies
+\[
+ \log Z=-\sum_{i=r}^{n-r-1} c_i\log w_i -N+o(N),\qquad
+ w_i=\frac1n\left(1+(-1)^{i-r}\frac{\binom{n-1}{r-1}}{\binom{n-1}i}\right).
+\]
+The error is uniform. The same estimate holds for the count without any prescription or shift requirement on the same vertex set.
+\end{thm}
+All logarithms are natural except where marked. For $r=m$ the rate per vertex is $\log((n+1)/2)-1+o(1)$, illustrating the dependence on width.
+
+\begin{thm}\label{robust}
+At every odd length $n=2m+1\ge5$ and every $1\le r\le m$, retain the individual words of full period in the band. After deleting any $k$ full rotation orbits with $2k<m$, the resulting one-bit graph remains connected.
+\end{thm}
+Theorem~\ref{robust} also implies connectivity on orbits.
+
+\begin{thm}\label{allshifts}
+For every odd $n\ge5$ and every $1\le r\le m$, after deleting any subset of the short orbits there is a single cyclic order of all remaining vertices of $G$ admitting lifts with every closing rotation when one or two flips per step are allowed. Two cannot be replaced by one uniformly in $n,r$.
+\end{thm}
+Wang and Savage \cite{ws} give a cyclic transposition order at fixed weight. Vajnovszki \cite{vaj} gives a cyclic two-Gray code on the set of all binary necklaces. Here we require every symmetric range of weights and simultaneous control of the closing rotation. Section~\ref{squareproof} proves this by retaining edges with two alignments. It uses neither the realization theorem nor any asymptotic estimate. Two companion papers prove one-bit existence for $r\le3$ \cite{exactpaper} and $r=4,5,6$ \cite{bands}, respectively, at all admissible lengths without prescribed shifts. The present asymptotic argument gives no explicit threshold and leaves the general finite-length problem for $7\le r<m$ unresolved.
+
+\section{The realization theorem and the reference walk}
+We need only the counting consequence of part (ii) of \cite[Theorem 1.3]{v}. Here is the precise specialization. Fix $0<a<1$, $B,D\ge1$ and a function $n_{\rm loc}$ on the natural numbers. Suppose $W$ is a nonnegative doubly stochastic matrix of order $L$ with zero diagonal, $\log L\le n^D$, supported between two equal classes in alternating directions, $2\le n^D$. Require
+\renewcommand{\labelitemi}{$\bullet$}\begin{itemize}
+\item each off-diagonal block has second singular value at most $1-n^{-B}$,
+\item each positive entry is at least $n^{-D}$,
+\item for each $C$ with $n\ge n_{\rm loc}(C)$ every submatrix on at most $n^C$ rows and at most $n^C$ columns has Euclidean operator norm at most $n^{-a}$.
+\end{itemize}
+For sufficiently large $n$ the number of directed Hamilton cycles in the support is at least $\exp(\Ent(W)-L-o(L))$, where $\Ent(W)=-\sum W_{ij}\log W_{ij}$ and $0\log0=0$. The threshold and error are uniform for those fixed parameters. This follows because the entropy of a law on directed Hamilton cycles is at most the logarithm of their number.
+
+On the $M$ individual words of the original band put weight $w_i$ in both directions across interface $i,i+1$, zero on missing interfaces. The result $P$ is symmetric stochastic. Indeed $i w_{i-1}+(n-i)w_i=1$ by binomial ratios, with the formal values at $r-1,n-r$ both zero by oddness. The fraction in $w_i$ is bounded by $r/(n-r)$ by unimodality, so
+\[
+                  n^{-2}\le w_i\le 2/n.
+\]
+
+\begin{lem}\label{gap}
+The second largest eigenvalue of $P$ is at most $1-1/(9n^4)$.
+\end{lem}
+\begin{proof}
+Take two independent uniform words. Move from the first to the weight of the second by flipping differing coordinates towards the target. Then exchange remaining misplaced ones for missing ones, moving through the rank above, or below at the top. Randomize the orders uniformly to ensure permutation invariance. This costs at most $3n$ steps. Put $p_i=\binom ni/M$. A monotone crossing of cut $i$ requires endpoints on different sides. Its probability is at most $2n\max(p_i,p_{i+1})$ by bounding the outer tail on the increasing or decreasing side of the binomial sequence. Exchanges use the cut at most $2n$ times, only if the target has weight $i$ or $i+1$. The interface has at least $M\max(p_i,p_{i+1})$ edges, equally often used by symmetry. Each sees expected load at most $6n/M$. Cauchy--Schwarz along the path bounds the uniform variance by $9n^2/M$ times the sum of squared differences over unordered edges. The uniform Dirichlet form has coefficient at least $1/(Mn^2)$ on each such square.
+\end{proof}
+
+\section{Paths to be prescribed before realization}\label{markedpaths}
+\subsection{Short orbits}
+Two distinct short words are at distance at least three. Otherwise take a period $s<n$ dividing $n$ of the second. The first differs from its shift by $s$ in at most four positions. This distance is even and divisible by the repetition count of the first word, an odd integer at least three. Hence it is zero. Both words would then repeat at least three times with the same period, a contradiction.
+
+A short word of least period $d$ has distinct neighbour orbits for the distinct residue classes of flippable positions modulo $d$. A rotation identifying two neighbours must send the centre within two of itself and hence fix it. At a boundary at least $(d+1)/2$ classes point inward, and in the interior all $d$ are available. Here $d\ge3$ because the constants are absent. These neighbours are full and no two short orbits share one. We can therefore mark the disjoint directed paths $A\to S\to B$ given by the prescriptions.
+
+\subsection{Extending prescribed paths}
+We need two elementary local bounds. First, from a full word $U$, at most two flips lead to any one target orbit. By complementation it suffices to consider additions. Suppose three positions $a,b,c$ give equivalent extensions, and translations by $d,e$ send $U+a$ to $U+b,U+c$, respectively, where $U+a=U\cup\{a\}$. Applying the translations in either order and cancelling indicators gives
+\[
+ \delta_{b+e}+\delta_c+\delta_{a+d}
+ =\delta_{c+d}+\delta_b+\delta_{a+e}.
+\]
+At $b$, only $a+d$ on the left can contribute. Thus $a+d=b$ and translation by $d\ne0$ fixes $U$, a contradiction.
+
+Second, any full word has $O(\log n)$ one-bit neighbours within distance one of a short word. For each prime $p\mid n$ a $p$-fold repeat is constant on fibres of size $p$ spaced $n/p$ apart. Among such repeats within two of a fixed word there are at most four possibilities, since at most two fibres can be mixed and unanimous fibres cannot change. At distance one from a centre only the centre itself is a neighbour within its closed unit ball, by parity. At distance two there are just two common neighbours. Sum over at most $\log_2 n$ primes.
+
+Write $K\le\varphi(n)/10^5$ for the total budget used in Theorem~\ref{faults}. Extend each odd-edge additional path by one edge at its terminal end. Use a fresh full orbit avoiding all short paths, deleted vertices, additional paths and earlier extensions. At each stage there are at least $n/2$ available raw directions before exclusions. The two bounds above exclude at most $O(\log n)+4K$ of them, since the deleted full vertices, extra paths and extensions together use at most $2K$ orbits. Every marked path now has even length.
+
+\subsection{Paths giving two alignments}
+Choose one $d$ from each pair $\{d,-d\}$ of units modulo $n$. For each $d$ consider the following candidate path, entirely on the middle two levels. Put
+\[
+ X_d=\{0,d,\dots,(m-1)d\},\quad Y_d=X_d\cup\{md\},\quad
+ Z_d=Y_d\setminus\{d\},\qquad [X_d]\to[Y_d]\to[Z_d].
+\]
+Starting at $X_d$ we may add $md$ or $-d$. The two outcomes are translates by $-d$ of one another. When we mark a candidate, we prescribe the entire path to make this choice available on \emph{every} tour produced below.
+
+\begin{lem}\label{paths}
+For large odd $n$ these paths consist of full orbits, are mutually vertex-disjoint and miss all short paths. Any word has at most a constant number of one-bit neighbours in the union of their raw words.
+\end{lem}
+\begin{proof}
+Set $\|t\|_n=\min_{j\in\Z}|t-jn|$. The distance from $X_d$ to its translate by $s$ is $2\|s/d\|_n$, by intersecting two intervals of length $m$ on an odd circle. A $p$-fold repeat for $p\mid n$, $p\ge3$, is fixed by translation by $d(p-1)n/(2p)$. Thus its distance to $X_d$ or any translate is at least $n/3$. The last two words of the path are within two of the first, so are full and miss even the neighbours of short words. In $d$-coordinates $Z_d$ has two runs of ones and $X_d$ one, and $Y_d$ has different weight.
+
+If translates of $X_d,X_e$ were within six, moving both by $e$ would give $2\|e/d\|_n\le14$. Interchange $d,e$. The two centred residues have product congruent to one and absolute product at most 49, so for $n>50$ they multiply to one. This forces $e=\pm d$. Hence any word within three of a translated interval determines its step family uniquely. For that family all possible centres are pairwise within six, so, relative to one of them, at most seven translates are possible. Each centre supplies just three words. This proves both assertions.
+\end{proof}
+
+Discard any candidate meeting the deleted full orbits or the extended additional paths. Mark every other candidate. By Lemma~\ref{paths} at least $\varphi(n)/2-2K$ step directions survive. We use this entire family below. Proposition~\ref{dyadic} gives an alternative for $K=0$ that avoids the Fourier estimate.
+
+\subsection{Contraction and two distinct restrictions}
+Contract each marked path to a vertex of the parity of its two ends. Its incoming port is the first orbit and its outgoing port the last. Every other vertex has identical ports. The original classes have equal sizes by complementation. The stipulated deletions preserve equality and each contraction of a path with $2j$ edges removes $j$ vertices of each parity.
+
+For a directed block take the outgoing ports in one class as rows and incoming ports in the other as columns. Lift each port to all $n$ of its words. We obtain a subset $U$ of the original band with equally many words of each parity. Write $D_0$ for its complement. Each missing word is either short, within one of a short word, on an interval path, or in one of at most $2K$ further full orbits. In particular the two directed blocks may have different missing sets. Repairing a single symmetric restriction would not generally produce the required directed matrix.
+
+\section{Repairing a sparse restriction}
+Write $h=(P\one_{D_0})|_U$ and $R=P[U,U]+\mathrm{diag}(h)$. This is the chain that holds when a proposed step is forbidden.
+\begin{lem}\label{haz}
+Uniformly in all choices,
+\[
+ \eta:=\|h\|_\infty\le 10^{-4},\qquad
+ \|P^j\one_{D_0}\|_\infty=O(n^{-19}\log n)\quad(j\ge120)
+\]
+for all sufficiently large odd $n$.
+\end{lem}
+\begin{proof}
+A survivor has full period. By the two local bounds and Lemma~\ref{paths}, it has at most $4K+O(\log n)$ missing neighbours. The missing mass is at most $8K/n+O((\log n)/n)\le8\cdot10^{-5}+o(1)$, giving the first assertion.
+
+For 120 steps count centres within distance 121. There are at most 121 mixed fibres per admissible prime, and at most 40 unanimous fibres can change. For each prime $p$ this gives at most $2^{121}\sum_{i=0}^{40}\binom{n/p}{i}$ centres. Hence there are $O(n^{40}\log n)$ possible centres, each with at most $n+1$ words in its ball. Interval paths and the other exceptional full orbits contribute only $O(n^2)$ words. A fixed endpoint has probability $O(n^{-60})$. Indeed at distance $b$ its $b$ specified coordinates must occur oddly, leaving at most $(120-b)/2$ additional coordinates, with only a constant number of orders and multiplicities for each choice. Multiply by $(2/n)^{120}$. The supremum cannot increase at later times.
+\end{proof}
+
+\begin{lem}\label{repair}
+On every surviving edge from a row $x$ to a column $y$ we can assign weight
+\[
+              Q_{xy}=P_{xy}(1+z_x-z_y),\qquad
+              \|z\|_\infty\le 1/20,
+\]
+invariant under simultaneous rotation, giving a doubly stochastic block with second singular value at most $1-1/(8(n^6+1))$.
+\end{lem}
+\begin{proof}
+\emph{Mixing on the surviving words.}
+Let $T=n^6$ and $K_*=(R^T+R^{T+1})/2$, where superscripts denote powers. Started in $U$, the original walk hits $D_0$ by time $T+1$ with probability at most $119\eta+O(n^{-13}\log n)<1/8$. Use the first bound of Lemma~\ref{haz} conditionally before the first hit during the first 119 steps. For the remaining times sum the second bound. Couple the two chains up to that hit.
+
+For mean-zero $f$ on $U$ the zero extension is mean-zero on the band. The bipartite symmetry of $P$ pairs each eigenvalue with its negative. Averaging the consecutive powers kills the $-1$ eigenvector. By Lemma~\ref{gap} the other nonconstant modes contribute at most $\sqrt M\exp(-T/(9n^4))\|f\|_\infty$ in supremum norm. The coupling adds at most twice the hit probability times $\|f\|_\infty$. Thus $K_*$ contracts the mean-zero subspace in this norm by a factor at most $1/2$ for large $n$. In particular $R$ has positive-end gap at least $1/(4(T+1))$, since a larger nonconstant eigenvalue than $1-1/(4(T+1))$ would give an eigenvalue of $K_*$ at least $3/4$.
+
+\emph{Converting the missing mass to a potential.}
+For $x$ on the row side, the required increase in mass is $h_x$. The proposed change on an edge $xy$ is $P_{xy}(z_x-z_y)$, so summing the changes at $x$ gives $((I-R)z)_x$. At a column $y$ the sign is reversed. Thus the two margin constraints reduce to a single equation $(I-R)z=b$ with opposite signs on the two shores. Put $b=h$ on rows and $b=-h$ on columns. Its sum is zero because the two shores are equal and their surviving edge mass is the same. Let
+\[
+ H=\sum_{i=0}^{T-1}R^i+\tfrac12R^T,\qquad
+ (I-R)H=I-K_*.
+\]
+Since $K_*$ contracts mean-zero functions, we can invert $I-K_*$ there at a cost of at most two in supremum norm. To keep the corrected weights positive we must also control $Hb$. The trivial estimate $(T+1)\eta$ grows with $n$.
+
+\emph{A bound independent of the mixing time.} Put $A=P[U,U]$ and $J=\mathrm{diag}(h)$. Expand each power of $R=A+J$ into ordered products. We estimate absolute values by replacing $b$ by $h$. Across all powers up to $T$, products with exactly $s<120$ moves and $t$ holds contribute at most $\binom{s+t}{s}\eta^{t+1}$ in supremum norm. Summing these bounds gives at most
+\[
+ \eta\sum_{s=0}^{119}(1-\eta)^{-s-1}<0.013.
+\]
+For a product with at least 120 moves, take the shortest suffix containing 120 of them. If this suffix has $t$ holds, there are $\binom{119+t}{119}$ possible suffixes. Replacing each hold by $\eta I$ bounds its action on $h$ entrywise by $\eta^t A^{120}h$, at most $\eta^t P^{121}\one_{D_0}$ restricted to $U$. For clarity, fix a length $\ell$ and a suffix of length $120+t\le\ell$. Its leftmost factor must be $A$ by minimality. The preceding $\ell-120-t$ factors are unrestricted. Their sum over all ordered choices is $R^{\ell-120-t}$, which contracts the supremum norm. Every product with at least 120 moves has exactly one such decomposition, so there is no factor for the number of possible prefixes. Summing in $t$ and over total lengths adds only
+\[
+ (T+1)(1-\eta)^{-120}O(n^{-19}\log n)=o(1).
+\]
+Thus $\|Hb\|_\infty<1/50$ for large $n$.
+
+\emph{Restoring the margins and the gap.}
+As $R$ preserves sums, $Hb$ has mean zero. Consequently $z=\sum_{j\ge0}K_*^jHb$ converges, has the asserted bound and solves $(I-R)z=b$. Indeed $(I-R)$ commutes with $K_*$, so the partial sum through $j=J_0$ has image $b-K_*^{J_0+1}b$. The latter tends to $b$, and $\|z\|_\infty\le2\|Hb\|_\infty<1/25$. It is the unique mean-zero solution, hence rotation invariant. On rows the corrected sum is $1-h_x+b_x$ and on columns it is $1-h_y-b_y$. Both are one. All factors exceed $1/2$. The symmetric matrix with off-diagonal blocks $Q,Q^\top$ therefore has at least half the Dirichlet energy of $R$, since holds cost zero. Its positive eigenvalues are the positive singular values of $Q$. This gives the claim.
+
+We also record an average estimate for counting. The missing set satisfies $|D_0|=O(n^2 2^{n/3})$, since there are at most $n2^{n/3}$ short words. Only neighbours of this set contribute to $b$. The spectral gap of $R$ gives
+\[
+  \|z\|_1\le\sqrt M\|z\|_2\le 4(T+1)\sqrt{Mn|D_0|}.
+\]
+In particular this bound is a polynomial in $n$ times $2^{2n/3}$.
+\end{proof}
+
+\section{Compression, realization and shifts}\label{compression}
+Compress each $Q$ on the two sides by the isometries with columns $n^{-1/2}\one_O$ for the corresponding port orbits $O$. The entry of the compressed block is the mass from any one representative to the target orbit, by rotation invariance. Both margins stay one and the second singular value cannot increase, since the isometries preserve the normalized constant directions. Assemble the two directed blocks to form $W$ on the contracted vertices. Its diagonal is zero, its order $L$ is at most $2^n$, and positive entries are at least $1/(2n^2)$. At most $n2^{n/3}$ raw words have short period, by summing over proper divisors. The middle levels alone therefore give $L$ exponential in $n$, and
+\[
+                   N-L=O(n2^{n/3}+n)=o(N/\log n).
+\]
+
+For any one block, $n^C$ selected rows and as many columns lift to at most $u=2n^{C+1}$ raw vertices. A subgraph of the cube on $t$ vertices has at most $t\log_2(t)/2$ edges. Indeed split on a nonconstant coordinate, apply induction to the two parts and bound the crossing edges by the smaller part. The required inequality reduces to binary entropy at $p$ being at least $2\min(p,1-p)$ by concavity. Repeatedly remove a minimum degree vertex, orienting its remaining edges outwards. Outdegree is at most $\log_2 u$ and indegree at most $n$. With weights at most $4/n$, the oriented matrix has norm at most $4\sqrt{(\log_2 u)/n}$ by the maximum row and column sums. Add the transpose and restrict back to the selected shores. Compression cannot increase the norm. The two blocks act on disjoint row and column sets, so the larger bound applies to the whole restriction.
+
+\paragraph{Application of the realization theorem.}
+We check the five conditions of \cite[Definition 1.1]{v} with $a=1/4$, $B=7$ and $D=3$. The two blocks need not be transposes of one another.
+\begin{description}
+\item[H1.] The compressed matrix $W$ is doubly stochastic with zero diagonal and $\log L\le n\log 2\le n^3$.
+\item[H2.] The two parity classes after contraction have equal size. All arcs go from one class to the other, and $2\le n^3$.
+\item[H3.] For each off-diagonal block the singular gap is at least $1/(8(n^6+1))\ge n^{-7}$ for sufficiently large $n$.
+\item[H4.] A positive entry has weight at least $1/(2n^2)\ge n^{-3}$.
+\item[H5.] For each fixed $C$, take $n_{\rm loc}(C)$ sufficiently large that
+\[
+ 8\sqrt{\log_2(2n^{C+1})/n}\le n^{-1/4}
+ \qquad (n\ge n_{\rm loc}(C)).
+\]
+The preceding orientation estimate then applies to every restriction to at most $n^C$ rows and at most $n^C$ columns.
+\end{description}
+These parameters and the function $n_{\rm loc}$ are independent of the band and of the deletions and prescriptions. This gives the uniformity required in Theorem~\ref{count} as well as in the existence statements.
+
+The realization theorem supplies a directed Hamilton cycle. Expand each contracted vertex along its marked path. Each inter-path arc can be lifted from any representative of its outgoing orbit by translating a witness. This works even when different rotations of a short word agree.
+
+\begin{proof}[Completion of Theorems~\ref{main} and~\ref{faults}]
+Fix a lift starting at a full orbit. At each $[X_d]\to[Y_d]$ the alternative choice translates the whole subsequent lift by $-d$. Choices compose by addition, since all later choices transport equivariantly. To see that the subset sums cover every residue, let $k\ge\varphi(n)/2-2K$ be the number of marked directions and select each step independently with probability $1/2$. For a nontrivial character of order $q$, the phases of the steps in turns are nonzero multiples of $1/q$ modulo one, each of multiplicity at most $n/q$. At most $2nt$ have distance at most $t$ from an integer, for $0\le t\le1/2$. The $j$th smallest distance is at least $j/(2n)$. Since $|\cos(\pi t)|\le e^{-2t^2}$ on this interval by $\sin(\pi t/2)\ge t$, the absolute Fourier coefficient is at most
+\[
+              \exp\left(-2\sum_{j=1}^k(j/(2n))^2\right)
+              \le \exp(-k^3/(6n^2)).
+\]
+For all large primes $p$, $1-1/p\ge p^{-1/20}$, so multiplying over prime divisors gives $\varphi(n)\ge c n^{19/20}$ for a fixed $c>0$. The sum of the bounds over all nontrivial characters is less than one eventually. Fourier inversion gives positive probability at each residue.
+\end{proof}
+
+\begin{prop}\label{dyadic}
+For sufficiently large odd $n$ with $K=0$, it suffices to prescribe $\lceil\log_2 n\rceil$ interval paths. This is optimal for encoding $n$ choices by independent binary decisions.
+\end{prop}
+\begin{proof}
+Let $j=\lfloor\log_2 n\rfloor$. Take steps $1,2,\ldots,2^j$ in successive powers of two, choosing the signs in the construction accordingly. They are units. Two can be opposite only if $n=2^j+1$, since $n$ is odd. In that case replace $2^j$ by $7$. This is a unit since powers of two modulo seven are $1,2,4$. For $n\ge17$ it is distinct up to sign from all smaller powers. The first $j$ choices yield $0,\ldots,2^j-1$. Translating this interval by the last step covers all missing residues in both cases. Negating the sums makes no difference to coverage. Finally $b$ binary choices yield at most $2^b$ sums.
+\end{proof}
+
+\section{Counting tours with all shifts}
+\begin{proof}[Proof of Theorem~\ref{count}]
+Write $S=-\sum c_i\log w_i$. Every tour crosses cut $i,i+1$ exactly $c_i$ times, since each rank has $2v_i$ incident ends. Every directed Hamilton cycle in the support of $W$ expands injectively to an oriented tour in the retained graph. All expanded tours are universal by the preceding argument. Orientations account for at most a factor two.
+
+To compare $S$ with $\Ent(W)$, assign each compressed arc the cost $-\log w_i$ of its raw interface between ports. Expand $W$ as a fractional flow by placing each entry on the corresponding port arc and giving each directed internal arc of a marked path mass one. Each retained vertex now has one unit of incoming and one unit of outgoing mass. The masses across successive interfaces, counting both directions, therefore obey the same recurrence as $c_i$. The total expanded cost is exactly $S$. The internal arcs cost at most $2(N-L)\log n=o(N)$, so the cost weighted by $W$ is $S-o(N)$.
+
+A positive compressed entry is $t w_i(1+z_x-z_y)$ where $t$ is the number of neighbours of one source representative in the target orbit. If $t\ge2$, two translates of the same word differ at exactly two positions. For a fixed nonzero shift $s$ and two specified mismatches there are at most $2^{\gcd(s,n)}$ words by propagating bits around the cycles of the shift. Thus at most $n^3 2^{n/3}$ target words can occur this way. Each has at most $n$ neighbours, so the number of affected rows is $o(N/\log n)$. On these rows $\log t\le\log n$, and on all others it vanishes. As the rows sum to one the multiplicity cost is $o(N)$. For the remaining correction use $|\log(1+z_x-z_y)|\le 2(|z_x|+|z_y|)$. By both stochastic margins and rotation invariance the absolute weighted cost is at most $(2/n)\|z\|_1$ per block, hence $o(N)$ by Lemma~\ref{repair}. Thus $\Ent(W)=S+o(N)$. The counting consequence in Section~2 and $L=N-o(N)$ now give $\log Z\ge S-N-o(N)$.
+
+For the upper bound work on the uncontracted retained graph. Give each directed edge of interface $i$ weight $w_i$ just once, producing a matrix $A$. Its row sums are at most one, because each distinct neighbour can be reached from a fixed representative by at least one distinct raw flip. Every directed Hamilton cycle has product $e^{-S}$. With $b=\lfloor n/2\rfloor$ the entries are capped at $1/b$. Enlarge each row to mass one within this cap, possible since $N\ge b$. The permanent cannot decrease. Maximizing successively over rows, multilinearity permits an extreme point for each row. Such a row has exactly $b$ entries $1/b$, since two interior entries could be perturbed and a single one is impossible. Br\'egman's inequality \cite{br} after scaling gives
+\[
+             2 Z e^{-S}\le\operatorname{per} A
+             \le \big((b!)^{1/b}/b\big)^N=\exp(-N+o(N)).
+\]
+This bound already applies to all tours without prescriptions. The two estimates prove both claims.
+\end{proof}
+
+\section{Connectivity at every length}\label{detours}
+The following argument works directly with words. A fault removes a whole orbit. In this section $k$ counts the faults among full orbits, and every short orbit is absent unless explicitly restored.
+
+\begin{lem}\label{double}
+From a word $A$ of weight $m+1$, the $m+1$ downward flips give at least $m$ distinct orbits. Dually, at least $m$ distinct orbits occur among the upward flips from any word of weight $m$.
+\end{lem}
+\begin{proof}
+If distinct deletions have the same orbit, translation by some nonzero $d$ takes one deletion to the other. Then $A$ and $A+d$ differ in exactly two positions, since $\gcd(m+1,n)=1$ implies $A$ has full period. For fixed $d$ this pair of deletions is unique, as the common translated deletion must equal $A\cap(A+d)$.
+
+Write $g=\gcd(d,n)$ and $t=n/g$. Along the cycles of translation by $d$ the indicator of $A$ changes exactly twice. Thus there is one partial cycle occupied on a single interval of length $(t+1)/2$, by reducing $m+1$ modulo $t$. All other cycles are constant. A translation preserving the partial coset is a multiple of $d$. On its cyclic interval only the two shifts $\pm d$ give distance two.
+
+Suppose a translation $e$ moves the partial coset. Comparing the two partial cosets with constants costs at least $t-1$ positions, so distance two requires $t=3$. In that case filling the one hole gives a word $P$ of period $g$ and weight $m+2$. If $A$ and $A+e$ were at distance two, $P$ and $P+e$ would be at even distance at most four and divisible by three. They would coincide. But the stabilizer of $P$ has order three, since its order divides both $n$ and $m+2$ and contains the subgroup of order three. This forces $e$ to preserve the partial coset after all. Hence the only repeated deletion can be the pair associated to $\pm d$. Complementation proves the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{robust}]
+All words of weights $m,m+1$ have full period. Their graph before faults is connected. From a lower word add a missing target position, and from an upper word remove a surplus position. Each step towards a different target is possible and decreases the Hamming distance.
+
+Remove middle-level orbits one at a time. Suppose the next removed word $X$ has weight $m$ (otherwise complement). To replace any passage through $X$, let $A=X\cup\{i\}$ and $B=X\cup\{j\}$ be distinct surviving neighbours. Set $C=X\cup\{i,j\}$. If $C$ has full period, seek $s\in X$ for the detour
+\[
+ A,\quad A\setminus\{s\},\quad C\setminus\{s\},\quad B\setminus\{s\},\quad B.
+\]
+Write $k_0,k_1$ for the numbers of lower and upper faults processed so far, including the orbit of $X$. By Lemma~\ref{double} at most $k_0+1$ deletions from $A$ hit lower faults, and deletion of $i$ already hits $X$. Thus at most $k_0$ positions of $X$ are forbidden by $A$, and likewise by $B$. By the full-word multiplicity bound, $C$ forbids at most $2k_1$ further choices. Since $2(k_0+k_1)<m$, the detour exists.
+
+If $C$ is short, use an intermediate surviving neighbour $X\cup\{h\}$ distinct from $A,B$. There are at least $m+1-2k_1\ge3$ surviving raw choices before excluding $i,j$, as $k_0\ge1$. The two new double additions are full since each is distinct from the short word $C$ and at distance two from it. Apply the preceding detour twice. All words removed at this stage lie on the same rank, so no two are consecutive in a walk. These replacements prove connectivity after each removal. The middle graph remains nonempty, since either rank has at least $m$ orbits by Lemma~\ref{double}.
+
+Every surviving full word outside the middle ranks has at least $m+2$ raw moves towards them. At most $2k$ hit deleted full orbits, and at most one hits a short word by separation. Iteration reaches the middle and finishes the proof.
+\end{proof}
+
+\begin{prop}\label{square}
+If $2(k+1)<m$, after deleting $k$ full orbits one may restore any subset of short orbits having at least two surviving neighbours each. The resulting quotient has a cyclic ordering with distances at most two. In particular this holds for every original band at every odd length $n\ge5$.
+\end{prop}
+\begin{proof}
+The projected full-period graph stays connected after one more vertex deletion by Theorem~\ref{robust}. It has at least three vertices by the middle rank bound. Restoring vertices with two distinct neighbours preserves 2-connectivity. By Fleischner's theorem \cite{fleischner}, the square has a Hamilton cycle. Each step of length two lifts to two flips by aligning the common intermediate orbit. For $k=0$ each short vertex has the required neighbours. At length five the cyclic lists $(1,3,7,15,11,5)$ and $(3,7,5,11)$ in five-bit notation give even one-bit steps modulo rotation.
+\end{proof}
+
+\paragraph{What the detours leave open.}
+The replacements can reuse internal vertices of a walk. They establish connectivity but do not preserve degree two. In particular, applying them to a cycle that meets a forbidden rank does not generally produce a Hamilton cycle on the surviving ranks.
+
+\section{A sharp two-bit bound with every closing rotation}\label{squareproof}
+We prove Theorem~\ref{allshifts}. Write $M_d=[X_d]$, $U_d=[Y_d]$ and $L_d=[X_d\setminus\{(m-1)d\}]$, using the intervals of Section~\ref{markedpaths}. First take $n\ge11$. Use the directions of Proposition~\ref{dyadic} for $n\ge17$. For $11,13,15$ respectively, take
+\[
+ (1,2,3,4),\qquad (1,2,3,6),\qquad (1,2,4,7).
+\]
+In every case these are units, distinct up to sign, whose subset sums contain $0,\dots,n-1$. Each of the two edges from $M_d$ to $L_d,U_d$ admits two alignments differing by $d$ up to sign, by deleting either endpoint or adjoining a new endpoint on either side. The sign may be chosen by ordering the two alignments.
+
+Two different chosen middle intervals have distance at least four under every translation. Indeed, distance at most two would imply $\|e/d\|_n,\|d/e\|_n\le3$ by the argument of Lemma~\ref{paths}, and the product of the centred residues would be one because $n\ge11$. In particular no two $M_d$ have a common neighbour, so the designated $L_d,U_d$ cannot coincide across directions. The lower bound $n/3$ on distance to a short word still applies.
+
+\paragraph{Wider bands, $r<m$.}
+The graph on full orbits excluding all $M_d$ is 2-connected. To see this, first remove at most one further full orbit and work on individual words. Theorem~\ref{robust} applies at this stage. Delete the $M_d$ one at a time and repeat its middle-level detours. Only the current marker and the one further fault need be counted there. Indeed, any lower vertex used in a detour is within two flips of the current marker, also when using the intermediate neighbour, so no other marker interferes. The bound is now $4<m$. The middle graph remains nonempty since at least $m-1$ upper orbits survive. Each outer full word has at least $m+2$ moves inward, at most one leading to a short word. Among the remaining moves at most two hit the extra fault, and at most two hit markers, since these have no common neighbour. Thus the graph stays connected. Projecting to orbits proves the assertion.
+
+Add back precisely the surviving short vertices with all their edges. Each has at least two distinct neighbours and none has lost a neighbour to the removal of markers. Now restore each $M_d$ with \emph{only} its two edges to $L_d,U_d$. These two full vertices belong to the graph since $r<m$. Every addition preserves 2-connectivity. Take a Hamilton cycle in the square by Fleischner's theorem. Each cycle step incident with $M_d$ uses one of the designated edges, directly or as part of a two-edge path. No step is incident with two markers. Choose one such step for each marker. The two alignments on its designated edge translate the rest of the lift by $d$ relative to one another, even if the other edge of this step goes through a vertex that occurs elsewhere on the cycle. Internal witnesses in a two-edge step are independent of the representatives at other visits.
+
+\paragraph{Middle band, $r=m$.}
+All middle-rank orbits are full, so no deletions occur here. Start with a one-bit Hamilton cycle in the necklace graph from \cite{mmm}. For each $d$ with $U_d$ already consecutive to $M_d$, keep this edge. Remove every other $U_d$ among the chosen directions, replacing its two incident edges by a single two-bit step. These removals are simultaneous since upper vertices cannot be consecutive. Each $M_d$ whose partner was removed still has both original neighbours, since it is adjacent to no other $U_e$ among the chosen directions. Insert the removed $U_d$ immediately after $M_d$, following $U_d$ by a step of length at most two via $M_d$ to the former successor. This retains all previously kept edges and supplies a distinct two-alignment step for every $d$.
+
+In both cases, lift around the resulting order, composing the independent choices on the selected steps. The final offsets include a translate of all subset sums. Each step has Hamming distance one or two because the two endpoint orbits are distinct.
+
+\paragraph{Small certificates.}
+For $n=5,7,9$ the following cyclic lists use the least integer in each orbit. To verify them, compare the sorted list with the least rotations of all in-band integers, taking distinct values. Start with $S=\{0\}$ and, at every transition $a,b$, including the closing one, replace $S$ by
+\[
+  S+\{j\in\Z/n\Z:1\le |a\mathbin{\triangle}\rho_j b|\le2\}.
+\]
+This records all cumulative offsets by translation. In each row the final set has size $n$. The script \texttt{test\_square.py} checks these finite calculations. At lengths five and seven there are no short vertices. At length nine the only possible short labels are $73$ and $219$, occurring for $r\le3$. If one or both are deleted, omit precisely those labels. When $r=3$ and a deletion is made, also reverse the contiguous segment
+\[
+ 187,\ 93,\ 23,\ 95,\ 91,\ 117,\ 109 .
+\]
+The same recurrence gives every offset in all nine additional cases. Independently, the \texttt{ShortBands} checks in the two certificate directories verify coverage and explicit lift witnesses for every offset in each of the eighteen cases.
+
+\input{square-table}
+
+\paragraph{Sharpness.}
+For $n=5$ and $r=2$ the one-bit graph is $K_{2,2}$ on lower labels $3,5$ and upper labels $7,11$. A zero-shift lift of its unique undirected Hamilton cycle would be a four-cycle of individual words in two consecutive ranks. Its two distinct lower sets would have two common upper neighbours, impossible since the only possible common upper neighbour is their union. This proves sharpness of the uniform bound in Theorem~\ref{allshifts}. It gives no obstruction to the one-bit cycle in the quotient.
+
+\input{fault}
+\section*{Verification and disclosure}
+\paragraph{Formal scope.}
+Lean verifies Theorem~\ref{robust} in full, including the bound $2k<m$. The formal proof of Lemma~\ref{double} uses commuting translations and a bound on the stabilizer of a one-bit neighbour. Theorem~\ref{allshifts} has a written proof for $n\ge11$ and Lean certificates for the smaller lengths. Other checked components include separation of short words, flip multiplicity, crossing counts, the arithmetic of Proposition~\ref{dyadic}, and a lifting lemma assuming that the required choices occur along a tour. Theorem~\ref{resilience} and Proposition~\ref{optimal} have written proofs. The parity necessity for one-bit cycles is also proved in \texttt{BandFault.parityNecessary}. Theorems~\ref{main}--\ref{count} are written arguments invoking Vine's theorem. Its statement was checked against the archived source. Its proof and Lean development have not been independently verified here. Numerical checks on small graphs supply no finite cutoff.
+
+\paragraph{Reproducibility.}
+The supplement contains complete Lean sources for the results marked as checked, build orders for Lean 4.26.0 with its standard library, and kernel replay and axiom logs. The main connectivity declaration is \texttt{BandFault.robustCore}. The supplement distinguishes the checked cut recurrence from the analytic counting argument and lists the outstanding formal obligations.
+
+\paragraph{Contributions.}
+Shaurya Sareen directed the research programme, selected the questions and requested proof audits and formal verification. ChatGPT and Claude contributed extensively to the constructions, proof arguments, searches, code, Lean developments and drafting. ChatGPT developed the additional path extension, detour bounds, two-bit theorem and related formal proofs in this revision. ChatGPT also assisted with the deletion constructions and the fractional counting argument.
+\finish
+\end{document}

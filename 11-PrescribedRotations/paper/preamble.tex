@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=29mm,top=29mm,bottom=31mm,headheight=14pt]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{132D43}
+\definecolor{sea}{HTML}{006560}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Shaurya Sareen}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Shaurya Sareen}
+\fancyhead[R]{\small\sffamily\color{ink}\shorttitle}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \quad 25 December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ltg}{\prec}\newcommand{\leg}{\preceq}
+\newcommand{\barw}[1]{\overline{#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\done}{\hfill\(\square\)\par}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\heading}[1]{\hypersetup{pdftitle={#1}}\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}\vspace{13pt}
+{\large Shaurya Sareen}\\[3pt]
+Independent Researcher, New Delhi, India\\[2pt]
+\small\href{https://orcid.org/0009-0007-6564-8050}{ORCID 0009-0007-6564-8050}\\[2pt]
+30 December 2026 \quad$\cdot$\quad Unrefereed preprint v1.0.0\par
+\end{center}}
+\newcommand{\finish}{\bibliographystyle{plain}\bibliography{references}}
+\raggedbottom

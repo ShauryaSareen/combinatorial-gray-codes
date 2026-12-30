@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Covering binary words by single-site edits with one extra cell},pdfauthor={Shaurya Sareen}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small One extra cell}\fancyhead[R]{\small Preprint v1.0.0}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cost}{\mathsf{E}}
+\newcommand{\sect}{\section}
+\newcommand{\head}{\subsection*}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\title{Covering binary words by single-site edits\\with one extra cell}
+\author{Shaurya Sareen\\\small Independent researcher, New Delhi, India\\\small\href{https://orcid.org/0009-0007-6564-8050}{ORCID 0009-0007-6564-8050}}
+\date{\small 30 December 2026 \quad$\cdot$\quad Unrefereed preprint v1.0.0}
+\begin{document}\maketitle
+\begin{abstract}
+Start with $k+1$ zero bits surrounded by zeros. A move changes one writable bit. Read every length-$k$ window after each move, even across the boundary. We prove that displaying all $2^k$ words takes $2^k/5+O(k^4)$ moves, even if every board must contain a zero. With only $k$ writable bits the exact cost is $1+2^{k-2}$ for $k\ge2$. Thus one extra bit saves an asymptotic fifth of the moves. A packing of incompatible words gives the lower bound. Two three-state tests select sufficiently few boards, and their stopping prefixes partition almost all selected boards into subcubes with inexpensive traversals.
+\end{abstract}
+\section{The model}
+Let $\cost(k;n,B)$ be the minimum number of individual flips on a line of $n$ writable cells. Start at zero and retain at most $B$ ones after every flip. Read any contiguous length-$k$ word at any integer start, including at time zero. Outside the board all symbols are permanently zero. The final state is free. We require that each of the $2^k$ words be read at least once. We take $B\ge k$, necessary for the all-ones word.
+
+In a de Bruijn covering sequence, a window within a specified Hamming radius suffices \cite{chee}. Here every target must appear exactly. A single board can display several targets, but moving between boards costs their Hamming distance. We number the writable sites from $0$ to $n-1$. \par For example $0000,0100,0110,1110$ misses $101$, while $0000,0100,0101,0111$ covers every three-bit word, including $110$ by padding. Three flips are necessary to see $111$.
+\begin{proposition}\label{prop:exact}
+For $k\ge2$, $\cost(k;k,B)=1+2^{k-2}$.
+\end{proposition}
+\begin{proof}
+Each word starting and ending in one needs the whole board. There are $2^{k-2}$ such words. The first costs at least two flips and every subsequent new one at least one. Set both endpoints to one and traverse the interior in reflected Gray order from zero. Every nonzero target with leading zeros can be shifted left until the first one reaches the left endpoint, then completed with a one at the unused right endpoint. Read across the left boundary to recover the target. Reflect this argument for trailing zeros.
+\end{proof}
+\newpage
+\sect{One extra cell on a binary line}\label{sec:extra}
+Here $k\ge2$, and $n=k+1$. A board is a binary word of length $n$, with zeros outside. Two full windows fit. Counting only those windows would miss the contribution of words that straddle an edge. We find matching constants by constructing both a family of mutually incompatible targets and a collection of boards that can be visited cheaply.
+
+\begin{theorem}[One extra cell]\label{thm:extra}
+Let $c_0=-1,\ c_1=3,\ c_2=1,\ c_3=2$. For every $B\ge k$,
+\begin{align*}
+  1+\frac{2^k+c_{k\bmod4}}5
+  &\le \cost(k;k+1,B) \le \min\{1+2^{k-2},\,2^k/5+D_n\},\\
+ D_n&=4\binom n4+2n\left[\binom{n-1}2+2n+\binom{n-1}3+2\binom{k+2}3\right].
+\end{align*}
+In particular $\cost(k;k+1,B)=2^k/5+O(k^4)$. Relative to Proposition~\ref{prop:exact}, one extra cell saves a fifth of the edits in the limit, even at the minimum feasible cap.
+\end{theorem}
+
+\head{A packing of targets}
+Include $1^k$. Also include each word whose initial run of ones has positive odd length and is followed by a zero, and whose suffix is one of
+\[
+     1(10)^{2i}\quad\text{or}\quad 00(10)^{2i+1}\qquad(i\ge0).
+\]
+Strip terminal $10$ pairs to decode this test. Accept a remaining final $1$ after an even number of pairs, or $00$ after an odd number. A missing terminator fails. The two end tests may overlap. The incompatibility condition below depends on the padding, whereas restricted-overlap codes~\cite{blackburn} forbid overlaps of specified lengths.
+
+\lead{Incompatibility.}All members start in $1$ and end in $1$ or $10$, so only starts $0,1,2$ are possible. First suppose the earlier word differs from $1^k$. At distance one, dropping the first bit of a terminated odd run either leaves a zero first or leaves an even run. At distance two the later start must be $2$. Its last bit is exterior, so the later occurrence must append $10$ after dropping two bits. If the earlier suffix survives, this reverses its parity test. An accepted suffix can lose a bit only at length $k-1$ or $k$. Length $k$ is impossible, since the second type begins in zero and the first type begins in $11$ before its first zero, if any. At length $k-1$ the earlier word is $1\,00(10)^{2i+1}$ or $1\,1(10)^{2i}$ with $i\ge1$ in the latter case. The new word starts in zero or consists solely of $10$ pairs. Finally, after an earlier $1^k$, a later window ending in $1$ or $10$ can only be $1^k$ or $1^{k-1}0$. The latter fails the suffix test. Thus a board supplies at most one distinct member.
+
+\lead{Counting.}Let $P_k$ count the members. A terminated prefix has even length $\ell\ge2$. For disjoint tests the intervening bits are free. Any overlap ends at the first zero. The first suffix type begins with $110$ if it has a zero, hence the overlap is $110$ ($\ell\ge4$, $i\ge1$). The second starts with zero, so its overlap is just $0$. In order, the all-ones, disjoint and two overlap contributions give
+\[
+ \sum_{k\ge2}P_k x^k
+ =\frac{x^2}{1-x}+
+ \frac{(x^3+x^6)/(1-2x)+x^6+x^5}{(1-x^2)(1-x^4)}.
+\]
+Subtracting $\sum_{k\ge2}(2x)^k$ from five times this series gives $(x^2+2x^3-x^4+3x^5)/(1-x^4)$. Hence $5P_k=2^k+c_{k\bmod4}$. Each member has at least two ones, so neither the blank nor the first flip supplies any. This proves the lower bound.
+
+\newpage
+\sect{Selecting boards by reading from both ends}\label{sec:states}
+Define two functions $F=L,R$ on words starting in $1$. Give $10^j$ state zero. Recursively set $F(10^j v)=F_j(F(v))$ when $v$ starts in $1$. Each table entry gives the images of $0,1,2$ in that order. For example $L_0(1)=2$. Write $\bar v$ for reversal.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Map & $j=0$ & $j=1$ & $j\ge2$\\\midrule
+$L_j$ & $121$ & $100$ & $000$\\
+$R_j$ & $112$ & $200$ & $000$\\\bottomrule
+\end{tabular}
+\qquad
+$\begin{aligned}
+G(0)&=\{1\},\\G(1)&=\{2\},\\G(2)&=\{0,1\}.
+\end{aligned}$
+\end{center}
+Select all boards $X$ starting and ending in $1$, containing at least one zero, with $R(\bar X)\in G(L(X))$. Reading from either end, the first occurrence of $100$ or $1011$ is a \emph{stop}. The state then ignores every continuation, since $F_{\ge2}$ and $F_1\circ F_0$ are constant. This also holds when the last $1$ has no successor.
+
+\lead{How a target fits.}Write a nonzero target $0^a v0^b$, where the core $v$ begins and ends in $1$. Assume $v$ has a stop in both directions and put $l=L(v)$, $r=R(\bar v)$. Try boards
+\[
+    v0^b u1\quad (|u|=a),\qquad 1u0^a v\quad (|u|=b).
+\]
+Here $u$ is a freely chosen binary word. The first places the target at $-a$, the second at $b+1$. In the first board $l$ is fixed and in the second $r$ is fixed. Both boards contain a zero. For fixed $z$ starting in $1$ with $F(z)=x$, let $T_F(a,b,x)$ be the possible states of $1u0^b z$ with $|u|=a$. Splitting at the next $1$ gives
+\[
+ T_F(a,b,x)=\{F_{a+b}(x)\}\ \cup\
+ \bigcup_{0\le j<a} F_j\big(T_F(a-1-j,b,x)\big),
+\]
+using elementwise images. The following table gives the sets for $x=0,1,2$ from left to right. Adjacent digits in a set list its elements. Write $*$ for any nonnegative integer.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{\qquad}ccc@{}}
+\toprule
+$a$ & $b$ &\multicolumn{3}{c}{$T_L$} &\multicolumn{3}{c}{$T_R$}\\\midrule
+0&0&1&2&1&1&1&2\\
+0&1&1&0&0&2&0&0\\
+0&$\ge2$&0&0&0&0&0&0\\
+1&0&12&01&02&12&01&02\\
+1&1&02&01&01&02&01&01\\
+1&$\ge2$&01&01&01&01&01&01\\
+2&0&012&012&01&012&01&012\\
+2&1&01&012&012&012&012&012\\
+2&$\ge2$&012&012&012&012&012&012\\
+$\ge3$&$*$&012&012&012&012&012&012\\\bottomrule
+\end{tabular}
+\end{center}
+For $a\ge3$ set all free bits after the first three to zero and apply the $a=3$ calculation with $b$ increased by $a-3$. Comparing row $(a,b)$ on the right with $(b,a)$ on the left gives, for all $l,r$,
+\[
+ T_R(a,b,r)\cap G(l)\ne\varnothing
+ \quad\text{or}\quad r\in\bigcup_{s\in T_L(b,a,l)}G(s).
+\]
+The first alternative chooses a filler for the left placement, since reversing that board gives $1\bar u0^b\bar v$. The second chooses a filler for the right placement. Reversal permutes all fillers of a given length. For instance $010010$ has core $1001$ and $l=r=0$. The second placement $1101001$ has states $2,0$ and succeeds.
+
+\newpage
+\sect{Counting selected boards and paying for the walk}\label{sec:cost}
+\lead{Stops are frequent.}Starting in $1$, a length-$t$ word without a stop has the form $1^u(01)^v0^e$ with $u\ge1$, $v\ge0$, $e\in\{0,1\}$. Indeed after the first zero the rest must alternate. There are $t$ such words for $t\ge1$. Of the $2(t-1)$ extensions from length $t-1$, exactly $t-2$ stop for the first time at $t$, for $t\ge2$.
+
+\lead{Distribution of states.}Consider an infinite fair bit stream conditioned to start with $1$. The chance of no stop by length $t$ is $t/2^{t-1}$, so both state functions are defined almost surely. The number of zeros before the next $1$ is $0,1,\ge2$ with probabilities $1/2,1/4,1/4$, respectively. The stream from that next $1$ is an independent fresh copy. For either map the state distribution is therefore
+\[
+ \pi=\tfrac12(F_0)_*\pi+\tfrac14(F_1)_*\pi+\tfrac14(F_2)_*\pi,
+ \qquad \pi=(2,2,1)/5 .
+\]
+Here $(F_j)_*\pi$ denotes the distribution of $F_j$ applied to a state with law $\pi$. Substitution verifies the vector. The mixture contracts total variation by a factor at most $3/4$, since the third map has the same output for every input. Thus the solution is unique.
+
+For two independent streams the selection probability is $(2\cdot2+2\cdot1+1\cdot4)/25=2/5$. On a uniformly random board conditioned to start and end in $1$, each specified pair of first stopping prefixes with lengths $t,u$ and $t+u\le n$ has the same probability as on independent streams. These events are disjoint across pairs. Thus at most $2^{n-2}(2/5)=2^k/5$ selected boards have disjoint stopping prefixes. Each such pair fixes two ends and leaves the middle free.
+
+\head{A walk with an explicit error bound}
+Fix a first stopping prefix on the left of length $t$. Start from blank, write the prefix, and traverse the tree of possible right prefixes up to length $n-t$ in depth-first order. Read the right end inwards, beginning in $1$ and stopping each branch at its first stop. All unassigned bits are zero. Setting a child bit on descent and clearing it on ascent costs at most two flips per edge. At each accepted stopping pair visit every assignment of the free middle in reflected Gray order and return to zero there. For $m>0$ free bits this costs $2^m$ flips. For $m=1$ we use the same edge twice. A point needs no flips. Indeed the endpoints of a reflected binary Gray list differ in one bit. The fixed left stop supplies a zero throughout.
+
+There are $\binom{n-1}2$ possible left prefixes, each costing at most $2n$ to write and clear. On the right at depth $u$ there are at most $2u$ nodes, counting live and newly stopped prefixes. The total right traversal cost is at most
+\[
+ 4\sum_{t=3}^n(t-2)\binom{n-t+1}{2}=4\binom n4 .
+\]
+
+\lead{Exceptions.}Among boards with both ends $1$, at most $n$ lack a left stop. For a first left stop at $t<n$, the remaining part has at most $n-t$ possibilities without a right stop. Add $n-2$ for $t=n$. Thus at most $2n+\binom{n-1}3$ boards with both ends $1$ lack disjoint stops. Write and clear the selected ones individually. The targets whose cores lack a stop in one direction number at most $2\sum_{t=1}^k t(k-t+1)=2\binom{k+2}3$. Write each directly with an extra zero. All these operations cost at most $2n$ per object with peak weight at most $k$. The blank target is free. Together with the option to use just $k$ cells, this proves Theorem~\ref{thm:extra}.\hfill$\square$
+
+\newpage
+\section{Verification and scope}
+\paragraph{Finite checks.} The two bounds can be checked separately on small instances. For the lower bound we generated the packing and scanned every padded board for $2\le k\le13$. No board contained two distinct packed targets. The state table was checked by enumerating the fillers for $0\le a,b\le3$ and all nine pairs of core states.
+
+For the upper bound, we enumerated all boards with both endpoints equal to one for $2\le k\le16$. We evaluated the state maps directly from the gaps between consecutive ones. For each selected board we recorded every length-$k$ window, including those extending off the board. Adding the blank word and the targets handled by the exceptional-core construction gave all $2^k$ words at every tested length.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Selected boards}&\multicolumn{2}{c}{Targets}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$k$&Disjoint stops&Other&Exceptional cores&Total covered\\
+\midrule
+8&21&25&92&256\\
+10&142&57&175&1\,024\\
+12&706&105&298&4\,096\\
+14&3\,091&177&469&16\,384\\
+16&12\,823&273&696&65\,536\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exceptional column counts every nonzero target whose core lacks a stop in at least one direction. Some of these targets already occur on selected boards. The final column counts distinct words. These checks test coverage, not optimality of a finite walk.
+
+\paragraph{Formal statements.}
+The Lean 4.26 development uses lists of Booleans and literal flips, with a support bound at every step. Theorem \texttt{Edits.theorem8} gives both finite inequalities after multiplication by five. In \texttt{Edits.limit8}, for every integer $t\ge1$ and $k\ge60t$, the optimum $m$ satisfies
+\[
+ 2^k\le5m\le(1+1/t)2^k.
+\]
+The alternative line model is linked by \texttt{Transfer.equivalent}. The supplement retains the original theorem numbering. The Lean upper argument uses its own cost accounting. The value of the analogous leading constant with two extra cells is a separate problem.
+\paragraph{Disclosure.} This article develops the binary case of an earlier unpublished manuscript by the author. AI systems contributed substantially to discovery, proof development, formalization, testing and writing. The accompanying checks are internal. The preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{chee} Y. M. Chee, T. Etzion, H. Ta and V. K. Vu. \href{https://arxiv.org/abs/2404.13674}{On de Bruijn covering sequences and arrays}, 2024.
+\bibitem{blackburn} S. R. Blackburn, N. Nasr Esfahani, D. L. Kreher and D. R. Stinson. \href{https://doi.org/10.1109/TIT.2023.3304712}{Constructions and bounds for codes with restricted overlaps}. \emph{IEEE Trans. Inform. Theory} 70 (2024), 2479--2490.
+\end{thebibliography}
+\end{document}

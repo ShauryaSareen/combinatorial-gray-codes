@@ -1,0 +1,14 @@
+Replayed Opus02.two_widest
+Replayed Dispatch.protectedBase
+Replayed BandFault.robustCore
+Replayed BandFault.uniquePair
+Replayed BandSwitch.optimalChoices
+Replayed BandSwitch.universal_of_tags
+Replayed BandSwitch.universal_dyadic
+Replayed BandProfile.profile
+Replayed OddOrbit.distance
+Replayed BandFlow.hitCap
+Replayed Ladder.allBands
+Replayed BandFault.parityNecessary
+Excluded 19 compiler-generated unsafe recursion helpers.
+Lean kernel replay passed. 4625 declarations above Std, including 3856 theorem declarations (including auxiliaries).

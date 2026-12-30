@@ -1,0 +1,34 @@
+Title
+Covering binary words by single-site edits with one extra cell
+
+Resource type
+Publication / Preprint
+
+Author
+Sareen, Shaurya
+Independent researcher, New Delhi, India
+https://orcid.org/0009-0007-6564-8050
+
+Version
+1.0.0
+
+Manuscript date
+2026-12-30
+
+Language
+English
+
+Description
+Starting from a blank binary board with k+1 writable cells and permanent zero padding, we ask how many single-bit changes are needed to see every length-k word in a contiguous window. We prove that the minimum is 2^k/5 + O(k^4), even with at most k ones at any time. With k cells the exact cost is 1 + 2^(k−2) for k ≥ 2. The proof combines a packing bound with two finite-state tests and Gray traversals of the selected subcubes.
+
+Keywords
+Gray codes, covering sequences, hypercube walks, finite automata, combinatorics on words
+
+Subject
+Mathematics / Combinatorics (math.CO)
+
+Notes
+Unrefereed preprint. Includes LaTeX source, Lean 4.26.0 sources, verification scripts and archived logs. The manuscript describes AI assistance and the scope of formal verification.
+
+License
+CC BY 4.0 for the manuscript, documentation and data. MIT for code.

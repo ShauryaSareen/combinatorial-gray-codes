@@ -1,0 +1,166 @@
+@Opus02.two_widest : ∀ {n : Nat} (hn : 0 < n), 5 ≤ n → n % 2 = 1 → DD.BandCycle hn 1 ∧ DD.BandCycle hn 2
+def DD.BandCycle : {n : Nat} → 0 < n → Nat → Prop :=
+fun {n} hn r => ∃ l, 3 ≤ l.length ∧ DD.Spans hn r l ∧ ∃ a b, DD.Route (DD.OrbAdj hn) a l b ∧ DD.OrbAdj hn b a
+def DD.Spans : {n : Nat} → 0 < n → Nat → List (DD.Word n) → Prop :=
+fun {n} hn r l =>
+  (List.map (DD.rep hn) l).Nodup ∧
+    (∀ (a : DD.Word n), a ∈ l → DD.band r a) ∧ ∀ (a : DD.Word n), DD.band r a → DD.rep hn a ∈ List.map (DD.rep hn) l
+def DD.band : {n : Nat} → Nat → DD.Word n → Prop :=
+fun {n} r a => r ≤ DD.weight a ∧ DD.weight a ≤ n - r
+def DD.weight : {n : Nat} → DD.Word n → Nat :=
+fun {n} a => (List.filter a (List.finRange n)).length
+def DD.OrbAdj : {n : Nat} → 0 < n → DD.Word n → DD.Word n → Prop :=
+fun {n} hn a b => ∃ i j, DD.Edge (DD.stream hn (DD.rot hn a i)) (DD.stream hn (DD.rot hn b j)) n
+def DD.rep : {n : Nat} → 0 < n → DD.Word n → DD.W :=
+fun {n} hn a => DD.R (DD.stream hn a) (Classical.choose ⋯)
+def DD.rot : {n : Nat} → 0 < n → DD.Word n → Nat → DD.Word n :=
+fun {n} hn a i j => a ⟨(i + ↑j) % n, ⋯⟩
+def DD.Edge : DD.W → DD.W → Nat → Prop :=
+fun x y n => ∃ k, k < n ∧ x k ≠ y k ∧ ∀ (i : Nat), i < n → i ≠ k → x i = y i
+inductive DD.Route : {V : Type} → (V → V → Prop) → V → List V → V → Prop
+number of parameters: 2
+constructors:
+DD.Route.one : ∀ {V : Type} {E : V → V → Prop} (x : V), DD.Route E x [x] x
+DD.Route.join : ∀ {V : Type} {E : V → V → Prop} {x y z t : V} {l m : List V},
+  DD.Route E x l y → E y z → DD.Route E z m t → DD.Route E x (l ++ m) t
+@DD.rep_rel : ∀ {n : Nat} {hn : 0 < n} {a b : DD.Word n}, DD.rep hn a = DD.rep hn b → ∃ k, k < n ∧ DD.rot hn a k = b
+@DD.rep_rot : ∀ {n : Nat} {hn : 0 < n} {a : DD.Word n} (k : Nat), DD.rep hn (DD.rot hn a k) = DD.rep hn a
+@BandFault.uniquePair : ∀ {n m : Nat} {hn : 0 < n} {x : DD.Word n} {a b c d : Fin n},
+  2 ≤ m →
+    n = 2 * m + 1 →
+      BandFlow.Free hn x →
+        BandFault.Inward m x a →
+          BandFault.Inward m x b →
+            BandFault.Inward m x c →
+              BandFault.Inward m x d →
+                a ≠ b →
+                  c ≠ d →
+                    DD.rep hn (BandFlow.changeBit x a) = DD.rep hn (BandFlow.changeBit x b) →
+                      DD.rep hn (BandFlow.changeBit x c) = DD.rep hn (BandFlow.changeBit x d) →
+                        DD.rep hn (BandFlow.changeBit x a) = DD.rep hn (BandFlow.changeBit x c)
+def BandFault.Inward : {n : Nat} → Nat → DD.Word n → Fin n → Prop :=
+fun {n} m x a => DD.weight x = m ∧ x a = false ∨ DD.weight x = m + 1 ∧ x a = true
+@BandFault.robustCore : ∀ {n m r : Nat} {F : List (DD.Word n)} (hn : 0 < n),
+  2 ≤ m →
+    n = 2 * m + 1 →
+      r ≤ m →
+        2 * F.length < m →
+          (∃ x y, BandFault.Core hn r F x ∧ BandFault.Core hn r F y ∧ OddOrbit.Step hn x y) ∧
+            ∀ (x y : DD.Word n),
+              BandFault.Core hn r F x → BandFault.Core hn r F y → BandFault.Reach hn (BandFault.Core hn r F) x y
+def BandFault.Core : {n : Nat} → 0 < n → Nat → List (DD.Word n) → DD.Word n → Prop :=
+fun {n} hn r F x => DD.band r x ∧ BandFault.Safe hn F x ∧ BandFlow.Free hn x
+def BandFault.Safe : {n : Nat} → 0 < n → List (DD.Word n) → DD.Word n → Prop :=
+fun {n} hn F x => ∀ (y : DD.Word n), y ∈ F → DD.rep hn x ≠ DD.rep hn y
+def BandFlow.Free : {n : Nat} → 0 < n → DD.Word n → Prop :=
+fun {n} hn x => ∀ (d : Nat), d < n → DD.rot hn x d = x → d = 0
+inductive BandFault.Reach : {n : Nat} → 0 < n → (DD.Word n → Prop) → DD.Word n → DD.Word n → Prop
+number of parameters: 4
+constructors:
+BandFault.Reach.refl : ∀ {n : Nat} {hn : 0 < n} {V : DD.Word n → Prop} {a : DD.Word n}, V a → BandFault.Reach hn V a a
+BandFault.Reach.follow : ∀ {n : Nat} {hn : 0 < n} {V : DD.Word n → Prop} {a u v : DD.Word n},
+  BandFault.Reach hn V a u → V v → OddOrbit.Step hn u v → BandFault.Reach hn V a v
+def OddOrbit.Step : {n : Nat} → 0 < n → DD.Word n → DD.Word n → Prop :=
+fun {n} hn x y => DD.Edge (DD.stream hn x) (DD.stream hn y) n
+@BandSwitch.optimalChoices : ∀ {n : Nat},
+  17 ≤ n →
+    n % 2 = 1 →
+      (BandSwitch.choices n).length = n.log2 + 1 ∧
+        2 ^ n.log2 < n ∧
+          n ≤ 2 ^ (n.log2 + 1) ∧
+            (∀ (d : Nat), d ∈ BandSwitch.choices n → 0 < d ∧ d < n ∧ d.Coprime n) ∧
+              BandSwitch.Distinct n (BandSwitch.choices n) ∧
+                ∀ (t : Nat), t < n → BandSwitch.Picks (BandSwitch.choices n) t
+def BandSwitch.choices : Nat → List Nat :=
+fun n =>
+  have k := n.log2;
+  (if n = 2 ^ k + 1 then 7 else 2 ^ k) :: BandSwitch.low k
+def BandSwitch.Distinct : Nat → List Nat → Prop :=
+fun n ds => List.Pairwise (fun a b => a ≠ b ∧ a + b ≠ n) ds
+def BandSwitch.Picks : List Nat → Nat → Prop :=
+fun x x_1 =>
+  List.brecOn (motive := fun x => Nat → Prop) x
+    (fun x f x_2 =>
+      (match (motive := (x : List Nat) → Nat → List.below (motive := fun x => Nat → Prop) x → Prop) x, x_2 with
+        | [], t => fun x => t = 0
+        | d :: ds, t => fun x => x.1 t ∨ ∃ u, x.1 u ∧ t = d + u)
+        f)
+    x_1
+@BandSwitch.universal_of_tags : ∀ {n : Nat} {hn : 0 < n} {x : DD.Word n} {D : List Nat} {L : List (DD.Word n)},
+  BandSwitch.Tagged hn x x (L ++ [x]) D → (∀ (t : Nat), t < n → BandSwitch.Picks D t) → BandSwitch.Universal hn x L
+@BandSwitch.universal_dyadic : ∀ {n : Nat} {hn : 0 < n} {x : DD.Word n} {D : List Nat} {L : List (DD.Word n)},
+  17 ≤ n →
+    n % 2 = 1 →
+      BandSwitch.Tagged hn x x (L ++ [x]) D → (∃ E, (BandSwitch.choices n ++ E).Perm D) → BandSwitch.Universal hn x L
+def BandSwitch.Options : {n : Nat} → 0 < n → DD.Word n → DD.Word n → Nat → Prop :=
+fun {n} hn x y d => ∃ b, OddOrbit.Step hn x (DD.rot hn y b) ∧ OddOrbit.Step hn x (DD.rot hn y (b + d))
+inductive BandSwitch.Tagged : {n : Nat} → 0 < n → DD.Word n → DD.Word n → List (DD.Word n) → List Nat → Prop
+number of parameters: 2
+constructors:
+BandSwitch.Tagged.stop : ∀ {n : Nat} {hn : 0 < n} (x : DD.Word n), BandSwitch.Tagged hn x x [] []
+BandSwitch.Tagged.next : ∀ {n : Nat} {hn : 0 < n} {x y z : DD.Word n} {L : List (DD.Word n)} {D : List Nat} {d : Nat},
+  BandSwitch.Options hn x y d → BandSwitch.Tagged hn y z L D → BandSwitch.Tagged hn x z (y :: L) (d :: D)
+def BandSwitch.Universal : {n : Nat} → 0 < n → DD.Word n → List (DD.Word n) → Prop :=
+fun {n} hn x L => ∀ (s r : Nat), BandSwitch.Lifted hn (DD.rot hn x s) (DD.rot hn (DD.rot hn x s) r) (L ++ [x])
+def BandSwitch.Lifted : {n : Nat} → 0 < n → DD.Word n → DD.Word n → List (DD.Word n) → Prop :=
+fun {n} hn a b L =>
+  ∃ M,
+    List.map (DD.rep hn) M = List.map (DD.rep hn) L ∧
+      DD.Walk (fun x y => DD.hamming hn x y = 1) (a :: M) ∧ (a :: M).getLast? = some b
+@BandProfile.profile : ∀ {n : Nat} {hn : 0 < n} {a b : DD.Word n} {L : List (DD.Word n)},
+  DD.Route (DD.OrbAdj hn) a L b →
+    DD.OrbAdj hn b a →
+      (∀ (x : DD.Word n), x ∈ L → 0 < DD.weight x) →
+        ∃ A,
+          BandProfile.Legal hn A ∧
+            List.map Prod.fst A = L ∧
+              (List.map Prod.snd A).Perm L ∧
+                (∀ (i : Nat), BandProfile.C A i + BandProfile.C A (i + 1) = 2 * BandProfile.V L (i + 1)) ∧
+                  ∀ (i : Nat), BandProfile.C A i = BandProfile.recurrence L i
+def BandProfile.Legal : {n : Nat} → 0 < n → BandProfile.Arcs n → Prop :=
+fun {n} hn A => ∀ (e : DD.Word n × DD.Word n), e ∈ A → DD.OrbAdj hn e.fst e.snd
+def BandProfile.V : {n : Nat} → List (DD.Word n) → Nat → Nat :=
+fun {n} L i => (List.filter (fun x => DD.weight x == i) L).length
+def BandProfile.C : {n : Nat} → BandProfile.Arcs n → Nat → Nat :=
+fun {n} A i => (List.filter (fun e => min (DD.weight e.fst) (DD.weight e.snd) == i) A).length
+def BandProfile.recurrence : {n : Nat} → List (DD.Word n) → Nat → Nat :=
+fun {n} L x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | i.succ => fun x => 2 * BandProfile.V L (i + 1) - x.1)
+      f
+@OddOrbit.distance : ∀ {n : Nat} {hn : 0 < n} {x y : DD.Word n},
+  n % 2 = 1 → ¬BandFlow.Free hn x → ¬BandFlow.Free hn y → x ≠ y → 3 ≤ OddOrbit.gap x y
+@OddOrbit.unique_neighbor : ∀ {n : Nat} {hn : 0 < n} {x y z : DD.Word n},
+  n % 2 = 1 →
+    ¬BandFlow.Free hn x → ¬BandFlow.Free hn y → DD.OrbAdj hn z x → DD.OrbAdj hn z y → DD.rep hn x = DD.rep hn y
+@OddOrbit.flip_classes : ∀ {n : Nat} {hn : 0 < n} {x : DD.Word n},
+  n % 2 = 1 →
+    ¬BandFlow.Free hn x →
+      ∀ (i j : Fin n),
+        DD.rep hn (BandFlow.changeBit x i) = DD.rep hn (BandFlow.changeBit x j) ↔
+          ∃ d, d < n ∧ DD.rot hn x d = x ∧ BandFlow.shift hn d j = i
+@BandFlow.hitCap : ∀ {n : Nat} {hn : 0 < n} {x y : DD.Word n}, BandFlow.Free hn x → (BandFlow.hits hn x y).length ≤ 2
+@BandFlow.radial : ∀ {n r : Nat}, 7 ≤ n → n % 2 = 1 → 1 ≤ r → 2 * r < n → ∃ D w, BandFlow.Radial n r D w
+@Ladder.allBands : ∀ {n : Nat} (hn : 0 < n),
+  n % 2 = 1 → ∀ (r : Nat), ∃ A B F, DD.Spans hn r (A ++ B) ∧ Ladder.Matches A B (DD.OrbAdj hn) F
+@Universal.if_splice : ∀ {n r : Nat} {hn : 0 < n},
+  5 ≤ n → n % 2 = 1 → 1 ≤ r → 2 * r < n → Universal.SpliceRepair hn r → DD.BandCycle hn r
+'Opus02.two_widest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandFault.uniquePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandFault.robustCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandSwitch.optimalChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandSwitch.universal_of_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandSwitch.universal_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandProfile.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddOrbit.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddOrbit.unique_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddOrbit.flip_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandFlow.hitCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandFlow.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.allBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Universal.if_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BandFault.parityNecessary : ∀ {n : Nat} {hn : 0 < n} {a b : DD.Word n} {L : List (DD.Word n)},
+  DD.Route (DD.OrbAdj hn) a L b → DD.OrbAdj hn b a → BandFault.rankCount L 0 = BandFault.rankCount L 1
+'BandFault.parityNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]

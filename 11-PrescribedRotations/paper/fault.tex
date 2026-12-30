@@ -1,0 +1,49 @@
+\section{Two flips with full-orbit deletions}\label{ears}
+A modification of the preceding construction handles deleted full orbits even in the middle band. We use the same modification at every width.
+
+\begin{thm}\label{resilience}
+Let $n=2m+1\ge27$. In any band delete $k$ full orbits and any set of short orbits. Suppose each surviving short orbit has at least two surviving neighbours, $2(k+3)<m$, and, writing $D=\varphi(n)/2$, either
+\[
+ (n-1)(2n/3)^k<2^D
+ \quad\text{or}\quad
+ (D-k)^3>6n^2\log(n-1).
+\]
+The remaining vertices admit a cyclic ordering with all closing rotations and at most two flips per step. No parity condition on the deletions is needed.
+\end{thm}
+
+\begin{proof}
+Use one unit $d$ from each pair up to sign. In addition to $M_d=[X_d]$ and $U_d=[X_d\cup\{md\}]$ define
+\[
+ V_d=[X_d\cup\{(m+1)d\}],\qquad
+ T_d=[(X_d\setminus\{0\})\cup\{(m+1)d\}].
+\]
+These are four different full orbits. All have weight $m$ or $m+1$, and within either weight one set is a single interval in $d$-coordinates while the other has two runs. For distinct directions the middle intervals have distance at least six under any translation. Otherwise the argument of Lemma~\ref{paths} gives two centred ratios of magnitude at most five, with product one modulo $n$. Since $n\ge27$, their product is one over the integers, contradicting distinctness up to sign. All four sets are within two flips of their centre, so different families are disjoint. Retain every family untouched by the faults. At least $D-k$ remain.
+
+Temporarily remove the interiors $M_d,V_d$ of all retained paths
+\[
+                        U_d,\ M_d,\ V_d,\ T_d
+\]
+from the surviving full graph. We claim that the resulting graph of orbits is 2-connected. Allow one further full-orbit deletion. First delete the $k$ faults and this additional orbit from the raw graph on the two middle ranks, ignoring any faults outside those ranks, using Theorem~\ref{robust}. Then delete the interiors one orbit at a time. In the middle-level detours of Section~\ref{detours}, all visited words lie within three flips of the current word, including when an intermediate neighbour is used. An interior from a different family is at distance at least $6-1-1=4$. Thus the forbidden choices in each detour come only from the $k+1$ ordinary deletions and the current pair. The bound $2(k+3)<m$ suffices for both detour cases. There are still middle vertices, since each middle rank has $\binom{n}{m}/n\ge\binom{n}{3}/n>2m$ orbits and at most $m$ special deletions per rank. At an outer word the $m+2$ or more moves inward lose at most one to a short word, at most $2(k+1)$ to ordinary deletions, and at most two to special deletions. Indeed the targets have a common rank and are pairwise at distance two, so at most one interior orbit on that rank can interfere. This proves connectivity even after the extra deletion. Projecting gives the claim.
+
+Restore the surviving short vertices. No interior is adjacent to one, by the distance bound $n/3$ from the centre to short words. Each restored vertex has at least two neighbours in the core. Now insert the displayed paths, retaining only their path edges at the two interior vertices. Adding a path between distinct old vertices preserves 2-connectivity, since after deleting a single vertex each remaining part of the path still meets the connected old graph. Take a Hamilton cycle of the square.
+
+At $M_d$, any cycle step using the edge to $U_d$ offers two alignments differing by $d$ up to sign. If neither step uses that edge, the two distinct cycle neighbours must be $V_d,T_d$. The step to $T_d$ also has two alignments. The displayed representative of $T_d$ differs in two places from both $X_d$ and $X_d+d$. This last comparison is in the raw cube. It need not follow the same two-edge witness in the auxiliary graph. Different $M_d$ cannot share a cycle step. Thus there is an independent binary choice of offset for each surviving direction.
+
+The second inequality in the statement suffices by the Fourier bound in Section~\ref{compression}. For the first, fix a nontrivial character $\chi$ of $\Z/n\Z$. For units $d$ the denominator below is nonzero and doubling permutes the units. Hence
+\[
+ \prod_{d\ {\rm unit}}(1+\chi(d))
+ =\prod_{d\ {\rm unit}}\frac{1-\chi(2d)}{1-\chi(d)}=1.
+\]
+Opposite units contribute conjugate factors. Choose each offset independently with probability one half as before. The absolute value of the normalized product over all $D$ directions is therefore $2^{-D}$. Omitting any one direction increases this by at most $2n/3$, since $|1+\chi(d)|/2\ge\sin(\pi/(2n))\ge3/(2n)$ by oddness and concavity of sine on $[0,\pi/6]$. At most $k$ factors were omitted. The first inequality makes the sum of the nontrivial Fourier magnitudes less than one. In either case every offset occurs.
+\end{proof}
+
+For example, at $n=27$ one full orbit can be deleted under the stated neighbour condition, since $26\cdot18<2^9$. More generally for any fixed $0<\epsilon<1/4$, all sufficiently large odd $n$ allow $k\le(1/4-\epsilon)\varphi(n)$. Indeed $\varphi(n)\le n$ gives the detour inequality eventually, and the lower bound on $\varphi(n)$ from Section~\ref{compression} gives the second Fourier inequality. In particular this applies to arbitrary such faults on the full orbits alone.
+
+\begin{prop}[Optimal change bound]\label{optimal}
+At every odd $n\ge5$, if unequal numbers of even and odd short orbits are deleted and all full orbits are retained, the minimum maximum step size is two. This holds both for cyclic orders of the quotient and for orders supporting all closing rotations.
+
+For all sufficiently large odd $n$, uniformly in the band, allow at most $\varphi(n)/10^5$ full-orbit deletions as well, with at least two surviving neighbours for every remaining short orbit. Under either cycle convention the optimum is one if the combined deletions are balanced by parity, and two otherwise.
+\end{prop}
+\begin{proof}
+Complementation pairs the original vertices with vertices of opposite parity, since the length is odd and the band is symmetric. A cyclic one-bit tour alternates parity and so requires balanced deletions. With short deletions alone, Theorem~\ref{allshifts} gives the matching upper bound of two at every length. In the second regime Theorem~\ref{resilience} supplies the same bound for all sufficiently large odd lengths. In the balanced case prescribe any ordered pair of surviving neighbours at each short orbit and apply Theorem~\ref{faults} with no additional paths. The choices are disjoint by the separation of short words. This last sufficiency step uses the cited realization theorem.
+\end{proof}
