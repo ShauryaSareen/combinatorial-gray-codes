@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks,pdfauthor={Shaurya Sareen},pdftitle={Optimal binary single-track Gray codes at lengths 15 and 18}]{hyperref}
+\definecolor{navy}{HTML}{17324C}
+\definecolor{sea}{HTML}{006A68}
+\definecolor{pale}{HTML}{EAF5F3}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy} SINGLE-TRACK GRAY CODES}
+\fancyhead[R]{\small\sffamily\color{sea} Shaurya Sareen \quad / \quad 30 December 2026}
+\fancyfoot[L]{\small\sffamily\color{navy} Unrefereed preprint}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\emergencystretch{1.5em}\renewcommand{\arraystretch}{1.14}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\pg}[2]{\clearpage{\sffamily\bfseries\color{sea}#1}\par\smallskip{\sffamily\bfseries\color{navy}\LARGE #2\par}\medskip}
+\newcommand{\st}{\operatorname{Stab}}
+\newcommand{\defi}{\mathcal D}
+\raggedbottom\linespread{1.09}
+\begin{document}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+{\sffamily\bfseries\color{navy}\fontsize{24}{28}\selectfont
+Optimal binary single-track Gray codes\\at lengths 15 and 18\par}
+\medskip
+{\large Shaurya Sareen}\par
+{\color{sea}\sffamily Independent researcher, New Delhi, India \quad / \quad ORCID 0009-0007-6564-8050}
+\bigskip
+
+\textbf{Abstract.} A single circular track can display a cyclic Gray code when several heads read it simultaneously. We determine the maximum number of rows for 15 and 18 heads with arbitrary offsets, obtaining $32\,760$ and $262\,080$, respectively. The key obstruction at 18 concerns a cycle missing just 28 words. We project its transition times to 324 positions, retaining the head labels lost under projection. This gives an alternative to a full-period character calculation. The same method, combined with a count of ternary residue classes, gives upper bounds at 54 and 162 heads.
+
+\hd{1. Model}
+For a positive period $P$ put $\Z_P=\Z/P\Z$. A binary track $f$ on $\Z_P$ and forward offsets $h_1,\ldots,h_n$ display the rows
+\[
+ X_t=(f(t+h_1),\ldots,f(t+h_n)),\qquad t\in\Z_P.
+\]
+All rows must be distinct. Consecutive rows, including the last and first, differ in exactly one coordinate. Write $M(n)$ for the maximum $P$. Let $E=\{t:f(t)\ne f(t+1)\}$, $K=\{s:E+s=E\}$. Write $C(n)$ for the maximum if the images of the offsets in $\Z_P/K$ form one coset of a subgroup.
+
+\medskip
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}
+\hspace{6pt}\textbf{Theorem 1.} The exact maxima are
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Heads & One reduced coset $C(n)$ & Unrestricted $M(n)$ & $2^n-M(n)$\\\midrule
+15 & $32\,730$ & $32\,760$ & 8\\
+18 & $262\,044$ & $262\,080$ & 64\\\bottomrule
+\end{tabular}
+\end{center}\vspace{1pt}}}
+
+\hd{First reduction}
+Use delayed heads $a_j=-h_j$ and $A=\{a_j\}$. Every time $t$ has a unique expression $t=a_j+e$ with $e\in E$. We call $j$ active then. Since $E$ is nonempty, repeated heads are impossible. Thus $P=n|E|$. A binary circle has an even number of changes, so
+\[
+ 2n\mid P,\qquad P\le 2^n.
+\]
+The largest allowable multiple of 30 at length 15 is $32\,760$. At length 18 the two largest multiples of 36 are $262\,116$ and $262\,080$. Sections 2--3 give the restricted upper bounds and the four required lower bounds. Sections 4--7 exclude $262\,116$ without any spacing hypothesis. Section 8 gives a separate theorem for larger lengths.
+
+\hd{The gap at 18}
+The extra 36 rows come from using two cosets of size nine. The restricted construction must advance by an odd number of time steps to implement its signed rotation. The larger cycle retains a rotation of order nine, whose even time increment is compatible with parity.
+
+\pg{02 \quad / \quad RESTRICTED MAXIMA}{What one coset forces}
+A nonzero period of $f$ would repeat a row. For $s\in K$, the bit $f(t+s)\oplus f(t)$ is independent of $t$, since its first difference is zero. These bits define an injective homomorphism $K\to\Z_2$. Thus $K$ is trivial or consists of zero and the half-turn, which complements $f$. Two heads equal modulo $K$ would activate together, so the reduced set has size $n$.
+
+\hd{The induced action}
+Suppose the reduced set is one coset. Set $r=P/(n|K|)$. Adding $r$ advances through the coset cyclically, so $X_{t+r}=T X_t$ with $T$ an $n$-cycle of coordinates and fixed bit complements. For trivial $K$ there are no complements. Otherwise $T^n$ complements every bit, since the $n$ shifts add to $P/2$. The number of complemented positions is then odd. Reversing the bit convention successively around the cycle moves every sign to the wrap, where their sum modulo two remains.
+
+Every displayed row has orbit length $n|K|$ under $T$, by distinctness of times. Conversely, in a list of $2nr$ distinct rows satisfying this signed development with odd sign sum, each column is a translate of the first up to a complement. The shift $nr$ realizes the complement. Hence the columns are literal translates, with offsets forming one coset modulo the half-period. This is the complemented cycling register case.
+
+\hd{Fifteen heads}
+Use $T$ when $K$ is trivial and $T^2$ otherwise. In the latter case stepping twice still cycles through all 15 coordinates and the total sign is even. A change of bit conventions therefore gives an ordinary rotation. Every visited word has orbit length 15. Shorter orbits consist of words of period dividing 3 or 5. Exactly $2^3+2^5-2=38$ words are excluded, giving $P\le32\,730$.
+
+\hd{Eighteen heads}
+For trivial $K$, the time half-turn swaps nine coordinate pairs. Its $2^9$ fixed words are absent. For $|K|=2$, $T^{12}$ acts on six triples. Each triple has even sign sum because $(T^{12})^3=1$. Thus $T^{12}$ fixes $2^6$ words, each forbidden. We obtain
+\[
+ r=P/36\le (2^{18}-64)/36=7\,280.
+\]
+But $T$ reverses Hamming-weight parity, and each step in time reverses it too. Hence $r$ is odd, so $r\le7\,279$ and $P\le262\,044$.
+
+\hd{Why reduction matters}
+The stabilizer of $E$ and the stabilizer of the head set are different objects. At 18, a raw coset of size 18 contains the half-turn as a difference. It is impossible when $|K|=2$ and loses at least 512 words otherwise. The value $262\,044$ belongs to the reduced condition. An arithmetic progression of heads also forces that condition. Translating the tiling identity by its step $u$ and cancelling gives $nu\in K$, while distinctness modulo $K$ forces the order of $u$ there to be exactly $n$.
+
+\pg{03 \quad / \quad ATTAINMENT}{Five finite certificates}
+Each certificate stores a line of forward offsets followed by a line of $P$ binary digits in time order. In the table, $s$ is the size of the translation stabilizer of the raw offset set and $\bar s$ is its counterpart after reduction modulo $K$. A reduced set of size $n$ is one coset exactly when $\bar s=n$, since it is a union of stabilizer cosets.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+File in \texttt{data/} & $P$ & Flips per head & $|K|$ & $s$ & $\bar s$ & Closing head\\\midrule
+\texttt{track15.txt}&32\,730&2\,182&1&15&15&2\\
+\texttt{optimal15.txt}&32\,760&2\,184&1&5&5&11\\
+\texttt{track18.txt}&262\,044&14\,558&2&1&18&14\\
+\texttt{second18.txt}&262\,044&14\,558&2&9&18&9\\
+\texttt{optimal18.txt}&262\,080&14\,560&1&9&9&1\\\bottomrule
+\end{tabular}
+\end{center}
+Head indices in this table start at zero. The second restricted example at 18 provides an independent data check on the effect of reduction. Either example suffices.
+
+\hd{Verification}
+For each offset rotate the track forward by that offset, so the digit at time $t$ reads $f(t+h_j)$. XOR the column with its one-step rotation. The resulting masks are pairwise disjoint and their union covers all $P$ positions. To check injectivity, accumulate the $j$th column into bit $j$ of each row integer, starting at bit zero. The set of row integers has size $P$ in every file. The program also checks every consecutive XOR directly, recovers each offset by string matching and finds the least positive period of the change mask. These finite calculations prove all required lower bounds.
+
+\hd{The unrestricted layouts}
+At 15 the heads are three translates of $\langle6552\rangle$ by $0,728,1456$. At 18 put $U=\langle P/9\rangle$. The stored forward offsets form
+\[
+ U\ \cup\ (U-P/4),\qquad P=262\,080.
+\]
+Translating the entire set by $P/4$ gives $U\cup(U+P/4)$ and changes the time origin. For instance $65\,520$ belongs only to the positive version. The shift $P/3$ cycles six triples of coordinates. Its 64 fixed words are precisely the omissions. At 15 the analogous action of $P/5$ fixes the eight omitted words.
+
+\hd{Compact reconstruction}
+For $n=15,18$ respectively take $(m,B,d,\ell)=(45,728,9,3)$ or $(36,7280,4,2)$. The file \texttt{moves}$n$\texttt{.dat} starts with a circle $V_0$ of $m$ bits. Each next line flips the indicated cells to produce $V_{t+1}$ from $V_t$. Set $f(t+Bk)=V_t(k)$ for $0\le t<B$. The check gives $V_B(k)=V_0(k+1)$. The heads divided by $B$ occupy all cells in $\ell$ consecutive residues modulo $d$, cyclically. Each move flips one cell in each residue of a single class modulo $\ell$ among those $d$ residues. Thus each translated window sees one flip, including across the final twist. Injectivity is checked separately as above.
+
+\pg{04 \quad / \quad TOOLS}{Tiling, parity and labels}
+\hd{Lemma 2. Dilation}
+For every positive $u$ coprime to $n$, the sums $ua_j+e$ still represent each time once. To prove this for a prime $p\nmid n$, write $Tg(t)=\sum_jg(t-a_j)$ and $b=1_E$. Then $Tb=1$. The summands commute, so
+\[
+ \sum_j b(t-pa_j)\equiv (T^p b)(t)=n^{p-1}\equiv1\pmod p.
+\]
+The new counts are positive integers summing to $P$. All equal one. Iterate over prime factors of $u$. This argument applies to the transition identity only. It needs no inverse modulo $P$ and implies no injectivity of rows for the dilated heads. The coprimality condition matters. For example the even residues in $\Z_{2n}$ tile with $\{0,1\}$, but dilation of those heads by a nonunit modulo $n$ causes collisions.
+
+\hd{Collision rule}
+Henceforth $n=2\cdot3^a$ with $a\ge1$. Every $1+6k$ for $k\ge0$ is admissible. Suppose different heads act at times $t,t'$ and their delayed offsets differ by $d=a_{j'}-a_j$. Then
+\[
+ \gcd(6d,P)\nmid t'-t. \tag{1}
+\]
+Indeed, a solution of $6kd\equiv t-t'\pmod P$ would identify the two dilated sums. If $3^b$ exactly divides $P$, the active offset modulo $3^{b-j}$ is therefore unchanged under a shift of order $3^j$ for $1\le j\le b$. Otherwise the gcd in (1) would divide $P/3^j$. Similarly, for a prime $q>3$ dividing $P$ exactly once, the active offset modulo $q$ is unchanged under shifts of order $q$.
+
+\hd{Lemma 3. Parity cost}
+Color the heads with $k$ nonempty colors. If the active color is unchanged under a shift of odd order $r$, then
+\[
+ 2^n-P\ \ge\ F_n(k,r):=2^k(2^{n-k}\bmod r). \tag{2}
+\]
+For each color take the XOR of its row bits. Its first difference is the indicator of that active color, so shifting adds a constant bit. The bit is zero by oddness. Each of the $2^k$ parity patterns has capacity $2^{n-k}$ and is visited in multiples of $r$. Summing the remainders proves (2). Colors can be merged, so forbidding $k$ forbids any finer coloring.
+
+\hd{Keeping the labels}
+Let $P=mq$, $m=4\cdot3^b$, $q>3$ prime. Use coordinates $(w,z)$ modulo $(m,q)$. Dilation by $d\equiv1\pmod m$, $d\equiv0\pmod q$ is admissible. Thus the projected heads $C\subset\Z_m$ are distinct and tile with every slice $E_u$ of changes having label $u$ modulo $q$. Each slice has $m/n$ points. They cannot all coincide, since then $m$ would be a change period of odd order $q$.
+
+Let $C_v$ retain just the heads of label $v$. At fixed $w$ the active label is independent of $z$ by (1). Consequently
+\[
+ 1_{C_v}*1_{E_u}\quad\text{is independent of }u\text{ for each }v. \tag{3}
+\]
+Indeed, at $w$ the convolution counts representations with label $v$ at time $(w,v+u)$, and equals the indicator that $v$ is active there.
+
+\pg{05 \quad / \quad EXCLUDING 262\,116}{The structure of a 324-position slice}
+\hd{A test on the projected slices}
+Write $w=(x,y)$ modulo $(4,3^b)$ and $g=3^{b-1}$. A triple consists of $y,y+g,y+2g$ at fixed $x$. For $T\subseteq\Z_m$, $\lambda\in\{\ii,-1,1\}$, and a primitive $3^b$-th root $\zeta$, set
+\[
+ c_\lambda(T;y)=\sum_{(x,y)\in T}\lambda^x,\qquad
+ L_\lambda(T)=\sum_y c_\lambda(T;y)\zeta^y .
+\]
+An evaluation is zero exactly when the vector is constant on each triple of $y$ values. This applies to differences too. Indeed $1+X^g+X^{2g}$ is irreducible over $\mathbb Q(\ii)$. After $X\mapsto X+1$ its reduction modulo 3 is $X^{2g}$ and the constant term is 3. Eisenstein applies since $X^2+1$ has no root modulo 3, so 3 is prime in the Euclidean ring $\Z[\ii]$. A polynomial of degree below $3g$ divisible by this factor has the stated repeated coefficients.
+
+Evaluation turns convolution into multiplication. If $L_\lambda(E_u)$ varies with $u$, (3) forces $L_\lambda(C_v)=0$ for every label. If even one slice has nonzero evaluation, $L_\lambda(C)=0$ by the projected tiling, since the constant function evaluates to zero.
+
+\hd{Specialize to 18}
+Assume $P=262\,116=324\cdot809$. Trial division through 28 proves 809 prime. Here $m=324$, $g=27$, and the deficit is 28. The costs
+\[
+ F_{18}(3,809)=3\,264,\quad F_{18}(3,9)=64,\quad F_{18}(5,3)=64
+\]
+forbid the corresponding color counts. Write $H=162$ for the projected half-turn and $S=108$ for a generator of the projected order-three subgroup. Both shifts have label zero in the full group when lifted with unchanged label.
+
+\hd{Two changes per residue modulo 9}
+By (1) at order nine and (2) the heads occupy at most two residues modulo 9. In any slice let $N(w)$ count changes in residue $w$ modulo 9. Then $\sum_{a\in C} N(w-a)=36$. Subtract 2 from each count. With one head residue the deviation is zero. With two, any nonzero deviation must alternate sign under translation by their difference, impossible on an odd cycle.
+
+The two changes in such a residue have different $x$. Indeed the projected tiling itself satisfies (1) with period 324. At the nine times $t+36j$ the active heads agree modulo 9, so their changes lie in the same residue. Start at a time using the chosen residue. Each contributing head samples all nine positions of one $x$ in that residue. If the two changes shared $x$, every contributing head would contribute twice, contradicting nine hits.
+
+\hd{How the cases fit together}
+The evaluation at $\ii$ records the differences between opposite positions in $\Z_4$. If this value varies between slices, it constrains each head label separately. If it is constant, the two-change property confines variation to whole opposite pairs. The evaluations at $-1$ and $1$ then distinguish changes of parity from changes of position.
+
+\pg{06 \quad / \quad EXCLUDING 262\,116}{When the signed evaluation varies}
+\hd{Opposition in projection}
+If $C$ contains $a,a+H$, then the two changes in every residue modulo 9 of every slice have opposite parity. Otherwise, by the different-$x$ property they are $e,e+d$ with $9\mid d$ and $d\equiv2\pmod4$. Thus $36\mid2d$ and $9d=H$ modulo 324.
+
+Start at projected time $a+e$ in this slice and advance by $d$. At even steps the change is in the original residue by (1) for the shift 36. Whenever the change is $e$, the next change is $e+d$ using the same head. At the following step the change cannot again be $e+d$, for its head would have used $e$ at the preceding step, violating uniqueness. Thus hits alternate. At step nine the mate $a+H$ forces $e$, a contradiction. In particular, in the presence of projected opposites every $E_u$ is injective modulo 18.
+
+\hd{Case I}
+Suppose $L_{\ii}(E_u)$ varies. For every $v$, the vector $c_{\ii}(C_v;y)$ is constant on triples. Pair two heads if they have the same label and differ by $H$ in projection. Call other heads single. The two components of the signed vector are the differences of opposite indicators for $x=0,2$ and $x=1,3$. Thus every single head belongs to a full triple of singles at fixed $x$ and label.
+
+Each such triple gives a stable color under the order-three time shift. Translating a representation advances its head around the triple with the same change. Pool all paired heads into one additional color if present. The number of single triples is even since other heads occur in pairs. Four triples would leave a fifth color, and six triples are forbidden as well. Zero triples would make the full half-turn swap nine pairs of coordinates, omitting 512 fixed words. We therefore have exactly two triples and six pairs.
+
+\hd{The two triples have different labels}
+The time half-turn interchanges paired heads with their mates. It takes singles to singles by involutivity. Suppose both triples have the same label. The change then stays in the same slice. Staying in the same triple would give equal changes modulo 18, hence identical changes by opposition. That would require a mate. Thus the half-turn interchanges the two triples.
+
+Choose representatives $a,b$ of the triples in $C$. For every $e\in E_u$, start with head $a$ and change $e$. The half-turn shows that $E_u$ modulo 108 is invariant under addition of $H+a-b$, since the new head equals $b$ modulo 108. The inclusion is equality by finiteness. This image still injects modulo 18. Every nonzero subgroup of $\Z_{108}$ contains an element of order 2 or 3, killed modulo 18. Thus $H+a-b=0$ modulo 108, making the triples mates, a contradiction.
+
+\hd{Contradiction}
+The active labels at a time and its half-turn agree precisely for paired heads. Both labels are fixed under shifts of order 809. The paired heads and the two differently labelled triples therefore give three stable colors, contrary to (2).
+
+\pg{07 \quad / \quad EXCLUDING 262\,116}{When the signed evaluation is constant}
+\hd{Case II}
+Suppose $L_{\ii}(E_u)$ is constant. For any two slices the signed vector difference is constant on each triple. Each component of the sum over a triple in one slice has magnitude at most one. Indeed the triple lies in one residue modulo 9, with only two changes of distinct $x$. The difference of the sums has magnitude at most two and is divisible by three. It vanishes. Hence the signed vectors themselves coincide.
+
+For fixed $y$, equal opposite-indicator differences permit variation only by inserting or deleting a whole opposite pair. There are only two changes per residue modulo 9. Thus in each residue where two slices differ, one opposite pair is replaced by another, possibly at the same $y$. Some replacement occurs, as the slices are not all equal. It follows that $C$ has no projected opposites, since a pair in a slice and a pair in $C$ would violate uniqueness.
+
+\hd{The parity difference}
+A replacement changes the $\lambda=-1$ vector. An opposite pair contributes $+2$ or $-2$ according to parity. Relocating it changes the support or reverses the sign. In each residue modulo 9 the vector difference is supported at most twice, so cannot be nonzero and constant on a triple. Therefore $L_{-1}(E_u)$ varies. For every $v$ the head counts of even $x$ minus odd $x$ are constant on triples. There is at most one head of each parity at each $y$, even before separating labels.
+
+\hd{IIa. The unsigned evaluation varies}
+If $L_1(E_u)$ varies, the sum of the two head counts is also constant on triples for each $v$. Thus each parity count separately is constant. This groups all 18 heads into six triples modulo the half-turn, at fixed label.
+
+If the common $L_{\ii}(E_u)$ is nonzero, $c_{\ii}(C;y)$ is constant on triples. Since $C$ has no opposites, this fixes $x$ for each present parity across the triple. The six triples are genuine. If the common value is zero, the same triple-sum argument used above for one slice gives $c_{\ii}(E_u;y)=0$ everywhere. All slices are half-turn invariant. In this case a shift of order three advances each head within its triple up to a half-turn, which can be absorbed into the change. Either way there are six stable colors at order three, impossible.
+
+\hd{IIb. The unsigned evaluation is constant}
+Here all replacements stay at their original $y$, since the unsigned vector difference is supported at most twice per residue and must be constant on triples. Within each $C_v$ pair heads of opposite parity at the same $y$. The unpaired heads form parity triples modulo the half-turn by the parity difference rule. In the nonzero common signed case these lift as above. In the zero case the half-turn again preserves changes. Each such triple is again a stable color at order three. Their count is even, and four or more would yield at least five colors after pooling the pairs, as in Case I. Thus at least six pairs remain.
+
+Fix a projected time at which a paired head acts. Its label stays fixed. If its change disappears in a new slice, the replacement pair of changes at that $y$ covers both positions of the other parity. Hence the mate supplies the unique hit, since its $x$ differs by an odd number. Thus each of the six or more pairs is separately stable under shifts of order 809. Pooling any remaining heads still leaves too many colors by (2). This excludes $262\,116$ and proves Theorem 1.
+
+\pg{08 \quad / \quad LARGER LENGTHS}{Uniform bounds and multiplier hypotheses}
+\textbf{Theorem 4.} For arbitrary offsets,
+\[
+ M(54)\le2^{54}-1\,108,\qquad M(162)\le2^{162}-268\,435\,540.
+\]
+We prove both bounds uniformly over all admissible factorizations of the period.
+
+\hd{Counting occupied residues by averaging}
+Suppose $n=2\cdot3^a$ with $a\ge1$. We give the integer argument used in the formal proof. Fix an offset as origin and write $x_i$ for the translated offsets. For $m=3^k$ let $A_m$ count the $x_i$ divisible by $m$. Suppose a nonnegative integer function $F$ of period $m$ satisfies
+\[
+ \sum_i F(t+(c+6s)x_i)=R\qquad(c=1,5,\ s\ge0,\ t\in\Z).
+\]
+If $3^v$ exactly divides $R>0$, then $A_m\le 2\cdot3^v$. For $m=1$ this follows from $n\mid R$. Otherwise put $D=m/3$. If $F$ has period $D$, descend directly. In the remaining case we claim $A_D=3A_m$.
+
+Sum over both $c$ and over $0\le s<m$. For $D\nmid x_i$ each sum over $s$ is unchanged by $t\mapsto t+D$, since $\gcd(6x_i,m)\mid D$. The other terms contribute
+\[
+ m\big[2A_m F(t)+(A_D-A_m)(F(t+D)+F(t+2D))\big].
+\]
+Comparing at $t$ and $t+D$ for which $F(t)\ne F(t+D)$ gives the claim. Descend to $D$ with the function $F(t)+F(t+D)+F(t+2D)$ and total $3R$. Induction now gives $3A_m=A_D\le 2\cdot3^{v+1}$.
+
+Write $3^b\parallel P$. Take $m=3^{b-1}$ and let $F(t)$ count changes congruent to $t$ modulo $m$. The identity above follows from Lemma 2 by summing over all lifts, with $R=P/m$. Translating or negating the offsets is harmless since translations shift $t$ and the two multiplier classes are closed under negation modulo $P$. Thus each occupied residue contains at most six heads. Rule (1) gives at least $k=n/6$ stable colors at order three. Since $n-k$ is odd, (2) gives loss $2^{k+1}$. Rounding down to a multiple of $2n$ gives
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & $k$ & $2^{k+1}$ & Rounded loss & Larger multiples excluded\\\midrule
+54 & 9 & 1\,024 & 1\,108 & 10\\
+162 & 27 & 268\,435\,456 & 268\,435\,540 & 828\,504\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Consequences}
+This proves Theorem 4. At 54 heads, only one further period must be ruled out to improve the loss to $1\,216$, namely $2^{54}-1\,108=108\cdot166799986198897$. The implication works in both directions because consecutive admissible multiples are 108 apart.
+
+At the 162-head bound we have $P=4\cdot3^6q'$ with
+\[
+ q'=2004803343389441588756769317854983566057428579.
+\]
+This number is divisible by $50513$ with quotient greater than one. Its coprimality to $162$ permits dilation. The argument that preserves a prime label does not establish persistence of the full composite label. The projection would have $2916/162=18$ changes per slice. The two-change argument used at length 18 therefore does not transfer directly.
+
+\pg{09 \quad / \quad NOTES}{Relation to earlier work and verification}
+\hd{Scope of the maxima}
+Schwartz and Etzion [3] study the structure imposed by head spacing. The multiplier argument in [1] treats odd prime powers. Neither 15 nor 18 belongs to that family. The construction for lengths twice an odd prime [4] does not apply to 18 since its half is nine. Jung [2] obtains $262\,044$ for the complemented cycling register construction. Our one-coset upper bound gives that same number under the explicit reduced-offset condition in Section 1. No identification of the two construction classes is needed. The unrestricted example has 36 more rows. Its optimality requires the separate exclusion in Sections 5--7.
+
+\hd{Reproducibility}
+All five examples are supplied as data. From the source directory run
+\begin{quote}\ttfamily
+bash replay.sh
+\end{quote}
+With Python 3.10 or later, \texttt{checks/cycles.py} verifies all rows, seams and schedules. The script \texttt{checks/arithmetic.py} tests the numerical reductions, local changes at 18 and two-change signatures at 54. These finite tests supplement the proofs of the exclusions.
+
+\hd{Formal verification}
+Lean 4.26.0 verifies Theorem 1. Use \texttt{bash lean/build.sh} to replay \texttt{Regular.table}. In \texttt{Regular.Coset}, equal change sequences mean equal offsets modulo $K$. The grid has step $r$ and wraps after $n$ steps modulo $K$, up to translation and reindexing. Distinct reduced heads force order $n$. Conversely a coset of size $n$ has this form with $r=P/(n|K|)$. The integer argument in Section 8 is formalised in \texttt{Ternary} and \texttt{Descent}. The declaration \texttt{Circular.upperBounds} proves Theorem 4 at both lengths. The declaration \texttt{Circular.lastCase} verifies the equivalence at length 54 in Section 8. The formal arguments establish the numerical results independently of some of the intermediate calculations in the text.
+
+\hd{Open questions}
+Attainment in Theorem 4 remains open here. The residue estimates at 54 and 162 supply no constructions. The proofs do not classify all optimal layouts.
+
+\hd{Disclosure}
+AI systems contributed substantially to the constructions, proofs, programming, checking and writing. The checks are internal. This preprint has not undergone independent peer review.
+
+\medskip
+{\sffamily\bfseries\color{navy} References}\par
+{\small
+[1] S. Sareen. \emph{Optimal binary single-track Gray codes at odd prime powers}. Version 0.3.0, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25632578}{DOI 10.5281/zenodo.25632578}.\par
+[2] H. C. Jung. \emph{Maximum periods of single-track Gray codes from complemented cycling register orbits at lengths 18 and 30}. Zenodo, version 1.0.2, 15 December 2026. \href{https://doi.org/10.5281/zenodo.25234866}{DOI 10.5281/zenodo.25234866}.\par
+[3] M. Schwartz and T. Etzion. The structure of single-track Gray codes. \emph{IEEE Transactions on Information Theory} 45 (1999), 2383--2396.\par
+[4] M. Shi and X. Dai. \emph{A construction of optimal single-track Gray codes of length $2p$}. \href{https://arxiv.org/abs/2611.36149v2}{arXiv:2611.36149v2}, 2026.\par}
+\end{document}

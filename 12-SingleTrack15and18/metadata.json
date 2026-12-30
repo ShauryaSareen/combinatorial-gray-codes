@@ -1,0 +1,23 @@
+{
+  "title": "Optimal binary single-track Gray codes at lengths 15 and 18",
+  "resource_type": "Preprint",
+  "creators": [
+    {
+      "name": "Sareen, Shaurya",
+      "affiliation": "Independent researcher, New Delhi, India",
+      "orcid": "0009-0007-6564-8050"
+    }
+  ],
+  "description": "We determine the maximum periods of binary single-track Gray codes with arbitrary offsets at lengths 15 and 18. They are 32,760 and 262,080. A projection retaining the labels of transition times rules out period 262,116 at length 18. We give five explicit tracks, distinguish reduced coset layouts, and derive further upper bounds at lengths 54 and 162.",
+  "keywords": [
+    "Gray codes",
+    "single-track codes",
+    "cyclic tilings"
+  ],
+  "language": "English",
+  "notes": "Unrefereed preprint. AI systems contributed substantially to mathematical development, computation, checking and writing.",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "license": "CC BY 4.0 for manuscript, documentation and data. MIT for code.",
+  "repository": "https://github.com/ShauryaSareen/combinatorial-gray-codes/tree/main/12-SingleTrack15and18"
+}

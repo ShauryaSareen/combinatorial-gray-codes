@@ -1,0 +1,8 @@
+| Types | Bits passing the original triangles | Also passing at root $w$ |
+|---|---|---|
+| AAA | 000, 100, 101, 111 | 000, 100, 101, 111 |
+| AAB | 001, 100, 101, 110 | 100, 101 |
+| BBA | 001, 110 | none |
+| BBB | 000, 111 | 000, 111 |
+| BCA | 010, 011, 110 | 010, 110 |
+

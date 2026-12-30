@@ -1,0 +1,17 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Building Partition
+'SparseGraph.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseGraph.partitionDominating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseGraph.largePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Starts
+'Coverage.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coverage.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coverage.undo' depends on axioms: [propext, Quot.sound]
+Building Register
+'Coverage.everyTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Cube
+'Subcube.gray' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Lag
+'Lag.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.represent' depends on axioms: [propext, Quot.sound]
+Replay passed [Partition, Starts, Register, Cube, Lag]: 250 safe declarations, 192 theorem declarations (including generated helpers); skipped 2 unsafe/partial compiler declarations

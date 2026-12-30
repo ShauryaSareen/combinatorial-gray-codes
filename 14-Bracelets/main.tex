@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,array,longtable,graphicx}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{18344E}
+\definecolor{sea}{HTML}{006A68}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Shaurya Sareen}]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Bracelets and regular actions}\fancyhead[R]{\small\color{sea}Shaurya Sareen}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\DN}{D_n}
+\newcommand{\CN}{C_n}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{pdftitle={Two-change Gray codes for binary bracelets and regular group actions}}
+\title{\color{ink}\LARGE\bfseries Two-change Gray codes for binary bracelets and regular group actions}
+\author{Shaurya Sareen\\\small Independent researcher, New Delhi, India\\\small\href{https://orcid.org/0009-0007-6564-8050}{ORCID 0009-0007-6564-8050}}
+\date{\small 30 December 2026\quad$\cdot$\quad Unrefereed preprint}
+\begin{document}
+\maketitle\vspace{-1em}
+\begin{abstract}
+We give cyclic listings of binary bracelets and bracelets modulo complementation with at most two bit changes per step. We can also prescribe any two different endpoint classes in a linear listing, with one exception for ordinary bracelets at length three. For a regular action of an arbitrary finite group, allowing complementation, we obtain the same cyclic bound by handling an unbounded number of leaves in the orbit graph. All distances are measured between actual representatives.
+\end{abstract}
+\section{Models and main results}
+Act on the positions of length-$n$ binary words by cyclic rotations $\CN$ or by rotations and reflection $\DN$. The resulting classes are necklaces or bracelets, respectively. The \emph{folded} version additionally identifies complementary words. A two-change listing uses exactly one actual word per class. Consecutive Hamming distances must be one or two, including the last-to-first step if cyclic and the list has at least two entries. We prescribe endpoint \emph{classes}. One specified representative can always be fixed by applying a global symmetry. No conclusion about two independently specified representatives is intended.
+
+M\"utze \cite[Section 3.17, P18--P19]{survey} records the questions for bracelets and related classes. Earlier sublist methods yield three changes for bracelet representatives and two for necklaces, with specified canonical representatives in those results \cite{survey,vaj}. Our argument permits the orientation of a representative to depend on its predecessor. It does not give a one-bit listing of bracelets at every odd length.
+
+\begin{theorem}\label{ordinary}
+For every $n\ge1$ and every group of coordinate permutations, the binary orbits admit a cyclic two-change listing and a possibly different two-change listing from $0^n$ to $1^n$. For $\CN$ and $\DN$, any two distinct endpoint classes are possible except at $n=3$ with the weight-one and weight-two classes as ends.
+\end{theorem}
+\begin{theorem}\label{fold}
+Folded necklaces and folded bracelets admit cyclic two-change listings at every length. In both folded models any two distinct endpoint classes are possible for a two-change path.
+\end{theorem}
+In particular, the cyclic change bound is optimal for the ordinary transitive actions at $n\ge2$ and the two folded actions at $n\ge4$. In each case the class containing zero has only one single-flip neighbour, and there are at least three classes in the stated ranges.
+
+\section{Graph inputs and transport}
+The simple orbit graph has one vertex per class, with an edge when representatives differ by one flip. The square of a graph joins distinct vertices at distance at most two. A path in this square lifts to a two-change listing of its classes: for each step, take a witnessing walk of length at most two in the original graph, transporting each edge by a symmetry to agree with the current representative. The intermediate word is only a witness. Distinct classes ensure positive distance. This proof makes no assumption of trivial stabilizers and applies to periodic and reflection-fixed words. A square cycle starting at a singleton class closes at the initial word. The folded case needs an extra argument because the class of constants contains two words.
+
+We use the following published facts, all for finite graphs:
+\begin{enumerate}
+\item The square of a connected graph whose blocks form a chain has a Hamilton cycle for order at least three and a Hamilton path joining noncut vertices in opposite endblocks \cite[Corollary 1]{dt}. For a single 2-connected block its square is Hamiltonian and Hamilton-connected \cite[Theorems E and F]{dt}.
+\item Given four different vertices $x,y,p,q$ in a 2-connected graph, its square has a Hamilton path from $x$ to $y$ with distinct original edges at $p$ and $q$ \cite{f4}. 
+\item Given four different vertices in a 2-connected graph, the square admits a Hamilton cycle having four distinct original edges, one at each marked vertex \cite{h4}.
+\end{enumerate}
+One may use fewer marks at order at least four by adding irrelevant marks. A triangle is immediate. When an original edge incident to a parent is reserved, its replacement by a visit to the parent's deleted leaf uses one original edge and one square edge through that parent. Distinct reserves allow simultaneous insertion even when edges meet.
+
+For any ordinary coordinate action rank is weight. Every orbit lies on a strictly rising path between the two constants, obtained by filling its ones first. The blocks form a chain because visiting any block off the block-cut tree route between the constants would entail repeating a cut vertex. Neither constant is a cut vertex since deleting it leaves all vertices connected to the other constant. The graph inputs give both listings of Theorem~\ref{ordinary} with the stated constant endpoints and exact cyclic closure. The two-vertex case is immediate.
+
+\section{The pruned graphs}
+For $\CN$ and $\DN$, a cyclic interval and a disconnected set distinguish at least two classes at each rank between $2$ and $n-2$ in the ordinary graph. The constants are leaves with parents of ranks $1,n-1$. The ordinary graph left after deleting the leaves is 2-connected for $n\ge4$. In fact, deleting an interior vertex leaves another vertex on its rank joining the two extremes by ascent and descent. Vertices below and above the deletion can descend or ascend respectively. Deleting an extreme leaves the opposite extreme available.
+
+In a folded graph put $m=\lfloor n/2\rfloor$ and rank by minimum weight. The constant class is a leaf, with the weight-one class as parent. For $n\ge5$ the ranks $2,\ldots,m-1$ again have at least two vertices. For odd $n$ the top is connected: two $m$-sets differing by one exchange have a common disjoint $m$-set, namely the complement of their union. Disjoint $m$-sets are one flip apart up to complement. Exchanges connect the layer. This connectivity argument works even when a projected step collapses.
+
+For even $n\ge6$ the only top leaf for rotations is the alternating class. For $\DN$ one must also include the class of $(0011)^{n/4}$ when $4\mid n$. Indeed a top leaf requires all deletions from the occupied set and from its complement to lie in one ordinary orbit. Counting adjacent occupied pairs before and after deletion shows that each occupied position has the same number of occupied neighbours. Both colours have the same number of internal adjacencies because their sizes are equal on a circle. Hence either both colours alternate, or every run has length two. In the latter case the two kinds of deletion yield a singleton one-run next to a three-zero run, on opposite sides. Rotations distinguish those sides for $n\ge8$ and a reflection interchanges them. Complementation gives no further types since the original word is a rotated complement of itself. The two parents are distinct, having zero and $m/2-1$ adjacent occupied pairs, respectively.
+
+After deleting these leaves and the constant leaf the folded graph is 2-connected. Deleting a rank $r$ vertex with $r\le m-2$ leaves the upper part connected, since exchanges on rank $r+1$ pass through unions at rank $r+2$. A deleted top leaf never joins two distinct lower vertices. There is an alternative vertex at rank $r$ when $r>1$, joining the upper and lower pieces as before. For $r=m-1$, the odd top is connected and every even surviving top vertex has at least two lower neighbours. Deleting a top vertex leaves descent to rank one. At $n=5$ the core is a triangle.
+
+\section{Cyclic folded listings}
+Mark each leaf parent in the core. For odd $n$ also mark the orbit of $T=(01)^m0$. Reserve distinct original edges as above, and insert the leaves. This gives a square cycle for $n\ge5$. Lift from the zero word. If the resulting walk ends at the all-ones word, proceed as follows.
+
+For even $n$, one rotation followed by complementation fixes the alternating word and exchanges the constants. A conjugate fixes the actual representative encountered. Apply it to the suffix after the alternating word. For odd $n$, one rotation followed by complementation takes $T$ to a word one flip away. The reserved original edge at this class has survived. Orient the cycle so that edge is outgoing. Conjugate the transformation to the actual representative $x$ and apply it to the suffix strictly after $x$. The new outgoing distance is at most two by the triangle inequality, and the endpoint is now zero. For lengths one to four take $(0)$, $(00,10)$, $(000,100)$ and $(0000,1000,1100,1010)$, respectively.
+
+\section{Prescribed ends}
+We first give a common reduction. Suppose the leaves have distinct parents. If a requested endpoint is a leaf or its parent, remove both and call this pair active. If just the leaf is requested, begin with the leaf followed by its parent, then any remaining neighbour of the parent. If just the parent is requested, begin with the parent followed by the leaf, then any remaining neighbour of the parent. Reverse this rule at a terminal end. If both requested endpoints are in the same pair, start at one and finish at the other, using different remaining neighbours as the two ends of the intervening path. The joins use distances at most two. For each inactive pair remove only its leaf. Assume the resulting graph is 2-connected, has at least four vertices, every active parent has at least two neighbours available other than the inactive parents, and at most two inactive pairs remain. The two ends in this graph can be chosen distinct and away from all inactive parents. Use the second graph input to reserve incidences at the inactive parents, and insert the corresponding leaves. This proves the desired path statement under these hypotheses.
+
+For ordinary orbits at $n\ge7$, removal of either or both parents leaves an interval of ranks with bottom 1 or 2 and top $n-1$ or $n-2$. Each rank-two class has at least two neighbours at rank three. Otherwise adding any point to a pair would always produce the same number of occupied adjacent pairs. All $n-2$ exterior positions would then have equal numbers of neighbours in the pair. Their sum is either 2 or 4, impossible for $n-2\ge5$. The upper assertion follows by complement. The truncated graph is 2-connected. After deleting rank $r$, a side with at least two consecutive ranks is connected by exchanges through the next layer, and a side consisting solely of rank one or its complement is connected as well. A surviving vertex of the deleted rank joins the sides if both exist. If a side consists solely of rank two or its complement, each such vertex can instead attach to the surviving adjacent rank by the preceding degree bound. In that case the other side has at least two ranks for $n\ge7$. Available neighbours for an active parent are the classes of pairs or their complements. This gives the ordinary assertion for $n\ge7$.
+
+For odd folded orbits at $n\ge9$ one may similarly delete the rank-one parent. The new bottom is rank two. A deletion at rank three leaves all pairs able to attach to surviving triples, which are linked through rank four. For higher deletions the lower part has two consecutive layers and the upper part, if nonempty, is connected by exchanges or by the odd top argument. For a deletion at rank two the entire upper part is connected. The reduction applies.
+
+For even folded orbits at $n\ge10$ with just the alternating top leaf, denote its parent by $P$. It is the class of an alternating parity class of positions minus one point. If $P$ is removed, every retained top orbit still has at least two distinct remaining lower neighbours. It suffices to check a top orbit adjacent to $P$. Orient its representative as one parity class minus one point, plus a point of opposite parity. If that point has two occupied neighbours, deleting a neighbour or a nonneighbour from the original parity class gives one or two adjacent occupied pairs, respectively. If it has one occupied neighbour, these choices give zero and one adjacent pairs. The zero case is mixed in parity of position and thus differs from $P$. Furthermore $P$ has at least two lower neighbours by taking two holes of different cyclic separations.
+
+The surviving rank $m-1$ layer connects by exchanges through rank $m$. With $P$ removed these are the mixed-parity $(m-1)$-sets. They remain exchange-connected, since one may adjust the number in the first parity class in the interval $[1,m-2]$, and exchange freely within either parity class at each fixed count. A removed top leaf is never required for these exchanges. Every $(m-2)$-set extends to a mixed $(m-1)$-set. After deleting a vertex at rank $m-2$, therefore, the higher part is connected. For a deletion below $m-2$ use exchanges one rank above the deletion, avoiding $P$ by the preceding mixed-layer argument whenever its rank is needed. More explicitly, if the deletion has rank $m-3$, connect all $(m-2)$-sets by first extending them into the connected mixed layer. For a deletion at rank $m-1$ or $m$, all remaining vertices can descend to the connected lower part. The bottom remains rank one or two, with the same rank-three deletion check as above. The reduction proves the even case with one upper leaf.
+
+\section{All endpoints for even folded bracelets}
+The following decomposition also handles the case of three leaves, where prescribing two ends could exceed the two available marks.
+
+\textbf{Two-piece insertion lemma.} Partition a graph into \(A\) and \(B\). Suppose the squares of both induced graphs are Hamilton-connected. Call a consecutive pair in a path in one piece usable if its vertices have links of length at most two to distinct vertices of the other piece. If for every two endpoints in the same piece there is a spanning square path between them in that piece with a usable pair, insertion of a spanning path of the other piece solves that case. For prescribed endpoints in different pieces it suffices to have a cross-link avoiding both endpoints. Indeed, in the first case replace the usable pair\textquotesingle s edge by the two links and the intervening spanning path. In the second, join two paths at the selected link. The new path is spanning and has the prescribed ends. We will use original edges for all links.
+
+Let \(n = 2m \ge  10\). Orient a class by taking a support of size at most \(m\). Call it \textbf{pure} if all its points have the same parity of position, counting the empty set as pure. Call it \textbf{mixed} otherwise. At size \(m\), a pure support is an entire parity class and its complement is pure too. This defines a partition independent of representatives. Let \(A\) and \(B\) be the induced graphs on pure and mixed classes, respectively.
+
+The graph \(A\) is the ordinary bracelet graph of length \(m\). Identify the even positions with a circle of size \(m\). Every pure orbit has a representative on this circle and the induced position symmetries are exactly its dihedral group. At the top the two parity classes already lie in one orbit under a rotation. Adjacency is the ordinary single-flip adjacency, since away from the top the smaller supports must be nested for adjacent classes, and the unique pure top has the usual single pure predecessor. The ordinary endpoint proof and the finite checks supply Hamilton-connectedness of its square.
+
+\subsection{Neighbours of the mixed top}\label{neighbours-of-the-mixed-top}
+
+We will use a core obtained by deleting at most two vertices from \(B\). If \(m\) is even, write \(m=2h\), with \(h \ge  3\). Let \(Q\) be the top class of the pattern (0011) repeated \(h\) times, and \(D\) its unique predecessor. All deletions from \(Q\) or its complement are equivalent by rotation and reflection. \(D\) has \(h-1\) complete pairs of adjacent ones, a singleton, one zero run of length three and all other zero runs of length two. Its smaller parity count is \(h-1\). Deleting the singleton or a point in a pair produces distinct mixed neighbours of \(D\) of rank \(m-2\), as their adjacent-pair counts differ.
+
+\textbf{Claim.} For odd \(m\), every mixed top class has at least two distinct mixed predecessors. For even \(m\), the same holds for every mixed top other than \(Q\), even when \(D\) is unavailable.
+
+For a mixed top \(S\), the predecessors are the deletions from \(S\) and from its complement. If one of them is pure, orient \(S\) as one parity class with a hole and one extra point of the other parity. Deleting an ordinary point adjacent to the extra and deleting one not adjacent to it give different numbers of adjacent occupied pairs. Both outcomes are mixed and have minority parity count one, which excludes \(D\) when it exists.
+
+If no predecessor is pure and all deletions are equivalent, every occupied point must have the same number of occupied neighbours, since that is exactly the change in adjacent-pair count. The same holds for the other colour, and the two numbers agree since both colours have the same size and the same number of runs. A common number zero gives alternation, which is pure. A common number one gives runs all of length two, hence \(Q\). Two is impossible because both colours occur. This proves the claim unless \(m\) is even and \(D\) is one of the predecessors.
+
+In that case orient \(S\) as \(D\) plus one point. Every orientation of \(S\) has at least \(h-1\) of each parity, because complementation preserves the unordered parity counts at size \(m\). Consequently \(S\) cannot have a pure predecessor.
+
+\begin{itemize}
+\tightlist
+\item
+  Adding at a zero-run end next to a pair creates a triple and leaves the singleton. Adding next to the singleton either restores \(Q\) or leaves only pairs of ones with one zero run of length one and another of length three. In the latter case use the complementary orientation. In either non-\(Q\) case we have an orientation with a singleton, a triple and \(h\) adjacent occupied pairs in total. Deleting the singleton or the triple\textquotesingle s middle gives counts \(h\) and \(h-2\), both different from \(D\)\textquotesingle s \(h-1\).
+\item
+  Adding in the middle of the length-three zero run creates a singleton separated by one zero from a complete pair. Orient the circle so the pair follows that singleton. Delete the first or second point of this pair. Both deletions leave \(h-2\) adjacent occupied pairs. The first point has one occupied neighbour at cyclic distance two, while the second has none, since the next gap after the pair has length two. The two results have different counts of occupied pairs at distance two and hence represent different classes.
+\end{itemize}
+
+All possible additions have now been covered.
+
+\subsection{The mixed cores are 2-connected}\label{the-mixed-cores-are-2-connected}
+
+Take \(H = B\) when \(m\) is odd. When \(m\) is even take either \(H = B\) minus \(Q\) or \(H = B\) minus both \(Q\) and \(D\). There are at least three mixed rank-two classes, indexed by odd cyclic separations from 1 to \(m\). All mixed sets of ranks 3 through \(m-1\) can descend to a mixed pair. Each mixed set of rank at most \(m-2\) extends by one point into \(H\). The only issue is a set of size \(m-2\) when \(D\) was removed. If that set has exactly $a$ adjacent occupied pairs and every addition gave \(D\), each outside point would have \(c=h-1-a\) occupied neighbours. Count the occupied-to-empty edges along the circle in two ways. This gives
+
+\[ (2h+2)c=2(2h-2-a)=2(h-1+c), \]
+
+so \(c=(h-1)/h\), impossible.
+
+The top two ranks of \(H\) are connected. To see this, consider mixed (\(m-1\))-sets. Exchange one point at a time via the union at rank \(m\). When \(m\) is odd the mixed counts in the two parities can vary with the first count in the whole interval from 1 to \(m-2\). At each fixed count, free exchanges inside either parity class connect all choices. When \(m\) is even, orient each orbit by rotation so the majority parity is even. If its size is \(h\), one exchange increases it to \(h+1\) while keeping both parities present, since \(h \ge  3\). Within the interval from \(h+1\) through \(m-2\) one can adjust the count and exchange freely, and \(D\) never occurs there. A union in \(Q\) cannot be needed for an exchange between distinct classes since \(Q\) has only one predecessor. Drop any collapsed steps. Every remaining top vertex attaches by the mixed predecessor claim.
+
+Now delete a vertex of \(H\) at rank \(j\). If \(j\le m-2\), the ranks above it connect by ascent to the top two. If \(j \ge  4\), the ranks below it connect by descent to mixed pairs, since mixed pairs are the edges of a complete bipartite graph on the two parities. Pairs sharing a point are linked via their triple, and this connects the pair layer. If \(j = 3\), every mixed pair still has a triple available by the adjacent-pair count in the ordinary endpoint proof, and the surviving triples extend upward. If \(j = 2\) there is no lower part. At each rank \(j\) from 3 through \(m-2\) there are at least two mixed classes, for example a consecutive interval and an interval of length \(j-1\) with a separated point. Every surviving class there attaches to both sides. For \(j=m-1\) or \(m\), all surviving rank-(\(m-1\)) classes descend into the connected lower ranks, and each remaining top class has a predecessor by the mixed predecessor claim. Thus \(H\) is 2-connected.
+
+\subsection{\texorpdfstring{A usable edge and the final insertion}{A usable edge and the final insertion}}\label{a-usable-edge-and-the-final-insertion}
+
+For any two prescribed endpoints of \(B\), we can find a Hamilton path of its square containing an original edge between ranks 2 and 3. Apply the leaf rule to \(Q\),\(D\) when they exist. The two available lower neighbours of \(D\) ensure that the adjusted endpoints can always be taken distinct. Mark \(D\) only if it remains. Also mark a rank-two vertex different from both adjusted endpoints, possible since there are at least three such classes. Every original edge there goes to rank three in \(B\). That edge survives insertion of \(Q\) because the two reserved edges are distinct. At most two marks were used.
+
+If both endpoints lie in \(B\), the reserved edge is usable. Its mixed pair links to the pure singleton. Its mixed triple contains a same-parity pair, giving a link to a pure rank-two class. Insert a spanning path of \(A\) between these two classes.
+
+If both endpoints lie in \(A\), choose a spanning path of its square. At most four path edges meet the two extreme ranks, and \(A\) has at least eight vertices for \(m \ge  5\) (the \(m+1\) ranks and extra classes at ranks 2 and \(m-2\)). Thus a consecutive pair avoids both extremes. Each of these vertices can add a point of opposite parity, reaching \(B\). Distinct internal pure vertices have disjoint sets of these upward neighbours. Rank distinguishes different sizes. For equal sizes from 2 to \(m-2\), delete the unique minority point to recover the pure class. Ranks 1 and \(m-1\) each have only one pure class. This supplies the required two distinct links into \(B\).
+
+For endpoints in different pieces, take one upward link from each of three internal pure classes. The resulting three links are disjoint, so at least one avoids both endpoints. The two-piece insertion lemma finishes the proof.
+\section{Small endpoint checks and one-bit restrictions}
+For the finite exceptions in the endpoint proofs ($n\le6$ ordinary and $n\le8$ folded), the companion programs give one square path per feasible endpoint pair. The following exact recurrence suffices to reproduce the checks. Represent each orbit by its least integer mask. For each representative $v$ form $A(v)$ by projecting each mask differing in one or two bits. For a fixed end $t$, set $F_t(v,\varnothing)=[v=t]$ and use
+\[
+ F_t(v,S)=\bigvee_{u\in A(v)\cap S}F_t(u,S\setminus\{u\}).
+\]
+The desired value is $F_t(s,V\setminus\{s\})$. All values are true except the single ordinary endpoint pair stated in Theorem~\ref{ordinary} for each group. At length three the ordinary graph is a path on four vertices, so the two middle endpoints would force adjacent constants in the square, which is impossible.
+
+For ordinary bracelets a one-change path must join the constants. At even $n\ge4$ the ordinary bracelet parity excess exceeds one. In the signed Burnside average all permutations with an odd cycle contribute zero and all others contribute $2^{\#\text{cycles}}$. The $n/2$ fixed-point-free reflections alone contribute $2^{n/2}/4$ after averaging, at least two for $n\ge6$. At $n=4$ direct rank counts $1,1,2,1,1$ suffice. Length two does admit a one-bit path. For folded bracelets with $4\mid n$ the three leaves rule out a one-change path, including length four by inspection. These are restrictions on paths and do not settle odd one-bit existence or the remaining folded even lengths.
+
+
+\section{Regular actions with complementation}
+Write $G$ for a group of order $n$. Two subsets are equivalent when one is a left translate of the other or of its complement. This is precisely the quotient by a regular permutation group and global complement. It includes unlabeled necklaces for cyclic $G$. It does not include the usual dihedral action on a polygon, which is generally not regular. The motivation is the family of quotient questions in \cite[Section 3.17]{survey}. The preceding proof for rotations used at most a bounded number of prescribed incidences. Here the regular group may have arbitrarily many index-two subgroups.
+\begin{theorem}\label{main}
+There is a cyclic list containing exactly one subset per class, with consecutive symmetric differences of size at most two, including closure. If $n$ is odd all listed sets can have size at most $\lfloor n/2\rfloor$. If $n\ge4$ the cyclic change bound is optimal.
+\end{theorem}
+A singleton requires no change. A pair may use its edge in both directions. For $n\ge4$ there are at least three classes by weight up to complement, and the constant class has only one neighbour under one-bit moves. This proves optimality.
+
+In the simple orbit graph, join two different classes if a single flip is possible. A path in the square lifts to actual representatives with steps at most two. Indeed each step has a witnessing walk of one or two flips. Transport the entire witness by a group element taking the first word to the current representative. This works also if stabilizers are nontrivial. For closure one must control the final representative.
+
+We use the theorem of Ekstein and Fleischner \cite{h4}. In a finite 2-connected graph of order at least four one can mark four distinct vertices and obtain a Hamilton cycle in the square with four distinct original edges, one incident to each marked vertex. Fewer marks are allowed by filling unused positions. A leaf can be inserted into an assigned edge at its parent, with one step in the graph and the other of length two through that parent. We will need an additional construction when the number of leaves exceeds four.
+
+\section{Rigidity of deletion classes}
+\begin{lemma}\label{rigid}
+Let $S\subseteq G$ have size $r\ge3$. Its single deletions are left translates of one another if and only if $S$ is a right coset of a subgroup of order $r$.
+\end{lemma}
+\begin{proof}
+Fix $p\in S$ and put $X=S\setminus\{p\}$. For each $y\in S$ choose $t_y$ with $t_yX=S\setminus\{y\}$, taking $t_p=1$. The $r$ translates have distinct missing points, so $T=\{t_y:y\in S\}$ has size $r$. For each $x\in X$, right multiplication by $x$ injects $T$ into $S$. Thus $Tx=S$.
+
+Take $a,b\in T$. Choose $x\in X$ different from $b^{-1}p$, possible since $|X|\ge2$. Then $bx\in X$, so $abx\in S=Tx$. Right cancellation gives $ab\in T$. A finite nonempty set closed under multiplication in a group is a subgroup, since left multiplication by each member permutes the set. Thus $S=Tx$ is the required coset. Conversely the subgroup acts transitively on its right coset by left multiplication, hence transitively on its single deletions.
+\end{proof}
+Put $m=\lfloor n/2\rfloor$. Rank is the smaller of complementary sizes. For odd $n$ use the graph on translation classes of subsets of size at most $m$, using only edges between consecutive ranks. It chooses one translation class per folded class. For even $n$ use the actual folded orbit graph. Below rank $m$ these graphs agree with translation classes ranked by size.
+
+Assume $n\ge9$. If $n=2m+1$, $m\nmid n$, so every top class has at least two lower neighbours by Lemma~\ref{rigid}. If $n=2m$, a class with one lower neighbour must be a coset of an index-two subgroup $H$. Conversely every such class has just one lower neighbour, since $H$ is normal, its complement is its other coset, and its points are interchangeable by translation. Distinct subgroups give different classes. Their parents are distinct too, because two distinct index-two cosets from different subgroups intersect in $m/2$ points, fewer than $m-1$. We call these top classes leaves.
+
+Delete the empty class and all top leaves. The remaining graph is 2-connected. Every rank from 2 to $m-1$ has at least two classes since $\binom nr>n$ there. Deleting a top vertex allows all others to descend to rank one. When deleting a rank $r$ vertex with $1\le r\le m-2$, the upper part is connected. Indeed all $(r+1)$-sets can be linked by exchanges through $(r+2)$-sets, and every higher vertex can descend. A pruned leaf cannot be needed for connectivity, since its only incident edge cannot join two distinct lower vertices. When $r>1$ a surviving rank $r$ vertex joins the upper part to the lower one by ascent and descent. If $r=1$ the upper part is all that remains. Finally deleting a vertex at rank $m-1$ leaves every top class with a lower neighbour.
+
+For odd $n$, prescribe one incidence at rank one, insert the empty class and lift starting at the empty word. The chosen section gives exact closure. For even $n$ and at most three top leaves, prescribe the parents and rank one and insert every leaf. Closure for the even case is handled below.
+
+\section{An insertion that can be repeated without a global bound}
+\begin{lemma}\label{insert}
+Suppose an induced piece in a chosen spanning subgraph consists of the path $0,1,2,3,4$ and a vertex $6$ joined to $1,3$. Its only edges to the outside are one edge at $0$ and one at $4$, to distinct vertices. Given a Hamilton cycle in the square, we may add a new leaf $5$ at $2$ and obtain a Hamilton cycle of the enlarged square retaining all edges except possibly those internal to the piece.
+\end{lemma}
+\begin{proof}
+A crossing can use only $0,1,3,4$ on the inside. Vertices 1 and 3 each have just one possible outside neighbour in the square. Vertices 0 and 4 may be isolated in the cycle restricted to the piece. Freeze these isolated vertices and their two crossing edges. Remaining internal components are paths with distinct ends among the unfrozen ports. There are two or four ends. Four ends allow all three pairings and no frozen vertex. For two ends, choose a pair from the remaining ports up to reflection. The table gives a replacement for every case, with digit strings denoting paths. Reflection $i\mapsto4-i$ on $0,\ldots,4$ fixes $5,6$.
+\[
+\begin{array}{ccc}\toprule
+ \text{Frozen}&\text{Ends}&\text{Replacement}\\\midrule
+ \varnothing&01&0246351\\
+ \varnothing&03&0152463\\
+ \varnothing&04&0125364\\
+ \varnothing&13&1064253\\
+ \{0\}&13&152463\\
+ \{0\}&14&125364\\
+ \{0\}&34&315264\\
+ \{0,4\}&13&15263\\\midrule
+ \varnothing&01,\ 34&01,\ 35264\\
+ \varnothing&03,\ 14&0253,\ 164\\
+ \varnothing&04,\ 13&0264,\ 153\\\bottomrule
+\end{array}
+\]
+Each step has length at most two in the enlarged graph. The paths use every required vertex and retain the original pairing. Thus the resulting cycle is still connected. Disjoint insertions of this kind may be performed successively.
+\end{proof}
+
+Suppose now there are at least four index-two subgroups. Nonzero homomorphisms $G\to C_2$ have distinct kernels, hence the vector space of such homomorphisms together with zero has dimension at least three. Three independent homomorphisms give a surjection to $C_2^3$, so $8\mid n$. Thus $4\mid m$ and $m\ge8$ in the range treated here.
+
+For each index-two subgroup $H$ work inside $H$, representing words by their sets of holes in $H$. Vertex 2 is the parent with hole $\{e\}$, where $e$ is the identity. Choose $a,b\in H\setminus\{e\}$ so that $\{e,a\}$ and $\{e,b\}$ are not translates, possible by taking $b$ outside $\{e,a,a^{-1}\}$. They give vertices 1 and 3. Vertex 6 has holes $\{e,a,b\}$. For vertex 0 extend the first pair to a triple different up to translation from vertex 6. For vertex 4 extend the second pair to a triple different from both earlier triples. To justify the choices, a prescribed pair has $m-2$ extensions, and each triple orbit accounts for at most two of them. Indeed count ordered pairs inside a triple with the required quotient $x^{-1}y$. Three such pairs would make the triple invariant by right multiplication by this quotient, hence a left coset of a group of order three. Such a coset has only one extension of the prescribed pair in its orbit. Each ordered pair determines at most one translating element.
+
+When $m=8$ we impose simultaneous restrictions on the triples. Call a four-set exceptional if it is an intersection of two index-two cosets from distinct subgroups. Such an intersection is a coset of a normal subgroup $K$ with quotient $C_2^2$. It lies in exactly three index-two cosets, one for each nonzero character of that quotient. We require that for each exceptional four-set, at least one of its extensions by one point is not marked in any piece.
+
+For an elementary abelian $H$ of order eight, allocate four of its seven planes to $H$, with each plane used at most twice globally. Here a plane means a subgroup of order four. This allocation follows by integral bipartite flow. Each plane is contained in at most three index-two subgroups of $G$, since the characters of $G$ vanishing on a fixed four-subgroup have dimension at most two by the index bound. Sending $4/7$ per incidence is a feasible fractional flow with unit incidence capacities. Integral maximum flow gives the desired allocation. Among four allocated planes choose three with independent defining linear forms, since a two-dimensional dual subspace has just three nonzero members. Name them $P_0,P_6,P_4$. Choose the nonzero $a\in P_0\cap P_6$ and $b\in P_6\cap P_4$, and extend the two pairs to triples in $P_0,P_4$, respectively. The three triples then have distinct affine spans, even up to translation of their directions.
+
+For nonelementary $H$ the case $C_8$ cannot occur, since restriction of the characters of $G$ to $H$ loses only one dimension. For $C_4\times C_2,D_8,Q_8$ write the elements $x^iy^j$ as $i+4j$ for $0\le i<4, 0\le j<2$, with $x^4=e$, $yxy^{-1}=x^d$, $y^2=x^h$. Use triples $\{0,a,b\},\{0,a,c\},\{0,b,f\}$ as follows.
+\[
+\begin{array}{c|rr|rrrr}
+H & d & h & a & b & c & f\\\hline
+ C_4\times C_2 & 1&0 & 1&4&6&3\\
+ D_8 &-1&0 & 1&4&6&3\\
+ Q_8 &-1&2 & 1&4&5&7
+\end{array}
+\]
+In each row the triples generate $H$ and are inequivalent, checked directly by translating each of its three elements to the identity. Thus none lies in a coset of a four-subgroup.
+
+A marked five-set containing an exceptional four-set must be inside one of the three containing cosets. Its three holes lie in the other half of that coset modulo $K$. The preceding choices allow this only if $K$ was allocated there. At most two of the three containing cosets were allocated $K$, so an extension in the third survives. A five-set cannot be in two such cosets. This proves the required simultaneous restriction.
+
+All these classes are distinct across different subgroups because their sizes exceed $m/2$. Keep the six edges of Lemma~\ref{insert}. At each of 0 and 4 add an edge by inserting the same point outside $H$. These two exterior vertices are distinct, since the unique exterior point would have to be fixed by any translating element. Each is contained in no index-two coset, by the intersection bound.
+
+\section{Connectivity after simultaneous choices}
+Call a set clean if it lies in no coset of an index-two subgroup. Delete the empty class, the top leaves, and the six marked vertices for each such subgroup. We prove the remainder is 2-connected. Put $q=m-3$. For $t=q,q+1,q+2$, we have $t\nmid 2m$. For $m=8$ none of the sizes $5,6,7$ divides 16. For $m\ge12$ the intermediate sizes exceed $2m/3$ and are below $m$.
+
+First take all retained ranks through $q$. A vertex of rank $q$ has at least two lower neighbours by Lemma~\ref{rigid}. To see robustness after deleting a lower vertex we allow temporary detours through clean rank $q+1$. If the deleted vertex has rank below $q-2$, connect the next layer by exchanges through the following layer as before. If the deletion is at rank $q-2$, a missing union $R$ of size $q$ between two $(q-1)$-sets $X,Y$ may be bypassed by
+\[
+ X,\ X\cup\{z\},\ R\cup\{z\},\ Y\cup\{z\},\ Y
+\]
+where $z$ lies outside the index-two coset containing $R$. For $m\ge12$ the intermediate sets are clean since $q-1>m/2$. For $m=8$ the same detour works whenever $X,Y$ are nonexceptional, as neither can lie in a second index-two coset. No intermediate set then lies in any index-two coset. The nonexceptional four-sets are connected under exchanges. Indeed different exceptional four-sets meet in at most two points, since they are cosets of order-four subgroups in a group of order 16. A walk of exchanges can bypass each exceptional vertex inside its neighbourhood, where all vertices are nonexceptional. This neighbourhood is connected because a neighbour is specified by the deleted and added point, and either choice can be changed separately. Each exceptional four-set has a retained five-set above it by our simultaneous choice. Deleting a different point from that five-set gives a nonexceptional four-set since it shares three points with the original. This connects the entire layer. Every retained rank-$q$ vertex now attaches to it by descent, since the deletion in this case is at rank $q-2$. If the deletion has rank $q-1$ or higher, rank $q$ vertices can descend directly past it when required. In each case the surviving lower ranks connect as before, with an alternative on the deleted rank whenever needed.
+
+Next every clean set $Y$ of size $t=m-2$ or $m-1$ has two distinct clean lower neighbours. If every deletion is clean, Lemma~\ref{rigid} gives the claim since $t\nmid 2m$. Otherwise some index-two coset contains $t-1$ members of $Y$. There are at most two such cosets. Indeed two would share at least $t-2$ members, possible only for $m=8,t=6$. In that case each pair shares exactly four members of $Y$ and three such cosets would have a common intersection of exactly three points, impossible since any nonempty intersection of cosets has size dividing 16. Fix one such coset. Delete a point inside it, excluding also the possible deletion producing a subset of the second coset. The resulting sets are clean and pairwise inequivalent. A translation between them must preserve the fixed coset by the strict majority inside it, and so must fix the unique exterior point. This proves the claim.
+
+Every remaining nonclean set of size $m-2$ has at least two clean upper neighbours of size $m-1$. Add any one exterior point to its containing coset's occupied positions. The resulting sets are clean by intersection size. A translation between them preserves the original occupied set, whose stabilizer has size at most two since it acts freely on the two holes. There are therefore at least $m/2$ choices up to translation. All nonclean sets of size $m-1$ were removed as parents. Every surviving top vertex has at least two lower neighbours before removing the pieces. If one such neighbour is nonclean, orient the top class accordingly. Indeed, if a nonleaf top set contains $m-1$ points of a coset and one exterior point, deleting any interior point yields a clean set, with distinct orbits by the same fixed exterior point argument. Thus there are at least two retained lower neighbours in all cases.
+
+These descending and ascending links keep every retained vertex connected to the surviving lower ranks after any single deletion. The temporary detours above only use retained vertices above the deleted rank. Thus the stated remainder is 2-connected.
+
+Add back each path from its two exterior vertices through $0,1,2,3,4$, then the path $1,6,3$. Adding paths with new interiors and distinct existing endpoints preserves 2-connectivity, directly by deleting one vertex. Keep only the stipulated edges at each piece. Apply \cite{h4} with a mark at rank one and insert the empty class in the assigned edge. This is disjoint from every piece by rank. Lemma~\ref{insert} now inserts every upper leaf. This constructs a single cycle in the square of the folded graph.
+
+\section{Even closure, small orders and obstructions}
+Lift the even cycle from $\varnothing$. If it returns to $G$, take an involution $u\in G$ and a transversal of its two-point cycles under left multiplication. Left translation by $u$ sends this transversal to its complement. The cycle visits the class of this transversal. At its actual representative a conjugate of translation by $u$ followed by complement fixes the representative and exchanges the two constants. Apply that isometry to the remaining suffix. The seam length is unchanged, and the lifted cycle now closes at $\varnothing$.
+
+For $n\le8$ the following witnesses complete Theorem~\ref{main}. Use hexadecimal bit masks with bit $i$ denoting element $i$. Cyclic groups use ordinary residue labels. Elementary abelian groups use binary vector labels. For $S_3$ use $i+3j$ for $x^iy^j$ with $x^3=y^2=e$, $yxy^{-1}=x^{-1}$. The remaining noncyclic groups of order eight use the preceding table. The standard classification of groups of order at most eight also follows by selecting a cyclic subgroup of index two when an element of that order exists. At order eight, exponent two gives the elementary abelian case. With an element of order four the other generator either commutes with it or inverts it, giving the three tabulated cases after changing that generator if necessary. The identical argument with a subgroup of order three gives the two cases of order six.
+
+\begin{footnotesize}
+\begin{verbatim}
+ C1      00
+ C2,C3   00 01
+ C4,C5   00 01 03 05
+ C2^2    00 01 03 05 06
+ C6      00 03 05 09 0b 07 15 01
+ S3      00 03 09 0a 0c 0d 07 0b 0e 02
+ C7      00 03 05 09 0b 07 0d 15 13 01
+ C8      00 01 07 0b 0d 25 15 13 19 1b 33 17 0f 2b aa 22 03 4b 09 05
+ C2^3    00 01 07 13 15 16 1a 19 1c 1d 0f 17 55 35 33 1b 1e 3c
+         36 56 5a 0a 03 11 99 18 09 21 69 28
+ C4xC2   00 01 07 13 19 15 16 1c 1a 1b 0f 17 33 36 1e 3c 35 55
+         11 03 41 05 a5 21
+ D8      00 01 07 13 16 15 19 1c 1a 1b 0f 17 33 36 1e 1d 35 55 05 a5
+         24 3c 39 09 11 14 18
+ Q8      00 01 07 13 16 1c 19 15 25 27 0f 17 33 36 35 55 11 03 05 a5 21
+\end{verbatim}
+\end{footnotesize}
+For each row one may check that translating all masks and their complements partitions all subsets by entries, then count the set bits of each consecutive exclusive-or, including closure. The companion script performs this check.
+
+\begin{cor}
+For regular groups of order divisible by four, a one-bit Hamilton path is impossible in the folded graph.
+\end{cor}
+\begin{proof}
+If $4\mid n$, parity survives complementation. Count even classes minus odd classes by averaging the signed fixed-point counts over translations and complemented translations. A translation of odd order contributes zero, since its odd cycles give cancelling choices, and after complement it fixes nothing. For even order $d$ the ordinary fixed words all have even weight and the complemented fixed words all have weight $n/2$, also even. Each contributes $2^{n/d}$ words. Hence the excess equals
+\[
+ \frac1n\sum_{\substack{g\in G\\2\mid\operatorname{ord}(g)}}2^{n/\operatorname{ord}(g)}.
+\]
+For $n\ge8$ this is at least $2^{n/2}/n>1$ by an involution. At order four every rank-two class is a leaf, and there are at least two of them in addition to the empty leaf.
+\end{proof}
+
+For order $2\bmod4$ any one-bit path would have to join the empty class to the class of an index-two subgroup. Such a subgroup is unique: left translation by an involution has odd sign, so the sign character supplies one, and two distinct index-two subgroups would force divisibility by four. No sufficiency assertion is made. For odd orders the section in Theorem~\ref{main} need not support one-bit traversal. The cyclic two-change theorem alone gives no one-change characterization at odd orders.
+\paragraph{Reproducibility.} The endpoint programs check the finite bases. A separate program tests the even folded decomposition through length 20. The regular-action checks include small group examples, 1,305 deletion tests and all eleven insertion rows. Run \texttt{bash replay.sh} in the accompanying source directory.
+\paragraph{Formal scope.} Lean verifies deletion rigidity and conditional lifting and closure results. The existence of the required walks and the insertion arguments use the written proofs.
+\paragraph{Disclosure.} AI systems contributed substantially to mathematical development, computation, checking and writing. The checks are internal. This manuscript has not undergone independent peer review.
+\begin{thebibliography}{10}
+\bibitem{survey} T. M\"utze, Combinatorial Gray codes---an updated survey, \emph{Electron. J. Combin.}, DS26, \href{https://arxiv.org/abs/2202.01280}{arXiv:2202.01280}.
+\bibitem{vaj} V. Vajnovszki, More restrictive Gray codes for necklaces and Lyndon words, \emph{Inf. Process. Lett.} 106 (2008), 96--99. \href{https://doi.org/10.1016/j.ipl.2007.10.011}{DOI}.
+\bibitem{dt} G. L. Chia, J. Ekstein and H. Fleischner, Revisiting the Hamiltonian theme in the square of a block: the case of DT-graphs, \emph{J. Combin.} 9 (2018), \href{https://arxiv.org/abs/1706.04414}{arXiv:1706.04414}.
+\bibitem{f4} H. Fleischner and G. L. Chia, Revisiting the Hamiltonian theme in the square of a block: the general case, \emph{J. Combin.} 10 (2019), \href{https://doi.org/10.4310/JOC.2019.v10.n1.a7}{doi:10.4310/JOC.2019.v10.n1.a7}.
+\bibitem{h4} J. Ekstein and H. Fleischner, A best possible result for the square of a 2-block to be hamiltonian, \emph{Discrete Math.} 344 (2021), 112158, \href{https://doi.org/10.1016/j.disc.2020.112158}{doi:10.1016/j.disc.2020.112158}.
+\end{thebibliography}
+\end{document}

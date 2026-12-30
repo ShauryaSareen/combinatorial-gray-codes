@@ -1,0 +1,32 @@
+order, pairs, max minimum size by rank 2 1 {0: 2}
+order, pairs, max minimum size by rank 4 36 {0: 2, 2: 4, 4: 2}
+order, pairs, max minimum size by rank 6 28224 {0: 2, 2: 4, 4: 6, 6: 4}
+sharp example 2 4 [0, 15]
+sharp example 4 6 [0, 63]
+sharp example 6 8 [0, 255]
+sharp example 8 10 [0, 1023]
+sharp example 10 12 [0, 4095]
+sharp example 12 14 [0, 16383]
+sharp example 14 16 [0, 65535]
+sharp example 16 18 [0, 262143]
+distance two, all 64 settings [0, 63]
+relation and parity pairs 32
+| AAA | 000, 100, 101, 111 | 000, 100, 101, 111 |
+| AAB | 001, 100, 101, 110 | 100, 101 |
+| BBA | 001, 110 | none |
+| BBB | 000, 111 | 000, 111 |
+| BCA | 010, 011, 110 | 010, 110 |
+basis reversal and five coupled dual tests passed
+four placements of the tight run passed
+2 [('across inactive', 30), ('invisible', 17), ('tight', 33)]
+3 [('across inactive', 99), ('invisible', 13), ('tight', 4)]
+5 [('across inactive', 238), ('invisible', 25), ('tight', 1)]
+8 [('across inactive', 352), ('invisible', 57), ('tight', 0)]
+15 [('across inactive', 442), ('invisible', 116), ('tight', 0)]
+28 [('across inactive', 493), ('invisible', 195), ('tight', 0)]
+2 labelled ordered minimal pairs 1
+4 labelled ordered minimal pairs 42
+6 labelled ordered minimal pairs 23880
+A orbits 12346, labelled matrices 268435456, nonsingular 112881664
+8 labelled ordered minimal pairs 74506320
+Simultaneous return settings 87380

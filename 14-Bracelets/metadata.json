@@ -1,0 +1,24 @@
+{
+  "title": "Two-change Gray codes for binary bracelets and regular group actions",
+  "resource_type": "Preprint",
+  "creators": [
+    {
+      "name": "Sareen, Shaurya",
+      "affiliation": "Independent researcher, New Delhi, India",
+      "orcid": "0009-0007-6564-8050"
+    }
+  ],
+  "description": "We give cyclic two-change listings of actual representatives for binary bracelets, folded bracelets and binary words under regular translations and complementation. Path endpoints can be prescribed as distinct bracelet classes, with one exception in the ordinary case at length three. The even folded case uses a decomposition by parity of position.",
+  "keywords": [
+    "bracelets",
+    "necklaces",
+    "graph squares",
+    "group actions"
+  ],
+  "language": "English",
+  "notes": "Unrefereed preprint. AI systems contributed substantially to mathematical development, computation, checking and writing.",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "license": "CC BY 4.0 for manuscript, documentation and data. MIT for code.",
+  "repository": "https://github.com/ShauryaSareen/combinatorial-gray-codes/tree/main/14-Bracelets"
+}

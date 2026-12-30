@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,array,longtable,graphicx}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{18344E}
+\definecolor{sea}{HTML}{006A68}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Shaurya Sareen}]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Window coverage on growing boards}\fancyhead[R]{\small\color{sea}Shaurya Sareen}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\DN}{D_n}
+\newcommand{\CN}{C_n}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{pdftitle={Covering words by single-site edits on growing boards over finite alphabets}}
+\title{\color{ink}\LARGE\bfseries Covering words by single-site edits on growing boards over finite alphabets}
+\author{Shaurya Sareen\\\small Independent researcher, New Delhi, India\\\small\href{https://orcid.org/0009-0007-6564-8050}{ORCID 0009-0007-6564-8050}}
+\date{\small 30 December 2026\quad$\cdot$\quad Unrefereed preprint}
+\begin{document}
+\maketitle\vspace{-1em}
+\begin{abstract}
+A board starts blank and displays every consecutive word of length $k$ after each single-site edit. We determine the leading cost of displaying all words over a fixed finite alphabet when the number of extra cells tends to infinity. Three quantities govern the answer: the number of interior starts, the number of windows touching one site, and a bound arising from the available nonzero cells. A reversible register selects covering boards that can be traversed in Gray order.
+\end{abstract}
+\section{Coverage by edits}
+A de Bruijn covering sequence permits approximation within a prescribed radius \cite{C}. Here the windows must agree exactly and the cost counts changes to a persistent board. In the binary case one extra cell gives a cost of $2^k/5+O(k^4)$ \cite{B}. We study the different regime in which the excess grows, possibly much more slowly than $k$.
+
+A row has $k+s$ writable cells. All other integer sites are permanent zeros. Initially all sites are zero. One edit replaces a single symbol by any different symbol of a fixed alphabet of size $a\ge2$ containing zero. After each edit, and at time zero, observe every consecutive $k$-word, including windows across the boundary. At most $B\ge k$ writable sites may be nonzero. The finish is free. Let $E$ be the minimum number of edits to see every $k$-word.
+
+\textbf{Theorem 1.} Put $p=1-1/a$ and
+\[
+             M=\min\{s+1,\ k,\ B/p-k\}.
+\]
+For any $s=s(k)\to\infty$, uniformly in the cap, including $B=\infty$,
+\[
+ \boxed{\displaystyle E=\frac{a^k}{M}
+   \left(1+O_a\left(\sqrt{\frac{\log k}{k}}+
+                       \frac{\log(s+2)}{s+1}\right)\right).}
+\]
+In particular the binary answer is asymptotic to $2^k/\min(s+1,k)$. An arbitrarily long board cannot beat the leading cost $2^k/k$. With $B=k$ the effective width for alphabet size $a$ saturates at $k/(a-1)$. In the ternary case this gives twice the uncapped leading cost when $s\ge k$.
+
+The proof uses a reversible shift register, a local minimum rule selecting starting states, and Gray traversals of entire sets of such states. No primitivity of a polynomial or assumption about register cycle lengths is required. The argument does not determine any new fixed-$s$ constant.
+
+\section{Three restrictions on the yield of an edit}
+Write $H=\sqrt{k\ln k}$. All statements below are for sufficiently large $k$ with $a$ fixed. We use the elementary bounded-sum estimate
+\[
+ \Pr(|Z-pj|\ge u)\le 2\exp(-2u^2/j)
+\]
+for the weight $Z$ of a uniformly random $j$-word. Indeed, for a Bernoulli variable the second derivative of its log moment generating function is a tilted Bernoulli variance at most $1/4$. Centering and integrating twice gives a bound $\lambda^2/8$ on the centered log moment generating function. Multiply over trials and use Markov's inequality with $|\lambda|=4u/j$.
+
+\subsection{Lower bound}
+Take $h=\min(\lfloor k/2\rfloor,\lceil3\log_a(s+2)\rceil)$. Retain targets with a nonzero in the first and last $h$ sites and with every suffix of length $j\ge1$ having weight at least $pj-3H$. The retained fraction is at least
+$1-2a^{-h}-2k^{-17}$. No retained target is present initially.
+
+Assign each retained target to its first edit and choose one witnessing start. Every assigned window contains the edited cell, since otherwise it existed already. This permits at most $k$ starts. Endpoint nonzeros constrain the starts to $[1-h,s+h-1]$, with the board starting at zero. If the extreme starts assigned to one edit differ by $e$, the earlier word together with the last $e$ letters of the later word have weight at least $p(k+e)-6H$. These sites are disjoint, and their nonzeros are all charged to the board. Hence the number assigned to one edit is at most
+\[
+ \min\{k,\ s+2h-1,\ B/p-k+1+6H/p\}.
+\]
+The third unperturbed term is at least $k/(a-1)$. Comparing each term with its own unperturbed value yields the claimed lower estimate, including the case of extremely large $s$.
+
+\subsection{Parameters for the upper bound}
+Let $Q=\lfloor\sqrt{k/\ln k}\rfloor$, $b=m=\lceil12\log_2 k\rceil$, and put
+\[
+ L=\min\{s+1,\lfloor k-40H\rfloor,\lfloor B/p-k-40H\rfloor\},
+ \qquad T=QL .
+\]
+Omit infinite terms. Then $1\le L\le M$ and $L/M=1-O_a(H/k)$, since only terms of order at least $k/(a-1)$ are shortened. We use just $k+L-1$ sites. The first $L$ internal windows will carry the construction. The remaining available cells stay zero.
+
+
+\section{A register and a selection rule}
+Identify the alphabet with residues modulo $a$. Extend any $k$-word in both directions by
+\[
+                       x_{i+k}=x_i+x_{i+1}\pmod a .
+\]
+The backward rule subtracts the second term. Thus every consecutive $k$-block of a random trajectory is uniform. A start state is a $k$-block together with its uniquely determined continuation.
+
+\subsection{Distinct blocks with high probability}
+Write $P_i=x_i\ldots x_{i+b-1}$. For $0<d\le T$ we show $\Pr(P_i=P_{i+d})\le a^{-b}$. Write $d=uk+r$, $0\le r<k$. Iterating the register shows that $x_{j+uk}$ is a sum of seed letters from $j$ through $j+u$ with both extreme coefficients one. Indeed each step adds two adjacent sums. For $u=0$ there is just one letter.
+
+If $r+u+b\le k$, start the seed at $i$. In a collision, the $b$ equations $x_j=x_{j+r+uk}$ for $0\le j<b$ in these coordinates successively determine positions $r+u+j$ in increasing order. The left side is earlier since $r+u>0$. Otherwise start the seed $k-r$ letters before $i$. Now the equations are $x_{j+k-r}=x_{j+(u+1)k}$. They determine the first $b$ letters in decreasing order, since $k-r>0$, $b\le r$ and $b+u+1\le k$ for large $k$ by $2b+Q+1\le k$. In either case $k-b$ letters determine a colliding seed. Reversibility makes the seed at either origin uniform. This works for composite alphabets. A union bound gives collision probability at most $\binom{T+1}2a^{-b}=O(k^{-9})$ among indices $0,\ldots,T$.
+
+\subsection{Selecting starts without a period assumption}
+Order all $b$-blocks. Call a state selected if the leftmost minimum of $P_0,\ldots,P_T$ lies at a multiple of $L$. Every $L$ consecutive states contain a selected state. Indeed let $z$ be the leftmost minimum index among $P_0,\ldots,P_{T+L-1}$. For $z<T$ start at $z\bmod L$, and otherwise at $z-T$. In each case this puts the same leftmost minimum at a multiple of $L$ inside the chosen interval.
+
+It follows that every target occurs among the first $L$ windows of a selected board. Put the target at the last of $L$ consecutive states by running the recurrence backwards, and use the selected start in that interval. To control edit cost we next enlarge this selection so that some seed letters vary freely.
+
+
+\section{Free positions and the cost of a tour}
+A block beginning at $t=uk+r$, $0\le r<k$, depends only on a cyclic interval of seed coordinates beginning at $r$ of length at most $w=b+Q+2$ for $t\le T$. Indeed, for $0\le j<b$, iterating the recurrence expresses $x_{t+j}$ using $x_{r+j},\ldots,x_{r+j+u}$. Each index $k+v$ in this range reduces to seed indices $v,v+1$ since $b+Q+1<k$. We use this interval even when some coefficients vanish.
+
+\subsection{Choosing the free positions}
+Let $D=k-L$. Choose $m$ coordinates $F$ in $[L,k)$ avoiding the dependency intervals at all candidate indices $0,L,\ldots,QL$. If $T<k/2$, the last $m$ positions work. Otherwise the candidate residues are $-jD\bmod k$, $0\le j\le Q$. Intervals meeting $[k-D,k)$ have unwrapped starts in translates of $[k-D-w,k)$ by multiples of $k$. At most $QD/k+3$ such translates meet $[-QD,0]$ (each translate has length below $2k$). Each contains at most three starts spaced by $D$, since $w<D$. Thus at most $3(QD/k+3)w=o(D)$ sites are forbidden, using $Qw/k=O(1/\ln k)$ and $D\ge40H$. There are enough free positions.
+
+Discard from the minimum test every index whose interval touches $F$. All candidates survive. When $T\ge k/2$ at most $m(\lfloor T/k\rfloor+1)w$ indices are discarded by counting residues, a fraction $O(H/k)$. For smaller $T$ none are lost. Every originally selected state remains selected because its winning index survives. The new test depends only on the seed outside $F$.
+
+\subsection{Counting and traversing}
+Choose the block order uniformly at random. For collision-free seeds the surviving minimum index is uniform among surviving indices. Averaging over orders, some order accepts a fraction at most
+\[
+ \frac{Q+1}{(T+1)(1-O(H/k))}+O(k^{-9})
+ \le \frac{1+O(H/k)}{L}.
+\]
+Accepted states partition into sets of $a^m$ varying just $F$. The appended $L-1$ letters depend only on seed positions $0,\ldots,L-1$, so each set is a literal subcube of the board. Traverse by reflected $a$-ary Gray order, recursively alternating forward and reversed shorter lists for successive values of the first symbol. Changing between consecutive rows costs one edit. Setup from zero and clearing cost at most $4k$ per set.
+
+
+\section{The support cap and consequences}
+Omit any accepted set containing a board of weight greater than $B$. Every seed in an omitted set has board weight greater than $B-m$. For a uniform seed the first $k$ letters and the remaining $L-1$ letters are each internally independent and uniform by reversibility. Independence between the two pieces is unnecessary. Their combined mean weight is
+\[
+                       p(k+L-1)\le B-40pH .
+\]
+For large $k$, exceeding $B-m$ therefore requires one piece to exceed its own mean by at least $8H$. The empty piece cannot do this. The tail bound and a union bound show that at most $4k^{-128}a^k$ seeds can be omitted. For $B=\infty$ omit none.
+
+Every missed target occurs on at least one omitted board, so at most $4Lk^{-128}a^k$ individual repairs are necessary. Write and clear each such target at cost at most $2k$. During setup and clearing change only required nonzero cells, so all moves respect the cap. This also works if a target needs the full weight $k$. Counting the retained sets by all accepted seeds gives
+\[
+ E\le\frac{a^k}{L}(1+O(H/k))(1+4k/a^m)
+           +8kLk^{-128}a^k .
+\]
+This proves the upper bound and completes Theorem 1. The estimate is existential. Choosing a good order efficiently is a separate algorithmic question.
+
+\subsection{Interpretation}
+For $s/k\to c>0$ and $B/k\to\beta\ge1$, the limit of $kE/a^k$ is
+\[
+           \frac{1}{\min\{c,1,\beta/p-1\}},
+\]
+with infinite arguments allowed. Thus $E\sim a^k/k$ precisely when $c\ge1$ and $\beta\ge2p$. With $s=o(k)$ growing, the leading term is $a^k/s$ regardless of the allowed cap. These statements concern the same observation rule as Theorem 1. Restricting an edit to a prescribed adjacent symbol or charging for reads changes the problem.
+\paragraph{Reproducibility.} The supplement tests 216 small binary selection problems by enumerating seeds, with nonempty free sets in 120. It checks all specified lag ranks for six larger lengths through 1024. A second checker enumerates block differences at length five over alphabets of sizes two through ten and tests the support span inequality. A third program checks 78 register lag cases. The proof of the estimates is analytical. Run \texttt{bash replay.sh} in the accompanying source directory.
+\paragraph{Formal scope.} Lean verifies selection, coverage before omissions, subcube traversal and a collision count. The concentration and asymptotic arguments use the written proof.
+\paragraph{Disclosure.} AI systems contributed substantially to mathematical development, computation, checking and writing. The checks are internal. This manuscript has not undergone independent peer review.
+\begin{thebibliography}{10}
+\bibitem{C} Y. M. Chee, T. Etzion, H. Ta and V. K. Vu. On de Bruijn covering sequences and arrays. \emph{ISIT 2024}, 1343--1348. \href{https://doi.org/10.1109/ISIT57864.2024.10619219}{DOI}.
+\bibitem{B} S. Sareen. Covering binary words by single-site edits with one extra cell. \href{https://doi.org/10.5281/zenodo.25787829}{Zenodo}, 2026.
+\end{thebibliography}
+\end{document}

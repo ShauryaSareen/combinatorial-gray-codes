@@ -1,0 +1,36 @@
+1152
+1152
+good 35344
+4092 4092 99 80
+4092 4086 92 73
+4092 4078 89 70
+4092 4062 73 54
+4092 3838 90 71
+4092 4071 59 42
+4092 4055 51 34
+4092 3831 54 37
+4092 2039 80 61
+4092 3807 33 20
+4086 4086 100 81
+4086 3838 72 53
+4086 4061 96 77
+4086 1791 20 9
+bad links 0
+bad links 9
+All gluing thresholds verified.
+accepted 1915, external pairings checked 9071418, leaves by size 2:121 3:0 4:81 5:86 6:864
+loss 0 verified 1 total 1
+loss 1 verified 144 total 144
+loss 2 verified 4356 total 4356
+loss 3 verified 35344 total 48400
+worst forbidden second choice count 9
+least usable third choice count 34
+all table entries agree
+orbit counts agree
+n 24 guaranteed even hole budget 334 discard bound 10
+n 25 guaranteed even hole budget 372 discard bound 12
+n 30 guaranteed even hole budget 592 discard bound 17
+n 50 guaranteed even hole budget 1968 discard bound 39
+n 100 guaranteed even hole budget 8900 discard bound 97
+n 1000 guaranteed even hole budget 988644 discard bound 1176
+n 10000 guaranteed even hole budget 99886044 discard bound 11976

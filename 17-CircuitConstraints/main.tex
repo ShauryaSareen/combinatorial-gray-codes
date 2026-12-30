@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,array,longtable,graphicx}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{18344E}
+\definecolor{sea}{HTML}{006A68}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Shaurya Sareen}]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Simultaneous circuit constraints}\fancyhead[R]{\small\color{sea}Shaurya Sareen}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\DN}{D_n}
+\newcommand{\CN}{C_n}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{pdftitle={Hamiltonian assembly under two simultaneous circuit constraints}}
+\title{\color{ink}\LARGE\bfseries Hamiltonian assembly under two simultaneous circuit constraints}
+\author{Shaurya Sareen\\\small Independent researcher, New Delhi, India\\\small\href{https://orcid.org/0009-0007-6564-8050}{ORCID 0009-0007-6564-8050}}
+\date{\small 30 December 2026\quad$\cdot$\quad Unrefereed preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two permutations return a set of slots to a bank of disjoint binary switches. Which switch settings assemble a single circuit under both returns? If the returns differ by $d$ transpositions, we prove that any two successful settings can be joined through successes by changing at most $2d+2$ switches at a time. Each switch changes at most once. A common bipartition of the two crossing graphs improves the bound to $d+2$, sharp for every even $d$. The main ingredient is a rank inequality for a pair of alternating matrices over the binary field.
+\end{abstract}
+
+\section*{Two circuit constraints}
+A finite set of slots carries disjoint pairs. A binary switch at each pair either exchanges its two slots or leaves them fixed. Apply the chosen switches, then one of two fixed return permutations $f,g$. A setting succeeds when each of the two resulting permutations is one cycle. Its weight is additive in the switches, with absolute change at most one per switch. Write $d$ for the minimum number of transpositions in $gf^{-1}$. Success forces $d$ even by sign.
+
+At a successful setting draw the pair endpoints around each tour in tour order. Two chords cross if their endpoints alternate. Write $A,B$ for the two crossing matrices over $\mathbb F_2$ with zero diagonal. A common bipartition means one division of the switches into two parts, with all crossings in either diagram going between parts.
+
+
+For example, fix two ways to connect the exits of a collection of disjoint directed paths to their entrances. At selected pairs of entrances one may interchange the two outgoing continuations. After contracting the fixed segments this is precisely the permutation model, provided all choices are independent and there are no closed components disjoint from the slots. A single circuit then visits all of the original path vertices. A change of switch setting can therefore preserve two Hamiltonian assemblies simultaneously.
+
+\begin{theorem}
+Between any two successful settings there is a sequence of successful settings changing at most $2d+2$ switches per step, each differing switch changed exactly once and all others left fixed. If the crossing graphs at one success have a common bipartition, $d+2$ suffices. These bounds also apply to gaps between consecutive distinct successful weights. The latter bound is sharp for every even $d\ge0$ under the common bipartition hypothesis.
+\end{theorem}
+
+The circuit count used in Section 8 is the classical circuit-nullity relation, for which see Traldi \cite{T}. We include a direct proof. The difficulty is that a small move preserving one circuit can break the other. From a current success, choose an inclusion-minimal nonempty subset of the differences from the target that preserves both circuits. On this subset the two restricted crossing matrices satisfy the following minimality condition.
+
+\begin{theorem}\label{rank}
+Let $A,B$ be alternating matrices over $\mathbb F_2$ indexed by a nonempty set $V$ of size $n$. Suppose the only sets on which both principal submatrices are nonsingular are $\varnothing$ and $V$. Call this a minimal pair. Write $C=A+B$. Then for every $e\in V$,
+\[
+ n\le 2\operatorname{rank} C[V\setminus\{e\}]+2\le 2\operatorname{rank} C+2 .
+\]
+Moreover, for every nonempty proper $H\subset V$, let
+\[
+ K(H)=\{u: Au=Bu,\ \operatorname{supp}(u)\cup\operatorname{supp}(Au)\subseteq H\}.
+\]
+Then $2\dim K(H)\le |H|-1$. Equivalently, for $T=V\setminus H$,
+\[
+ 2\operatorname{rank}[\,C[H]\quad A[H,T]\quad B[H,T]\,]\ge |H|+1.
+\]
+\end{theorem}
+The last equivalence follows by taking the left kernel. We write $A[H]$ for a principal restriction and $A[H,T]$ for the indicated rectangular block. All ranks below are binary. The colours red and blue designate $A$ and $B$ respectively.
+
+Sections 1--3 derive an ordering of groups of indices and describe their interactions by two boundary columns. Sections 4--7 count the dimensions transmitted through these columns and prove Theorem~\ref{rank}. Section 8 applies the result to two tours. The common bipartition argument in Section 9 uses only the circuit equations and the comparison of the two tours from Section 8.
+\section{Rooting and inversion}\label{rooting-and-inversion}
+
+Use a pair of coordinates at each site. Let \(J\) interchange the two coordinates. Form an alternating matrix with diagonal blocks \(J\) and off-diagonal blocks \(\operatorname{diag}(A_{ij},B_{ij})\). On a set \(S\) of whole sites its Pfaffian is \[
+ \sum_{T\subseteq S}\operatorname{pf} A[T]\operatorname{pf} B[T].
+\] Indeed \(S-T\) is paired internally. In this field the Pfaffian is the nonsingularity indicator for an even alternating matrix, and we set odd Pfaffians to zero. Thus all proper whole-site Pfaffians are one and the full Pfaffian is zero. The nullity is two by even rank and deletion of a site. Every site projection of the kernel is bijective by the same deletion.
+
+Stack two kernel basis vectors as columns and use the invertible site blocks \(W_i\) of this stack in the block diagonal congruence \(M=W^t(\cdot) W\), where \(W=\operatorname{diag}(W_i)\). Now the kernel consists of constant vectors on sites, the Pfaffians are unchanged, and each diagonal block is \(J\). Evaluation on the column \(\eta_i=W_i^{-1}(1,1)^t\) at site \(i\) and similarly at \(j\) gives the matrix \(C=A+B\).
+
+Ground \(e\), put \(H=V-\{e\}\) and \(N=M[H]^{-1}\). For nonempty \(S\subseteq H\) put \(G_S=N[S]^{-1}\) and write \(Z_S\) for the stack of identity blocks. These inverses exist. Eliminate \(H-S\) from \(M\) by a Schur complement. On \(S\) this gives \(G_S\) by block inversion, of determinant one by the Schur ratio. Hence every whole-site restriction of \(N\) has Pfaffian one. Every diagonal block of the remaining matrix on \(S\cup\{e\}\) is \(J\) by the same ratio on adding just that site. Its kernel is still constant, so the block to \(e\) is \(G_SZ_S\) and \[
+ Z_S^t G_S Z_S=J.
+\]
+
+Write \(P_{ij}=N_{ij}J\) for distinct ordinary sites in \(H\). Then \(N_{ii}=J\) and \(\det P_{ij}=0\) by the one- and two-site Pfaffians. On changing the ground to \(l\in H\) the comparison blocks become \[
+ P^l_{ij}=P_{ij}+P_{il}+P_{jl},\qquad P^l_{ie}=I+P_{il}.
+\] To see this, apply identical two-coordinate sources at the target site and \(l\), solve with zero potential at \(e\), and add the potential at \(l\) to every site. The new inverse block is \(N_{ij}+N_{il}+N_{lj}+J\) for old ordinary \(i,j\ne l\). The transpose rule \(N_{lj}=N_{jl}^t\) and \(\det(I+P_{il})=0\) from the former-root formula give \(\operatorname{tr}P_{il}=1\) and \(P_{li}=I+P_{il}\) by the two-dimensional adjugate identity. This yields the displayed rule. Every comparison is therefore a rank-one projector. In what follows only ordinary triples and triples after changing the root to a fourth ordinary site are needed. These conditions hold on every induced restriction.
+
+\section{Three types suffice for a short ordering proof}\label{three-types-suffice-for-a-short-ordering-proof}
+
+A module is a nonempty set of ordinary sites such that each ordinary outsider sees the same outgoing projector to all its members. A chart is prime if its only modules are singletons and the whole set.
+
+\textbf{Ordering lemma.} On a prime set of at least two ordinary sites some line occurs on every edge as image or kernel. Ordering the vertices from the end carrying that line gives a linear order, so every forward projector has the same image line.
+
+\subsection{Encoding and local tests}\label{encoding-and-local-tests}
+
+There are three lines, represented in cyclic order by \((1,0)^t,(0,1)^t,(1,1)^t\). For a projector the two lines at the ends are its image and kernel respectively. The reversed edge exchanges them. Call the three cyclically consecutive pairs of lines types \(A,B,C\) in that order, reusing these letters only in Section 2. Bit zero means the ordered pair follows the cyclic direction, bit one the reverse. For column representatives \(u,v\) the projector is \(uv^tJ\). The three bit-zero matrices are \[
+ \begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+ \begin{pmatrix}0&0\\1&1\end{pmatrix},\quad
+ \begin{pmatrix}0&1\\0&1\end{pmatrix}.
+\] Reversal adds \(I\). The sum of all three displayed matrices and its complement are invertible. Thus the reroot formula forbids a triangle of three types. For any other triple of labels, adding gives the type occurring oddly with bit the XOR of the three bits.
+
+In a triangle, some vertex must have equal incident lines. Indeed in the three-site Pfaffian the terms using an internal pair sum to one, by the zero determinants of the cross blocks. The remaining terms use each of the three edges once. Their sum is the product of the three determinants of incident line representatives, by expanding the two assignments at each vertex. This product must vanish. All edges of a triangle use a common line because there are at most two types. Directing edges from that line must therefore be transitive. In bits, if two types occur, flip the bit of the exceptional edge. For one type do nothing. In pair order \(12,13,23\) the resulting bits cannot be \(010\) or \(101\). This is precisely the transitivity test, up to reversing all directions.
+
+Here are the only four-vertex comparisons needed. Suppose \(xy\) has type \(C\) and \(z\) distinguishes \(x,y\) by different labels of type \(A\). We may rename the types, complementing all bits if needed, and interchange \(x,y\). Then the bits on \(xy,xz,yz\) are \(010\) in that order, by the triangle test. In the table the words refer to \(xw,yw,zw\).
+
+\begin{center}\begin{tabular}{lll}
+\toprule Types & Original tests & Including ground $w$\\\midrule
+ AAA  &  000, 100, 101, 111  &  000, 100, 101, 111 \\
+ AAB  &  001, 100, 101, 110  &  100, 101 \\
+ BBA  &  001, 110  &  none \\
+ BBB  &  000, 111  &  000, 111 \\
+ BCA  &  010, 011, 110  &  010, 110 \\
+\bottomrule\end{tabular}\end{center}
+
+For direct verification try bits \(r,s,t\) on these edges. Test \(xyw,xzw,yzw\) by the two forbidden patterns. In the last column the bits of \(xy,xz,yz\) at ground \(w\) are \(r+s,1+r+t,s+t\). Their types come from cancelling duplicate types in the three sums. For example on BCA the new types are BBC, and 011 gives bits 100, hence 101 after flipping the exceptional edge. Complementing all bits or swapping \(x,y\) transports the conclusions back to any orientation.
+
+Two consequences will be used.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(w\) has a common type to \(x,y\) and all of \(wx,wy,wz\) avoid type \(C\), then uniformity of its two labels to \(x,y\) implies the same label to \(z\). If its common type is \(B\), uniformity is automatic and \(wz\) has type \(B\). These follow from the first four rows.
+\item
+  If \(wz\) has type \(A\) and \(wx\) has type \(B\), then \(wy\) has type \(C\) and \(w\) sees \(z\) as \(x\) sees \(z\). Indeed \(wy\) cannot be \(A\) by the three-type prohibition or \(B\) by BBA. Row BCA gives the bit of \(wz\). The same statement holds interchanging \(x,y\).
+\end{itemize}
+
+\subsection{A component with two exterior types forces a module}\label{a-component-with-two-exterior-types-forces-a-module}
+
+Fix a type \(C\). Its connected components include isolated vertices. Between two components the type is constant. In fact, a vertex outside a component sees the ends of a \(C\)-edge by a common type since neither incident edge can be \(C\) and three types are forbidden. Propagate along paths at both ends.
+
+Make a directed graph on the components. Put \(X\to Y\) if some vertex of \(Y\) distinguishes two vertices of \(X\) by their labels. It then distinguishes the ends of some \(C\)-edge there. For a third component \(Z\), if a vertex of \(Z\) sees \(X\) uniformly, it sees the distinguishing vertex of \(Y\) by that same label, by the first consequence. In particular the types \(ZX\) and \(ZY\) agree in this case.
+
+Let \(X\) be nonsingleton and take all components reachable from it, including \(X\). Their union is a module. Every vertex outside sees each reached component uniformly, by absence of an outgoing arc to its component, and the labels agree along directed paths. In a prime chart all components must therefore be reached.
+
+Suppose that \(X\) sees both exterior types. Take an outgoing arc \(X\to Y\) of type \(A\). No component seen from \(X\) by type \(B\) can distinguish \(X\), by the automatic uniformity in the first consequence with a distinguisher in \(Y\). Suppose a shortest directed path reaching any such component ends \(P\to Q\to Z\). Every earlier component has type \(B\) to \(Z\). Indeed \(XZ\) has that type, and on every arc before the last the vertices of \(Z\) are uniform on its source by minimality of the path. Thus \(QZ\) has type \(B\). But \(QX\) has type \(A\), while \(ZX\) has type \(B\). Applying the first consequence to the distinguishing vertex in \(Z\) and an observer in \(X\) forces \(ZX\) to have type \(A\). This is impossible.
+
+We have proved that in a prime chart every proper nonsingleton monochromatic component has just one exterior type. This holds for any choice of the monochromatic type.
+
+\subsection{Excluding all three types}\label{excluding-all-three-types}
+
+Suppose all three types occur. Some type graph is disconnected. Here is a proof by induction that the three graphs cannot all be connected. It is immediate for two vertices. Delete a vertex \(v\) and choose a type disconnected on the remainder. If all three graphs were connected before deletion, \(v\) would meet every component of that type by an edge of that type. It would have neighbours by both other types as well. A neighbour \(u\) joined to \(v\) by one of those other types must see every different component from its own by that same type, by testing against a neighbour of \(v\) of the disconnected type in each component. The two different neighbours therefore give a contradiction on their mutual edge if in different components, or on the type from their common component to another component if in the same one.
+
+Call the disconnected type \(C\). Every nonsingleton \(C\)-component has a common exterior type \(A\), since any two such components share their mutual type. Let \(B\) be the remaining type. No \(B\)-edge can leave a nonsingleton \(C\)-component \(X\). If a \(B\)-edge occurs inside \(X\), its \(B\)-component must fill \(X\), since otherwise that component sees both \(A\) outside \(X\) and \(C\) along a path inside \(X\).
+
+Choose a vertex \(z\) outside \(X\) distinguishing a \(C\)-edge \(xy\) in \(X\), possible by primeness. Start at \(x\) and follow any path of type \(B\) in \(X\). At every step the new vertex is joined to \(y\) by type \(C\) and sees \(z\) as \(x\) sees \(z\), by the second consequence applied to the current vertex and \(y\). The path cannot reach \(y\). This contradicts the required connectivity in type \(B\).
+
+Thus \(B\) and \(C\) have disjoint sets of incident vertices. Keep the bits on \(A\) and flip those on \(B,C\). Every triangle now gives a transitive orientation, so these bits give a total order. In this order no \(B\)-edge interleaves a \(C\)-edge. Otherwise one end of the \(B\)-edge distinguishes the ends of the \(C\)-edge by type \(A\) and the other sees them uniformly by type \(A\). Row AAB forbids this.
+
+Group the non-\(A\) edges by the equivalence relation generated by sharing an endpoint or strictly interleaving. Each group is monochromatic. Its closed intervals in the total order cover the entire interval from its first to last vertex, by connectedness of their union. No non-\(A\) edge can leave this interval. An edge leaving would share a group endpoint or cross a group edge covering its interior endpoint. Thus the interval is a module, since every exterior edge has type \(A\) with direction determined by the order. Some group gives a proper interval, since groups of both types exist and their extreme vertices cannot coincide. This contradicts primeness.
+
+At most two types occur, so all edges share a line and the triangle test orders them. This proves the ordering lemma.
+
+\section{The ordered assembly}\label{the-ordered-assembly}
+
+Use \(H_0=V-\{e\}\) for the ordinary set from now on, reserving \(H\) for the selection in the theorem. A nonsingleton module \(U\), starting with \(H_0\), can be partitioned into smaller modules with prime quotient. Start with singletons and merge any proper nonsingleton module of the current quotient until none remains. Comparisons between parts are constant on both parts by reversal, so the quotient is the induced chart on representatives. Modules lift under each merge. Modules found inside \(U\) remain modules since outsiders to \(U\) already see all of it uniformly. Recurse.
+
+\subsection{Transfer by aggregate sources}\label{transfer-by-aggregate-sources}
+
+For an ordinary module \(S\) put \(F_S=G_S Z_S J\). Its columns sum blockwise to \(I\). In the form \(N[S]\) these columns are orthogonal to sources with sum zero, since \(N[S]F_S=Z_S J\). The induced form on the columns is \(J\) by Section 1. Thus each two-vector of total source has a unique lift orthogonal to internal zero-sum sources, and the internal form is nondegenerate.
+
+For any module partition of \(U\), the internal zero-sum sources of a part are also orthogonal to all other parts. Let \(F\) be the block diagonal stack of the lifts, and \(Q\) the chart \(N\) on the representatives. Then the restriction to the lifted sources is \(Q\), since cross terms depend only on the two sums. Write \(K=Q^{-1}\) locally. To invert a form expressed in a new basis, take its inverse there and multiply by the basis matrix on the left and its transpose on the right. Thus \(G_U\) has cross blocks \(F_i K_{ij} F_j^t\) with \(F_i=F_{U_i}\). The diagonal blocks are \(G_{U_i}\), since the internal summands are unchanged and both the isolated and assembled inverse on each aggregate diagonal are \(J\). Taking \(U=H_0\) with one module and other singletons shows \(G_S=M[S]\) for each module \(S\). Furthermore \[
+ F_U[U_i]=F_i R_i J,\qquad R_i=\sum_j K_{ij}.
+\] Indeed all internal basis columns have sum zero, so only the aggregate inverse contributes on multiplying by \(Z_U J\).
+
+The image of the cut \(M[S,V-S]\) equals the image of \(F_S\). Inclusion for ordinary outside columns follows from the partition of \(H_0\). The two omitted columns at the root follow by the constant kernel, which also shows that summing the cut by blocks gives \(G_S Z_S\). Undo the congruence on site rows by \(W^{-t}\). In physical coordinates the cut ranks in red (\(A\)) and blue (\(B\)) therefore sum to two. If \(|S|\) is odd each colour has rank one by full nonsingularity. If \(|S|\) is even, ranks one and one are impossible. In either colour a positive even number of crossing matches cancels in the Pfaffian by fixing the crossing endpoint sets and using a cut minor of size at least two. Both internal restrictions would be nonsingular, contradicting minimality. So the even case uses just one colour.
+
+A two-vector direction is pure for \(S\) when its lift, transformed back, is supported on one colour. Pure directions span, and on an odd module the two pure lines have different colours. In a rank-one physical cross block the two factors must be pure of the same colour since the two colour ranks add to one. A nonzero restriction of a pure parent lift is pure of that colour in the child by the formula for \(F_U\).
+
+\subsection{Scalar contacts and their colours}\label{scalar-contacts-and-their-colours}
+
+Order the children by Section 2. Make a common basis change putting the forward image line first. In detail if \(Q\) changes by \(S^{-1}(\cdot)S^{-t}\) blockwise then \(K\) changes by \(S^t(\cdot)S\) and the child lift factors by right multiplication by \(S^{-t}\). The parent lift basis transforms by the same right multiplication since \(S\) preserves \(J\). Grouping first coordinates together gives \[
+ Q=\begin{pmatrix}D_0&T\\T^t&0\end{pmatrix},
+ \quad K=\begin{pmatrix}0&T^{-t}\\T^{-1}&D_1\end{pmatrix},
+ \quad D_1=T^{-1}D_0T^{-t}.
+\] Indeed each forward projector has first row \((1,h)\) and second row zero. Thus \(T\) has ones on and above the diagonal, zero below. Its inverse has ones just on the diagonal and first superdiagonal. For \(m\ge2\) children write \(u,v\) for the coordinate columns and \(q_i\) for row sums of \(D_1\). Then \[
+ R_1=(u+q_1v)v^t,\quad R_i=q_i vv^t\ (1<i<m),\quad R_m=v(u+q_mv)^t,
+\] where the \(R_i\) are the block row sums of \(K\).
+
+Take outgoing direction \(v\) at each child. For the first input take \(u+q_1v\), and for input \(i>1\) take \(u+(D_1)_{i-1,i}v\). Each consecutive block pairs an output to the next input. Other forward blocks are multiples of \(vv^t\). All these chosen directions are pure. The consecutive blocks certify this except for the first input and last output, each of which is a nonzero restriction of some pure parent direction since the pure directions span.
+
+Suppress the zero colour in each physical lift and denote the resulting scalar contact columns by \(x_i,y_i\) for input and output. They need not be independent after suppression. The input colour is \(c_{i-1}\) and the output colour \(c_i\), changing precisely at odd children. In addition to the two internal matrices of each child, the assembly has
+
+\begin{itemize}
+\tightlist
+\item
+  \(y_i x_{i+1}^t\) in colour \(c_i\) between successive children,
+\item
+  \(\lambda_{ij} y_i y_j^t\) between nonconsecutive \(i<j\), with \(\lambda_{ij}=0\) unless \(c_i=c_j\),
+\item
+  the transposes in reverse order.
+\end{itemize}
+
+The parent contacts in the natural basis are \[
+ x=x_1+\sum_{1<i<m}\lambda_{0i}y_i,\qquad y=y_m,
+ \qquad \lambda_{0i}=q_i.
+\] This follows from the row sums, since the first and last coefficient forms are independent. Every contributing interior output has colour \(c_0\) by choosing a pure parent lift activating the first input. Hence \(x,y\) have colours \(c_0,c_m\). They constitute a basis before colour suppression. An odd module allows interchange of its two pure contacts. An even one permits any change of basis within its colour. The argument below allows the additional coefficient \(\lambda_{0m}\) when the two end colours coincide.
+
+\section{A support condition with four boundary bits}\label{a-support-condition-with-four-boundary-bits}
+
+In a module \(U\) with a chosen pair of pure contacts \(x,y\), select \(S=H\cap U\). Allow a vector \(w\) supported in \(S\) and exterior coefficients \(e,f\). Form the two responses \(A[U]w,B[U]w\), adding \(ex\) and \(fy\) to their respective colours. Require the responses to agree and their common value to be supported in \(S\). Record \[
+ a=x^tw,\qquad b=y^tw,\qquad
+ (t_L,d_L,t_R,d_R)=(e,a,b,f).
+\] Let \(L\) be the subspace of possible records. It satisfies \(t_Ld_L+t_Rd_R=0\) by testing the sum of the responses against \(w\). The associated polar pairing therefore vanishes on \(L\) and \(\dim L\le2\). Let \(k\) be the kernel dimension when the whole record is zero. In fact \(k=\dim K(S)\) in the full pair, since the two physical contact columns span the cut image and their two evaluations exactly enforce zero in both colours outside \(U\). Define the charge \[
+ c=|S|-2k .
+\] For an empty selection \(c=0,L=0\) by independence in the two physical colours taken together. A selected singleton has \(c=1\) and its record ranges over the plane given by \(t_L=d_R,\ d_L=t_R\).
+
+We prove the following invariant for \textbf{every} choice of the pure basis. Strings in this proof list the four bits in displayed order.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A nonempty selection has \(c\ge1\).
+\item
+  At \(c=1\), \(|S|\equiv1\pmod4\) and each colour cut of \(S\) in the \textbf{full pair} has rank one. For \(S\ne U\) we have \(L=0\). For \(S=U\) we have exactly the plane \(O\) given by \(t_L=d_R,\ d_L=t_R\).
+\item
+  If \(L\) contains the plane \(t_L=d_R=0\) (both outputs arbitrary with zero exterior inputs), then \(c\ge3\).
+\end{enumerate}
+
+These hold at singletons. Prove them at a parent in its natural basis. Zero input and the dimension of its output space are basis invariant. A full selection of charge one is odd by parity. Swapping its contacts reverses the four bits and preserves \(O\). A zero relation remains zero in every basis.
+
+\subsection{Composition}\label{composition}
+
+Put positions \(0,\ldots,m\) on a path with colours \(c_j\). Child \(i\) lies between positions \(i-1\) and \(i\). At position \(j\) use a common bit \(t_j\), identified with the right \(t\) of child \(j\) and the left \(t\) of child \(j+1\) wherever those children exist. Write \(d_j^-,d_j^+\) for the two incident \(d\) bits, using the parent exterior \(d\) at each missing end. At every position impose \[
+ d_j^-+d_j^+=\sum_{h}\lambda_{jh} t_h. \tag{1}
+\] Here \(\lambda\) is symmetric, has zero diagonal, and joins only equal colours. This is exactly the chain rule of Section 3. The output evaluation \(b_i\) becomes the next input coefficient, the coefficient on \(y_i\) receives the next input evaluation and the optional terms, and the two end equations give the parent record. Conversely any compatible records lift independently in the children. If \(p\) is the dimension of compatible tuples of child records with parent record zero, and \(\gamma_i\) are the child charges, then \[
+ c=\sum_i \gamma_i-2p. \tag{2}
+\]
+
+\section{Counting with two colours}\label{counting-with-two-colours}
+
+Call a child active when its selection is nonempty. Consider any subspace \(D\) of compatible tuples with \(t_0=0\), allowing some of the other boundary bits to vary. Let \(Z\) be the set of positions \(i\ge1\) with child \(i\) active and \(t_i\) identically zero on \(D\). Set \(z=|Z|\) and let \(\epsilon\) be one if the left exterior \(d\) can vary, zero otherwise.
+
+Make one recording for each colour \(g\). First record all \(t_j\) at positions of colour \(g\). Traverse from left to right, tracking the incident \(d\) bit at a position of colour \(g\) and the \(t\) bit at any other position. The tracked value passes across a position by (1), since every term needed there has already been recorded if the position has colour \(g\). At position zero we may need the exterior \(d\) only in the recording of colour \(c_0\).
+
+Across a child edge the tracked value on its right is determined by the tracked value on its left and the already recorded \(t\) bits on that edge, except possibly for one free bit. Let \(p_i(g)=1\) if that extra bit is needed in the child relation itself. Equivalently there is a record with zero tracked left value, zero \(t\) at all ends of colour \(g\) and tracked right value one. In that case record the actual tracked right bit. We have \[
+ p_i(\mathrm{red})+p_i(\mathrm{blue})\le1.
+\] Indeed witnesses for both would each have \(t_L=0\) and their right pairs would pair to one under the polar form, impossible. At charge one the sum is zero by item 2. In \(O\) the tracked bits agree across the change of colour. For an inactive child the sum is zero as well.
+
+Each recording determines all \(t\) bits, but it may miss dual bits \(d\) at positions of the other colour. Let \(I_g\) be its kernel. On this kernel all \(t\) vanish, so the \(d\) bits agree on the two sides of each position. They vanish at positions of colour \(g\). Thus the two kernels have disjoint supports in the common positional \(d\) coordinates. Write \(I\) for their direct sum. Summing the two recording bounds gives \[
+ 2\dim D\le \sum_i \gamma_i-z+\epsilon+\dim I. \tag{3}
+\] Indeed every active child contributes at most one recorded \(t_i\) across the two recordings, lost if \(i\in Z\), and at most \(\gamma_i-1\) extra bits. Inactive children force \(t_i=0\). These bounds count lengths of lists of bits. Equality forces tight child budgets and surjectivity of each recording, since its linear map then has rank equal to the number of recorded bits. The two lists need not be prescribed simultaneously.
+
+\textbf{The missing dual coordinates.} For a tuple in \(I\) write \(v_j\) for its positional \(d\). Polarizing with an arbitrary tuple of \(D\) gives \[
+ v_{i-1}t_{i-1}=v_i t_i
+\] on each child. All these products vanish since \(t_0=0\). Thus \(I\) is supported within \(Z\) and possibly position zero, since a nonzero \(v_i\) for \(i\ge1\) also requires child \(i\) active. If the exterior \(d\) on the left is fixed, \(\dim I\le z\). If the right exterior \(d\) is fixed too, omit position \(m\) from this bound. Any position followed by an inactive child can also be omitted.
+
+Apply (3) to the tuples with zero exterior record. The final position of every maximal run of active children belongs to \(Z\) and cannot support \(I\). Consequently \[
+ c\ge\#\{\text{maximal runs of active children}\}. \tag{4}
+\] This proves item 1 with a surplus when the selection meets separated runs. In particular the cost of an omitted block is accounted for even if the optional terms connect across it.
+
+\section{Equality and the cut of the selection}\label{equality-and-the-cut-of-the-selection}
+
+Use the closed space \(D\) with all four exterior bits zero. Suppose \(c=1\). There is a single run of active edges by (4). All bounds in (3) and the subsequent estimate of \(I\) are equalities. We can run the same count from right to left, exchanging the left and right \textbf{pairs} of bits and reversing positions. The quadratic form, the zero relation and the plane \(O\) are preserved. Thus both directions attain equality. We use the two surjections on the same space of closed tuples.
+
+\subsection{The first child of larger charge cannot occur}\label{the-first-child-of-larger-charge-cannot-occur}
+
+Suppose \(i\) is the first active child of charge greater than one. In the reverse count it must have one extra recorded bit for some colour \(g\), since the extra-bit allowance \(\gamma_i-1\) has to be attained. That bit is the tracked value on the left of edge \(i\). Choose a closed tuple with all \(t\) of colour \(g\) zero and this extra bit one, using surjectivity of the reverse recording. Now track forward in colour \(g\). The value begins at zero, does not change at positions, and a zero value on the left of any preceding edge forces a zero value on its right. Indeed those edges are inactive or have charge one, with no forward extra bit. This contradicts the prescribed one. Hence \textbf{every active child has charge one}.
+
+Write the run as edges \(a+1,\ldots,b\), of length \(l=b-a\). Equation (2) gives \(p=(l-1)/2\). If an internal position of the run has identically zero \(t\), it is in \(Z\) but is not the right end of the run. Since \(I\) attains dimension \(z-1\) it contains the vector with a single positional dual bit there. Neither \(O\) nor the zero relation admits this on an adjacent edge. Thus every internal \(t\) varies. For \(l>1\) every active edge consequently has relation \(O\). By induction it is a whole selected odd child. The same holds for \(l=1\) if its relation is nonzero. If the sole active child has zero relation, all bits are zero, the selection is proper in the parent, and its size and cut claims already hold in the full pair by induction.
+
+\subsection{Elimination inside the run}\label{elimination-inside-the-run}
+
+It remains to treat the case of \(O\) on every active edge. On those edges the two dual values equal the opposite \(t\) values. Let \(P\) be path adjacency on positions \(a,\ldots,b\) plus the restriction of \(\lambda\). Write \(J_0=\{a+1,\ldots,b-1\}\) and \(D_0=P[J_0]\) locally in this subsection. In a closed tuple \(t\) vanishes off \(J_0\). On \(J_0\) the equation is \(D_0 t=0\), and these internal \(t\) determine the tuple. The internal positions alternate colours, equally many of each. The block of \(D_0\) from one colour to the other is triangular up to ordering with diagonal one, from the consecutive path edges. Thus \[
+ p\le\dim\ker D_0\le(l-1)/2=p .
+\] This works with the empty interior as well. The rank \((l-1)/2\) is even, hence \(l\equiv1\pmod4\). Summing the child sizes gives \(|S|\equiv1\pmod4\).
+
+Every vector of \(\ker D_0\) occurs. Its projection to either colour is bijective by the invertible cross block. At each position strictly outside \([a,b]\) the equation therefore forces \[
+ \lambda_{ji}=0\quad (j\notin[a,b],\ i\in J_0). \tag{5}
+\] Indeed the row there uses only one colour of internal positions. The two end rows of \(P\) on \(J_0\) annihilate the kernel too, hence are in the row space of \(D_0\). Eliminate a nonsingular complement of its radical. Only an alternating two-by-two block on \(a,b\) remains besides that complement and the zero radical. This block must be invertible. The cross-colour block on the entire path has rank \((l+1)/2\) by the same triangular argument, greater than the internal rank.
+
+For open tuples, every position strictly outside the run still has \(t=0\). An end adjacent to an inactive edge also has \(t=0\) and receives zero dual value from that edge. At an end coinciding with a parent endpoint the supplied dual is the exterior one. The calculation with \(P\) means that after solving the internal equations, each supplied dual equals the \(t\) at the opposite end, since the reduced alternating block is invertible over the binary field. Both end \(t\) values are arbitrary before the inactive constraints, as the end columns are in the internal image. Thus a run filling the path gives exactly \(O\). If an inactive edge occurs, both end \(t\) values are forced zero. Any exterior dual strictly outside the run then vanishes by (5), so the parent relation is zero.
+
+\subsection{Recovering a physical split}\label{recovering-a-physical-split}
+
+For clarity, verify the cut assertion even when the chosen run is a proper subinterval of a quotient. The selection is exactly the union of the children in the run. By Section 3, the factors on its side in all cut columns, keeping colours separate, are spanned by \[
+ x_{a+1}+\sum_{a+2\le i<b}\lambda_{ai}y_i,
+ \qquad y_b .
+\] For \(a>0\) the consecutive link from the left and its optional terms use the first column. For \(a=0\) that column comes from the restricted parent input. Links from positions strictly outside the run to internal outputs vanish by (5), including contributions from the parent input when \(a>0\). The right consecutive link, the remaining optional terms and the restricted parent output can only use \(y_b\). Here the physical chain has no consecutive optional terms and the coefficient between the two run ends is zero by their opposite colours. These columns have opposite colours. Odd size and full nonsingularity require at least one cut dimension in each colour. This proves the cut assertion and finishes item 2.
+
+In particular, for every root outside a tight selection, in every recursive assembly above, that selection is an interval in the resulting leaf order. One descends through single active children until reaching a leaf or a consecutive string of whole children.
+
+\section{Two independent outputs and the rank bound}\label{two-independent-outputs-and-the-rank-bound}
+
+Suppose the parent allows both outputs independently with both inputs zero. In the notation of Section 4 this is \(t_0=d_m^{\rm ext}=0\) with \(d_0^{\rm ext},t_m\) free, where superscript ext means the exterior value. The quadratic identity permits no larger relation. Take this entire space of tuples as \(D\). We have \(\dim D=p+2\), \(\epsilon=1\) and \(\dim I\le z+1\). Thus (3) gives \(c\ge2\).
+
+If \(c=2\), equality forces the independent dual coordinates of \(I\) to fill \(\{0\}\cup Z\). Also every child has charge at most two, since at most one \(t\) and one extra bit can be counted for a child, and missing \(t\) positions have already been subtracted. Let \(i\) be the first position where \(t_i\) is not identically zero, which exists since \(t_m\) is free. At position zero the isolated dual bit forces the first child active. As long as \(t_j\) stays zero, that active child puts \(j\) into \(Z\), and the isolated dual bit there forces the next child active. In particular child \(i\) has a record \(0100\) from the isolated dual at \(i-1\). It also has a record with left \(t\) zero and right \(t\) one. The quadratic identity forces right dual zero on that record. Together these give the full zero-input output plane, contradicting item 3 for the child. This completes the induction.
+
+For any nonempty proper selection \(H\) choose \(e\) outside it and apply item 1 on \(H_0\). This proves the local theorem.
+
+For a full selection of a module \(U\), put \(s=|U|\), \(C_U=C[U]\). Let \(r\) be the dimension of the two contact evaluations on \(\ker C_U\), so \(r\) is the dimension of the zero-input output space. Then \[
+ 2\operatorname{rank} C_U-s=c-2r.
+\] Indeed \(k=\dim\ker C_U-r\). For \(r=0\) the right side is at least one, for \(r=1\) at least minus one, and for \(r=2\) at least minus one by item 3. At equality minus one both contacts are live, meaning nonzero on the radical. For \(r=1\) this follows because \(c=1\) forbids an output on just one end. For \(r=2\) it is immediate.
+
+If \(r=0\), the contact columns are both in the image of \(C_U\). All input choices can therefore be solved on the full selection. This gives a two-dimensional record space with no nonzero zero-input outputs. At \(c=1\) item 2 forbids it, since the only possible plane then contains \(0110\). Hence when \(2\operatorname{rank} C_U-s\le1\) at least one contact is live. On \(U=V-\{e\}\) the inequality gives the deletion theorem.
+
+\section{Two tours}\label{two-tours}
+
+Suppose \(f,g\) are single cycles on \(N\) slots, with \(n>0\) disjoint transpositions acting on the right, and only empty and full switch sets preserve both tours. Set \(h=gf^{-1}\) and \(d=N-\#\mathrm{cycles}(h)\) including fixed points. For a tour join the two slots of each switch by a chord. Its binary crossing matrix on the selected sites has nullity equal to the number of switched cycles minus one. Indeed take the increments along the old tour of a binary function constant on the new cycles. They vanish away from selected tails and agree at the two tails of each selected switch. These paired increments integrate up to a constant, and each new arc equation sets the sum between paired tails inclusive to zero. The endpoint contributions cancel, leaving the corresponding crossing row applied to the increments. Thus the two crossing matrices give a minimal pair.
+
+For each slot \(s\) let \(a(s)\) be its switch unit vector, zero if unused. Integrate \(a\) on both tours to obtain vector potentials \(p,q\) with \(p(f(s))+p(s)=q(g(s))+q(s)=a(s)\). For \(z=p+q\), \[
+ z(f(s))+z(s)=q(f(s))+q(h(f(s))).
+\] The right sides span dimension at most \(d\) by summing over each cycle of \(h\). The left sides span all potential differences. Each row of \(C\) is \(z(s)+z(t)\) at paired slots, by counting the switch ends between them. We conclude \[
+ n\le\min(\lfloor N/2\rfloor,2d+2).
+\]
+
+A further consequence holds inside any minimal device. For a proper nonempty set \(H\) of switches let \(q_H\) denote the dimension of the span of the paired potential differences on \(H\). Put \(T=V-H\). Since the extra columns needed for the local theorem can be supplied just by \(B[H,T]\) alongside \(C[H,V]\), \[
+ q_H+\operatorname{rank} B[H,T]\ge \left\lceil (|H|+1)/2\right\rceil .
+\] The same holds using red instead. This controls arbitrary selections, although the cut-rank loss can be substantial. It does not say that the ordinary row bound without separated contacts holds on every subset.
+
+\paragraph{Iterating minimal moves.}
+At a successful setting absorb its current swaps into the returns by right composition. Their relative permutation remains $gf^{-1}$. A minimal move toward the target exists whenever differences remain, since toggling the whole difference succeeds. Ignore all switches outside this move, retaining their slots. The preceding argument gives at most $2d+2$ switches in the move. Iterating strictly decreases the number of differences, and the weight changes by at most the number of switches toggled. A sequence between settings on either side of a gap must cross it, proving the general weight bound.
+
+\section{A common bipartition}
+Suppose $A$ has off-diagonal block $P$ in the common partition. Toggling a successful set $S$ changes the crossing matrix to its principal pivot transform on $S$. Here is a direct verification. In the linear relation $y=Ax$, exchange $x_i$ and $y_i$ for $i\in S$. The new inputs uniquely determine the new outputs because $A[S]$ is invertible. Writing $A$ in blocks $C,D,D^t,E$ with $C=A[S]$, the transformed matrix has blocks
+\[
+              C^{-1},\quad C^{-1}D,\quad D^tC^{-1},
+                 \quad E+D^tC^{-1}D.
+\]
+It is alternating. The nullity on a set $R$ is the dimension of solutions with transformed inputs zero off $R$ and transformed outputs zero on $R$. Undoing the exchanges gives exactly the original nullity on $S\mathbin{\triangle}R$. Pair tests again identify the actual crossing matrix. This applies to both tours.
+
+In the original equations, inputs in one part determine outputs in the opposite part, and conversely in a separate system. Exchanging variables exchanges their part labels on $S$, leaving two separate systems, each uniquely solvable for its outputs. Thus moving all vertices of $S$ to opposite parts gives a new common bipartition. The argument applies from the given success to any other one.
+
+\subsection{A short move}
+Restrict both matrices to the differences from a target success. Both restrictions are nonsingular. Unless already finished, their bipartite graphs have perfect matchings since the square off-diagonal blocks are invertible. A shared edge permits a move of size two. Otherwise colour edges by their matrix. The two matchings give alternating cycles. Take a shortest simple alternating cycle of length $2t$.
+
+A nonconsecutive edge between its vertices must join opposite parts. Both arcs connecting its ends have odd length. The chord colour completes one of these arcs to a shorter alternating cycle, a contradiction. Thus the induced cycle has precisely the two colour matchings. Toggling the cycle succeeds. Its sum matrix has off-diagonal block $I+P_t$ after relabelling, where $P_t$ is a cyclic shift. Its kernel on one side consists of constants. Consequently
+\[
+                  2t-2\le\operatorname{rank}(A+B)\le d .
+\]
+The move changes at most $d+2$ differences. Iteration reaches the target and no switch changes twice. A path joining settings at opposite ends of a consecutive weight gap must cross that gap in some step, proving the bound.
+
+
+\section{Exact extremal examples}
+Let $t=(d+2)/2$. Take switches $X_i,Y_i$ for $i$ modulo $t$, each with slots labelled 0 and 1. Define two returns by cyclic succession in the following concatenated lists, using $i=0,\ldots,t-1$ in order in each list.
+\[
+\begin{array}{c|llll}
+ f&X_i^0&Y_i^0&X_i^1&Y_i^1\\
+ g&Y_i^1&X_{i+1}^0&Y_i^0&X_{i+1}^1
+\end{array}
+\]
+The empty setting succeeds. The first crossing graph matches $X_i$ to $Y_i$, the second $Y_i$ to $X_{i+1}$. In a matching, a principal submatrix is nonsingular exactly for a union of complete pairs. Hence the only simultaneous successes are the empty and full settings. This includes $t=1$. Unit weights give gap $2t$.
+
+The returns coincide on $X_i^1$ and $Y_i^1$. Comparing the images of $X_i^0$ under the two returns gives a cyclic shift on the $Y_i^0$ images. Comparing images of $Y_i^0$ gives the opposite shift on $X_i^1$. Thus $gf^{-1}$ has two $t$-cycles and otherwise fixed points. A cycle of length $t$ takes $t-1$ transpositions, and each swap changes the cycle count by one. This proves distance $2t-2=d$.
+
+\subsection{Why the hypothesis matters}
+The improvement fails already at distance two. Use six ordinary switches and two auxiliary pairs. Write the cyclic sequence of cuts as
+\[
+ 6,\ 3,\ 4,\ 1,\ 0,\ 7,\ 1,\ 2,\ 5,\ 4,\ 6,\ 7,\ 5,\ 0,\ 3,\ 2 .
+\]
+Pair equal labels. The cyclic successor is one return. The other uses both swaps labelled 6 and 7 before the cyclic successor. Their relative distance is two by conjugacy. Only the empty and full settings of switches 0 through 5 pass both tests. The supplement rechecks all 64 settings directly. The gap exceeds four, so the bipartition cannot be dropped from the improved bound.
+
+
+The second bound requires a single common partition for both diagrams. No result here concerns a family of more than two returns or additional restrictions on the switch settings.
+\paragraph{Reproducibility.} The exhaustive checks verify Theorem~\ref{rank} through order eight, with 23,880 ordered labelled minimal pairs at order six and 74,506,320 at order eight. At order eight we take one representative of each of the 12,346 orbits of the first matrix under permutation of its indices. For each nonsingular first matrix we enumerate all nonzero second matrices supported on its complement off the diagonal. A shared edge would already give a common nonsingular pair of indices. We require nonsingularity of the second matrix and reject common nonsingular principal restrictions of orders four and six. Odd orders are singular. We test every nonempty proper subset for each surviving pair and weight the count by the orbit size of the first matrix. Additional programs check the comparison table, local relations, sample compositions, and finite examples of the bounds. The general rank inequality is proved analytically. Run \texttt{bash replay.sh} in the accompanying source directory.
+\paragraph{Formal scope.} Lean verifies the cyclic example, the six-switch example and the move argument conditional on the distance bound. The general rank inequality relies on the written proof.
+\paragraph{Disclosure.} AI systems contributed substantially to mathematical development, computation, checking and writing. The checks are internal. This manuscript has not undergone independent peer review.
+\begin{thebibliography}{10}
+\bibitem{T} L. Traldi. Binary nullity, Euler circuits and interlace polynomials. \emph{European Journal of Combinatorics} 32 (2011), 944--950. \href{https://doi.org/10.1016/j.ejc.2011.02.004}{DOI}.
+\end{thebibliography}
+\end{document}

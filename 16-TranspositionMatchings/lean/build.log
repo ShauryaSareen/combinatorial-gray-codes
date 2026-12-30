@@ -1,0 +1,10 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Building Links
+'Round09.C10.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Routing
+'Routing.forestChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routing.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routing.threshold' depends on axioms: [propext, Quot.sound]
+Building Access
+'Routing.noCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replay passed [Links, Routing, Access]: 41 safe declarations, 26 theorem declarations (including generated helpers); skipped 0 unsafe/partial compiler declarations

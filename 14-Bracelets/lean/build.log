@@ -1,0 +1,14 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Building Partition
+'SparseGraph.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseGraph.partitionDominating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseGraph.largePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Rigidity
+'Deletion.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Section
+'Fold.cycle' depends on axioms: [propext]
+Building Seam
+'Fold.seamCycle' depends on axioms: [propext, Quot.sound]
+'Fold.evenClosure' depends on axioms: [propext, Quot.sound]
+Replay passed [Partition, Rigidity, Section, Seam]: 136 safe declarations, 84 theorem declarations (including generated helpers); skipped 0 unsafe/partial compiler declarations

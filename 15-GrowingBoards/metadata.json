@@ -1,0 +1,23 @@
+{
+  "title": "Covering words by single-site edits on growing boards over finite alphabets",
+  "resource_type": "Preprint",
+  "creators": [
+    {
+      "name": "Sareen, Shaurya",
+      "affiliation": "Independent researcher, New Delhi, India",
+      "orcid": "0009-0007-6564-8050"
+    }
+  ],
+  "description": "Starting with a blank board of k+s cells, we display all length-k words over a fixed alphabet of size a by editing one cell at a time. For s tending to infinity and a nonzero-cell cap B at least k, the minimum cost is asymptotic to a^k divided by the minimum of s+1, k and B/(1−1/a)−k. A reversible register and Gray traversals of subcubes give the upper bound.",
+  "keywords": [
+    "word coverage",
+    "Gray codes",
+    "shift registers"
+  ],
+  "language": "English",
+  "notes": "Unrefereed preprint. AI systems contributed substantially to mathematical development, computation, checking and writing.",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "license": "CC BY 4.0 for manuscript, documentation and data. MIT for code.",
+  "repository": "https://github.com/ShauryaSareen/combinatorial-gray-codes/tree/main/15-GrowingBoards"
+}

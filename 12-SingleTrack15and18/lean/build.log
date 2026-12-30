@@ -1,0 +1,425 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Building Wave
+@Wave.flip_iff : ∀ {n : Nat} (f : Nat → Wave.Bit) (a : Fin n → Nat), Wave.Flip f a ↔ Wave.Tiling (Wave.diff f) a
+Wave.recover : ∀ (b : Nat → Wave.Bit), Wave.diff (Wave.integrate b) = b
+@Wave.integral_flip : ∀ {n : Nat} (b : Nat → Wave.Bit) (a : Fin n → Nat),
+  Wave.Flip (Wave.integrate b) a ↔ Wave.Tiling b a
+@Wave.cyclic : ∀ {P : Nat} {b : Nat → Wave.Bit},
+  Wave.Period b P → (Wave.Period (Wave.integrate b) P ↔ Wave.integrate b P = false)
+Wave.shift : ∀ (f : Nat → Wave.Bit) (P : Nat),
+  Wave.Period (Wave.diff f) P → ∀ (t : Nat), (f (t + P) ^^ f t) = (f P ^^ f 0)
+Wave.residue_bound : ∀ (C r : Nat),
+  0 < r →
+    ∀ (fibres : List Nat),
+      (∀ (k : Nat), k ∈ fibres → k ≤ C) →
+        (∀ (k : Nat), k ∈ fibres → r ∣ k) → fibres.sum + fibres.length * (C % r) ≤ fibres.length * C
+Wave.candidates15 : ∀ (P : Nat), 30 ∣ P → 32730 < P → P ≤ 2 ^ 15 → P = 32760
+Wave.candidates18 : ∀ (P : Nat), 36 ∣ P → 262044 < P → P ≤ 2 ^ 18 → P = 262080 ∨ P = 262116
+'Wave.flip_iff' depends on axioms: [propext, Quot.sound]
+'Wave.recover' depends on axioms: [Quot.sound]
+'Wave.integral_flip' depends on axioms: [propext, Quot.sound]
+'Wave.cyclic' depends on axioms: [propext, Quot.sound]
+'Wave.shift' depends on axioms: [propext, Quot.sound]
+'Wave.residue_bound' depends on axioms: [propext, Quot.sound]
+'Wave.candidates15' depends on axioms: [propext, Quot.sound]
+'Wave.candidates18' depends on axioms: [propext, Quot.sound]
+Building Net
+Building Sound
+'Net.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Bounds
+'Net.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Net.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Cert15
+C15.attained : Attains 15 32760
+'C15.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Result15
+optimum15 : Attains 15 32760 ∧ ∀ (P : Nat), Attains 15 P → P ≤ 32760
+'optimum15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Cert18
+C18.attained : Attains 18 262080
+'C18.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Result18
+alternative18 : Attains 18 262080 ∧ ∀ (P : Nat), Attains 18 P → P ≤ 262080 ∨ P = 262116
+'alternative18' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Multiplier
+@Multiplier.all : ∀ {n N : Nat} {a : Nat → Nat} {b : Nat → Bool},
+  0 < N →
+    (∀ (t : Nat), b (t + N) = b t) →
+      (∀ (t : Nat), Net.sum (fun i => (b (t + a i)).toNat) n = 1) →
+        ∀ (q : Nat), q.Coprime n → 0 < q → ∀ (t : Nat), Net.sum (fun i => (b (t + q * a i)).toNat) n = 1
+@Multiplier.projection809 : ∀ {a : Nat → Nat} {b : Nat → Bool},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + a i)).toNat) 18 = 1) →
+      ∀ (t : Nat), Net.sum (fun i => (b (t + 809 * a i)).toNat) 18 = 1
+@Multiplier.of_flip : ∀ {n P : Nat} {a : Nat → Nat} {f : Nat → Bool},
+  0 < P →
+    (∀ (t : Nat),
+        t < P →
+          ∃ i,
+            i < n ∧
+              f ((t + a i) % P) ≠ f ((t + 1 + a i) % P) ∧
+                ∀ (j : Nat), j < n → f ((t + a j) % P) ≠ f ((t + 1 + a j) % P) → j = i) →
+      ∀ (q : Nat),
+        q.Coprime n → 0 < q → ∀ (t : Nat), Net.sum (fun i => (Multiplier.changes P f (t + q * a i)).toNat) n = 1
+'Multiplier.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.projection809' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.of_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Active
+@Multiplier.active3 : ∀ {a : Nat → Nat} {b : Nat → Bool},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + a i)).toNat) 18 = 1) →
+      ∀ {t u i j : Nat},
+        i < 18 → j < 18 → b (t + a i) = true → b (u + a j) = true → t % 87372 = u % 87372 → a i % 27 = a j % 27
+@Multiplier.active9 : ∀ {a : Nat → Nat} {b : Nat → Bool},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + a i)).toNat) 18 = 1) →
+      ∀ {t u i j : Nat},
+        i < 18 → j < 18 → b (t + a i) = true → b (u + a j) = true → t % 29124 = u % 29124 → a i % 9 = a j % 9
+@Multiplier.active2 : ∀ {a : Nat → Nat} {b : Nat → Bool},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + a i)).toNat) 18 = 1) →
+      ∀ {t u i j : Nat},
+        i < 18 → j < 18 → b (t + a i) = true → b (u + a j) = true → t % 131058 = u % 131058 → a i % 2 = a j % 2
+@Multiplier.inject324 : ∀ {a : Nat → Nat} {b : Nat → Bool},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + a i)).toNat) 18 = 1) →
+      ∀ {i j : Nat}, i < 18 → j < 18 → a i % 324 = a j % 324 → i = j
+'Multiplier.active3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.active9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.active2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.inject324' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GenericActive
+@Multiplier.activePrimePower : ∀ {p j k M r : Nat} {a : Nat → Nat} {b : Nat → Bool},
+  Multiplier.PrimeDiv p →
+    p ^ k ∣ M →
+      0 < M →
+        p.Coprime r →
+          ∀ {e : Nat},
+            Multiplier.Per b (M * p ^ j) →
+              Multiplier.Tiles (r * p ^ e) a b →
+                ∀ {t u i l : Nat},
+                  i < r * p ^ e →
+                    l < r * p ^ e → b (t + a i) = true → b (u + a l) = true → t % M = u % M → a i % p ^ k = a l % p ^ k
+@Multiplier.activeOutside : ∀ {p j k M n : Nat} {a : Nat → Nat} {b : Nat → Bool},
+  Multiplier.PrimeDiv p →
+    p ^ k ∣ M →
+      0 < M →
+        p.Coprime n →
+          Multiplier.Per b (M * p ^ j) →
+            Multiplier.Tiles n a b →
+              ∀ {t u i l : Nat},
+                i < n →
+                  l < n →
+                    b (t + a i) = true → b (u + a l) = true → t % M = u % M → a i % p ^ (k + 1) = a l % p ^ (k + 1)
+'Multiplier.activePrimePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.activeOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Slice
+@Multiplier.sliced : ∀ {q M n : Nat} {a : Nat → Nat} {b : Nat → Bool},
+  0 < M →
+    0 < q →
+      q.Coprime n →
+        Multiplier.Per b (q * M) → Multiplier.Tiles n a b → ∀ (z : Nat), Multiplier.Tiles n a fun t => b (z + q * t)
+@Multiplier.slice_card : ∀ {q M n : Nat} {a : Nat → Nat} {b : Nat → Bool},
+  0 < M →
+    0 < q →
+      q.Coprime n →
+        Multiplier.Per b (q * M) →
+          Multiplier.Tiles n a b → ∀ (z : Nat), n * Net.sum (fun t => (b (z + q * t)).toNat) M = M
+@Multiplier.slice_injective : ∀ {q M n : Nat} {a : Nat → Nat} {b : Nat → Bool},
+  0 < M →
+    0 < q →
+      q.Coprime n →
+        Multiplier.Per b (q * M) → Multiplier.Tiles n a b → ∀ {i j : Nat}, i < n → j < n → a i % M = a j % M → i = j
+'Multiplier.sliced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.slice_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.slice_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MixedBase
+'Mixed.active809' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MixedAvg
+Building Mixed
+@Mixed.full : ∀ {g : Nat → Int} {a : Nat → Nat},
+  (∀ (t : Nat), g (t + 262116) = g t) →
+    (∀ (t : Nat), g (t + 131058) = -g t) →
+      (∀ (t : Nat), g t + g (t + 87372) + g (t + 174744) = 0) →
+        (∀ (t : Nat), Mixed.isum (fun k => g (t + 324 * k)) 809 = 0) →
+          (∀ (u : Nat), 0 < u → u.Coprime 18 → ∀ (t : Nat), Mixed.isum (fun i => g (t + u * a i)) 18 = 0) →
+            (∃ t, g t ≠ 0) →
+              ∀ (x : Nat),
+                Mixed.H 262116 a x - Mixed.H 262116 a (x + 131058) =
+                  Mixed.H 262116 a (x + 87372) - Mixed.H 262116 a (x + 218430)
+'Mixed.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed.half : ∀ {g : Nat → Int} {a : Nat → Nat},
+  (∀ (t : Nat), g (t + 262116) = g t) →
+    (∀ (t : Nat), g (t + 65529) = -g t) →
+      (∀ (t : Nat), g t + g (t + 87372) + g (t + 174744) = 0) →
+        (∀ (t : Nat), Mixed.isum (fun k => g (t + 324 * k)) 809 = 0) →
+          (∀ (u : Nat), 0 < u → u.Coprime 18 → ∀ (t : Nat), Mixed.isum (fun i => g (t + u * a i)) 18 = 0) →
+            (∃ t, g t ≠ 0) →
+              ∀ (x : Nat),
+                Mixed.H 131058 a x - Mixed.H 131058 a (x + 65529) =
+                  Mixed.H 131058 a (x + 87372) - Mixed.H 131058 a (x + 152901)
+'Mixed.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed.quarter : ∀ {g : Nat → Int} {a : Nat → Nat},
+  (∀ (t : Nat), g (t + 262116) = g t) →
+    (∀ (t : Nat), g (t + 65529) = g t) →
+      (∀ (t : Nat), g t + g (t + 87372) + g (t + 174744) = 0) →
+        (∀ (t : Nat), Mixed.isum (fun k => g (t + 324 * k)) 809 = 0) →
+          (∀ (u : Nat), 0 < u → u.Coprime 18 → ∀ (t : Nat), Mixed.isum (fun i => g (t + u * a i)) 18 = 0) →
+            (∃ t, g t ≠ 0) → ∀ (x : Nat), Mixed.H 65529 a x = Mixed.H 65529 a (x + 87372)
+'Mixed.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed.pureFull : ∀ {g : Nat → Int} {a : Nat → Nat},
+  (∀ (t : Nat), g (t + 262116) = g t) →
+    (∀ (t : Nat), g (t + 131058) = -g t) →
+      (∀ (t : Nat), g t + g (t + 87372) + g (t + 174744) = 0) →
+        (∀ (u : Nat), 0 < u → u.Coprime 18 → ∀ (t : Nat), Mixed.isum (fun i => g (t + u * a i)) 18 = 0) →
+          (∃ t, g t ≠ 0) →
+            ∀ (x : Nat),
+              Mixed.H 324 a x - Mixed.H 324 a (x + 131058) = Mixed.H 324 a (x + 87372) - Mixed.H 324 a (x + 218430)
+'Mixed.pureFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed.pureHalf : ∀ {g : Nat → Int} {a : Nat → Nat},
+  (∀ (t : Nat), g (t + 262116) = g t) →
+    (∀ (t : Nat), g (t + 65529) = -g t) →
+      (∀ (t : Nat), g t + g (t + 87372) + g (t + 174744) = 0) →
+        (∀ (u : Nat), 0 < u → u.Coprime 18 → ∀ (t : Nat), Mixed.isum (fun i => g (t + u * a i)) 18 = 0) →
+          (∃ t, g t ≠ 0) →
+            ∀ (x : Nat),
+              Mixed.H 162 a x - Mixed.H 162 a (x + 65529) = Mixed.H 162 a (x + 87372) - Mixed.H 162 a (x + 152901)
+'Mixed.pureHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed.pureQuarter : ∀ {g : Nat → Int} {a : Nat → Nat},
+  (∀ (t : Nat), g (t + 262116) = g t) →
+    (∀ (t : Nat), g (t + 65529) = g t) →
+      (∀ (t : Nat), g t + g (t + 87372) + g (t + 174744) = 0) →
+        (∀ (u : Nat), 0 < u → u.Coprime 18 → ∀ (t : Nat), Mixed.isum (fun i => g (t + u * a i)) 18 = 0) →
+          (∃ t, g t ≠ 0) → ∀ (x : Nat), Mixed.H 81 a x = Mixed.H 81 a (x + 87372)
+'Mixed.pureQuarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Uniform
+@Uniform.count : ∀ {a : Nat → Nat} {b : Nat → Bool} {c d : Nat},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + 809 * a i)).toNat) 18 = 1) →
+      (∀ (i : Nat), i < 18 → a i % 9 = c ∨ a i % 9 = d) →
+        ∀ (t : Nat), Net.sum (fun k => (b (t + 7281 * k)).toNat) 36 = 2
+'Uniform.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Pair
+@Pair.other : ∀ {a : Nat → Nat} {b : Nat → Bool},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + 809 * a i)).toNat) 18 = 1) →
+      (∀ (t : Nat), Net.sum (fun k => (b (t + 7281 * k)).toNat) 36 = 2) →
+        ∀ {t : Nat},
+          b t = true →
+            ∃ u,
+              u < 262116 ∧
+                b u = true ∧
+                  u % 7281 = t % 7281 ∧
+                    u % 4 ≠ t % 4 ∧
+                      ∀ (v : Nat), b v = true → v % 7281 = t % 7281 → v % 262116 = t % 262116 ∨ v % 262116 = u
+'Pair.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PairsMode
+@PairsMode.raw : ∀ {a : Nat → Nat} {b : Nat → Bool},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + 809 * a i)).toNat) 18 = 1) →
+      (∀ (t : Nat), Net.sum (fun k => (b (t + 7281 * k)).toNat) 36 = 2) →
+        (∀ (t : Nat),
+            PairsMode.B b (t + 87372) - PairsMode.B b (t + 87372 + 131058) =
+              PairsMode.B b t - PairsMode.B b (t + 131058)) →
+          ∀ (t : Nat), PairsMode.B b t = PairsMode.B b (t + 131058)
+@PairsMode.diff : ∀ {a : Nat → Nat} {b : Nat → Bool},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + 809 * a i)).toNat) 18 = 1) →
+      (∀ (t : Nat), Net.sum (fun k => (b (t + 7281 * k)).toNat) 36 = 2) →
+        (∀ (t : Nat),
+            PairsMode.E b (t + 87372) - PairsMode.E b (t + 87372 + 131058) =
+              PairsMode.E b t - PairsMode.E b (t + 131058)) →
+          ∀ (t : Nat), PairsMode.E b t = PairsMode.E b (t + 131058)
+@PairsMode.quarter : ∀ {a : Nat → Nat} {b : Nat → Bool},
+  (∀ (t : Nat), b (t + 262116) = b t) →
+    (∀ (t : Nat), Net.sum (fun i => (b (t + 809 * a i)).toNat) 18 = 1) →
+      (∀ (t : Nat), Net.sum (fun k => (b (t + 7281 * k)).toNat) 36 = 2) →
+        (∀ (t : Nat), PairsMode.E b t = PairsMode.E b (t + 131058)) →
+          (∀ (t : Nat),
+              PairsMode.E b (t + 87372) - PairsMode.E b (t + 87372 + 65529) =
+                PairsMode.E b t - PairsMode.E b (t + 65529)) →
+            ∀ (t : Nat), PairsMode.E b t = 0
+'PairsMode.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairsMode.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairsMode.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Projection
+@Proj.bound : ∀ {n k P r s : Nat} {w : Nat → Nat → Bool} (mask : Nat → Nat → Bool) (piv : Nat → Nat),
+  P = s * r →
+    r % 2 = 1 →
+      (∀ (t u : Nat), t < P → u < P → (∀ (i : Nat), i < n → w t i = w u i) → t = u) →
+        (∀ (t i : Nat), i < n → w (t + P) i = w t i) →
+          (∀ (j : Nat), j < k → piv j < n ∧ ∀ (l : Nat), l < k → mask l (piv j) = decide (l = j)) →
+            (∀ (j : Nat), j < k → ∀ (t : Nat), Proj.changes n (mask j) w (t + s) = Proj.changes n (mask j) w t) →
+              P ≤ 2 ^ k * (2 ^ n / (2 ^ k * r) * r)
+'Proj.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proj.loss' depends on axioms: [propext]
+'Proj.forbidden18' depends on axioms: [propext, Quot.sound]
+Building ProjExtra
+'Proj.color18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proj.half18' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ProjGroups
+'Proj.third18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proj.pieces18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proj.triples18' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Core
+'Ex.Code.cnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Shape
+Building Steps
+Building Room
+Building NoOpp
+Ex.Code.noOpp : ∀ (C : Ex.Code) {i j t u : Nat},
+  i < 18 →
+    j < 18 →
+      (C.a i + 131058) % 324 = C.a j % 324 →
+        C.b t = true → C.b u = true → t % 7281 = u % 7281 → (t + 2) % 4 = u % 4 → False
+'Ex.Code.noOpp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Lift
+Building Partition
+Ex.Code.partition : ∀ (C : Ex.Code) {m h : Nat},
+  m = 262116 ∨ m = 131058 →
+    h = m / 2 →
+      (∀ (i j : Nat), i < 18 → j < 18 → C.a i % m = C.a j % m → i = j) →
+        (∀ (i : Nat), i < 18 → ¬C.mate m h i → C.mate m 87372 i ∧ C.mate m 174744 i) →
+          (∀ (i j : Nat), i < 18 → j < 18 → ¬C.mate m h i → C.a i % (m / 3) = C.a j % (m / 3) → ¬C.mate m h j) →
+            (m = 262116 ∨
+                Multiplier.Per C.b 131058 ∨
+                  ∀ (i : Nat), i < 18 → ¬C.mate m h i → C.mate 262116 87372 i ∧ C.mate 262116 174744 i) →
+              ∃ i j,
+                ∀ (k : Nat),
+                  k < 18 → ¬C.mate m h k → C.a k % (m / 3) = C.a i % (m / 3) ∨ C.a k % (m / 3) = C.a j % (m / 3)
+'Ex.Code.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ModeBase
+Building Dichotomy
+Ex.Code.raw : ∀ (C : Ex.Code), C.Bal 324 131058 ∨ Multiplier.Per C.b 131058
+Ex.Code.branch : ∀ (C : Ex.Code),
+  C.Bal 262116 131058 ∨
+    C.Bal 131058 65529 ∧
+      (∀ (t : Nat), C.D t = C.D (t + 131058)) ∧
+        ((∀ (t : Nat), C.D t = -C.D (t + 65529)) ∨ ∀ (x : Nat), Mixed.H 65529 C.a x = Mixed.H 65529 C.a (x + 87372))
+'Ex.Code.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ex.Code.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Anti
+Ex.Code.anti : ∀ (C : Ex.Code),
+  C.Unique 131058 →
+    (∀ (t : Nat), C.D t = C.D (t + 131058)) →
+      (∀ (t : Nat), C.D t = -C.D (t + 65529)) →
+        ∀ {i j t : Nat},
+          i < 18 →
+            j < 18 →
+              C.b (t + C.a i) = true →
+                C.b (t + 324 + C.a j) = true →
+                  (C.mate 131058 65529 i ↔ C.mate 131058 65529 j) ∧
+                    (C.mate 131058 65529 i → C.a i % 65529 = C.a j % 65529)
+'Ex.Code.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building HalfCase
+'Ex.Code.caseH' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OrbitAux
+Building Tiny
+Building CrossBase
+Building Cross
+Building FullCase
+'Ex.Code.caseP' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Exclusion
+exclude262116 : ¬Attains 18 262116
+optimum15 : Attains 15 32760 ∧ ∀ (P : Nat), Attains 15 P → P ≤ 32760
+optimum18 : Attains 18 262080 ∧ ∀ (P : Nat), Attains 18 P → P ≤ 262080
+bothOptimal : Optimal 15 32760 ∧ Optimal 18 262080
+'exclude262116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'optimum15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'optimum18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bothOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Small
+@Small.cases : ∀ {p a b q : Nat},
+  Multiplier.PrimeDiv p →
+    p % 2 = 1 →
+      2 ≤ a →
+        a ≤ b →
+          q % 2 = 1 →
+            2 * p ^ a ≤ 4 * (4 * p) →
+              2 ^ 5 * (2 ^ (2 * p ^ a) / (2 ^ 5 * p) * p) < 4 * p ^ b * q →
+                4 * p ^ b * q ≤ 2 ^ (2 * p ^ a) → 2 * p ^ a = 18 ∧ 4 * p ^ b * q = 262116
+'Small.cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Dense
+@Dense.general : ∀ {p k a q r d j K : Nat},
+  Multiplier.PrimeDiv p →
+    p % 2 = 1 →
+      p.Coprime r →
+        0 < d →
+          0 < q →
+            q.Coprime (r * p ^ a) →
+              (K - 1) * (d * p ^ j) < r * p ^ a →
+                Net.Attains (r * p ^ a) (d * p ^ (k + j) * q) →
+                  d * p ^ (k + j) * q ≤ 2 ^ K * (2 ^ (r * p ^ a) / (2 ^ K * p ^ j) * p ^ j)
+@Dense.bound : ∀ {p k a q : Nat},
+  Multiplier.PrimeDiv p →
+    p % 2 = 1 →
+      0 < q →
+        q.Coprime (2 * p ^ a) →
+          4 * (4 * p) < 2 * p ^ a →
+            Net.Attains (2 * p ^ a) (4 * p ^ (k + 1) * q) →
+              4 * p ^ (k + 1) * q ≤ 2 ^ 5 * (2 ^ (2 * p ^ a) / (2 ^ 5 * p) * p)
+'Dense.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building General
+@STGC.density : ∀ {p k a q r d j K : Nat},
+  Multiplier.PrimeDiv p →
+    p % 2 = 1 →
+      p.Coprime r →
+        0 < d →
+          0 < q →
+            q.Coprime (r * p ^ a) →
+              K ≤ r * p ^ a →
+                (K - 1) * (d * p ^ j) < r * p ^ a →
+                  Net.Attains (r * p ^ a) (d * p ^ (k + j) * q) →
+                    STGC.F (r * p ^ a) K (p ^ j) ≤ 2 ^ (r * p ^ a) - d * p ^ (k + j) * q
+@STGC.five : ∀ {p a b q : Nat},
+  Multiplier.PrimeDiv p →
+    p % 2 = 1 →
+      2 ≤ a →
+        a ≤ b →
+          q % 2 = 1 →
+            q.Coprime (2 * p ^ a) →
+              Net.Attains (2 * p ^ a) (4 * p ^ b * q) → STGC.F (2 * p ^ a) 5 p ≤ 2 ^ (2 * p ^ a) - 4 * p ^ b * q
+@STGC.theorem2 : ∀ {p a b q : Nat},
+  Multiplier.PrimeDiv p →
+    p % 2 = 1 →
+      2 ≤ a →
+        a ≤ b →
+          Multiplier.PrimeDiv q →
+            2 * p ^ a < q →
+              Net.Attains (2 * p ^ a) (4 * p ^ b * q) →
+                STGC.seven (2 * p ^ a) p (p ^ a) q (p ^ (a - 1)) ≤ 2 ^ (2 * p ^ a) - 4 * p ^ b * q
+'STGC.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'STGC.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'STGC.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building More
+upper54 (P : Nat) (h : Attains 54 P) : P ≤ 2 ^ 54 - 136
+'upper54' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Examples
+'upperScan54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upperScan75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upperScan135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upperScan147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upperScan162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upperScan189' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TrackModel
+'Circular.equivalent' depends on axioms: [propext, Quot.sound]
+'Circular.finiteOptima' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RegularCert15
+Reg15.attained : Attains 15 32730
+'Reg15.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RegularCert18
+Reg18.attained : Attains 18 262044
+'Reg18.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Regular
+'Regular.regularOptima' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Coset
+'Regular.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Ternary
+Building Descent
+'Ternary.full162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.preliminary54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.upperBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circular.lastCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+All source modules built, starting replay above Init.
+Replay passed [More, Examples, Coset, Descent]: 1167 safe declarations, 1031 theorem declarations (including generated helpers); skipped 8 unsafe/partial compiler declarations

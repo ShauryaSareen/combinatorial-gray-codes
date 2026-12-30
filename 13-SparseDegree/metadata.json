@@ -1,0 +1,23 @@
+{
+  "title": "Independent-set Gray codes with sparse vertices of high degree",
+  "resource_type": "Preprint",
+  "creators": [
+    {
+      "name": "Sareen, Shaurya",
+      "affiliation": "Independent researcher, New Delhi, India",
+      "orcid": "0009-0007-6564-8050"
+    }
+  ],
+  "description": "We give a pathwise degree condition under which the parity criterion for Gray listings of independent sets holds for sufficiently large bounded-degree graphs. It includes graphs of maximum degree eight whose degree-eight vertices are pairwise at distance at least seven. We also bound the performance of a two-type first moment argument.",
+  "keywords": [
+    "independent sets",
+    "Gray codes",
+    "spectral independence"
+  ],
+  "language": "English",
+  "notes": "Unrefereed preprint. AI systems contributed substantially to mathematical development, computation, checking and writing.",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "license": "CC BY 4.0 for manuscript, documentation and data. MIT for code.",
+  "repository": "https://github.com/ShauryaSareen/combinatorial-gray-codes/tree/main/13-SparseDegree"
+}

@@ -1,0 +1,63 @@
+grid 15 32760 loss 8
+grid 18 262116 loss 28
+n 18 deficit 28 v2,v3 2 4 q 809 m 324 slice size 18 u 130249
+F 18 3 809 3264
+F 18 3 9 64
+F 18 5 3 64
+collision implications for every difference, projected opposition, all 107 nonzero shifts PASS
+grid 54 18014398509481956 loss 28
+n 54 deficit 28 v2,v3 2 3 q 166799986198907 m 108 slice size 2 u 1834799848187977
+top-only K, cost and next loss 5 64 136
+uniform K, loss, rounded, number eliminated 9 1024 1108 10
+n 54 deficit 1108 v2,v3 2 3 q 166799986198897 m 108 slice size 2 u 16179598661293009
+q-1 [2, 2, 2, 2, 3, 653, 14533, 366173] 10 order residues [166799986198896, 155603335725129, 117549225996947, 126547512006218, 119698839298837] costs 4096 667199944796696
+grid 162 5846006549323611672814739330865132078623730171660 loss 244
+n 162 deficit 244 v2,v3 2 6 q 2004803343389441588756769317854983566057520635 m 2916 slice size 18 u 1224934842810948810730386053209394958861145107985
+top-only K, cost and next loss 14 16384 568
+uniform K, loss, rounded, number eliminated 27 268435456 268435540 828504
+n 162 deficit 268435540 v2,v3 2 6 q 2004803343389441588756769317854983566057428579 m 2916 slice size 18 u 519244065937865371488003253324440743608874001961
+composite witness 50513 times 39688859172677164071759137605269605172083
+54 separation gcd 1 nonzero signatures 2916 zero 0
+54 separation gcd 2 nonzero signatures 1404 zero 54
+18 fibres 486 distinct two-fibre comparisons 117855
+nonunit failures and all allowed classes on subgroup example 18 PASS
+nonunit failures and all allowed classes on subgroup example 54 PASS
+nonunit failures and all allowed classes on subgroup example 162 PASS
+PASS
+track15
+rows 32730 first,last 1407 1403 closure head 2 flips/head 2182 omissions 38 least change period 32730 K 1 head stabilizers (raw,reduced) 15 15
+rows 3 bytes little endian 6e45724bd42d9a05f189d41ec8e1fcfc2063779ddd3af36b7ce797f3e6c9949d
+rejected heads
+rejected edge overlap
+rejected activity
+optimal15
+rows 32760 first,last 5825 7873 closure head 11 flips/head 2184 omissions 8 least change period 32760 K 1 head stabilizers (raw,reduced) 5 5
+rows 3 bytes little endian e3e8f3759cc39e504e7ae2b5e844482e847de29c281c9e9f621d975e95cc29ba
+schedule matches, twist +1 728
+rejected heads
+rejected edge overlap
+rejected activity
+track18
+rows 262044 first,last 2704 19088 closure head 14 flips/head 14558 omissions 100 least change period 131022 K 2 head stabilizers (raw,reduced) 1 18
+rows 3 bytes little endian 0dacf9af2c4feb83e582f0c39916bc276104aa483e83b99de28cd12c5b7542bb
+rejected heads
+rejected edge overlap
+rejected activity
+optimal18
+rows 262080 first,last 178603 178601 closure head 1 flips/head 14560 omissions 64 least change period 262080 K 1 head stabilizers (raw,reduced) 9 9
+rows 3 bytes little endian 48c7e7fc2f60ea51ea5575ef40f83cee0a2983f129d224e12c251d649d77cec6
+schedule matches, twist +1 7280
+rejected heads
+rejected edge overlap
+rejected activity
+second18
+rows 262044 first,last 1536 1024 closure head 9 flips/head 14558 omissions 100 least change period 131022 K 2 head stabilizers (raw,reduced) 9 18
+rows 3 bytes little endian 77542c3324304ba2901469b735aa90617e58d8d970165d9d9b08acdfc9d842c5
+rejected heads
+rejected edge overlap
+rejected activity
+PASS
+optimal15 32760 bits and reduced offsets agree
+track15 32730 bits and reduced offsets agree
+optimal18 262080 bits and reduced offsets agree
+track18 262044 bits and reduced offsets agree

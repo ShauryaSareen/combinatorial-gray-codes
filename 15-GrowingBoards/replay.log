@@ -1,0 +1,26 @@
+uniform difference 2 5 2 10
+uniform difference 3 5 2 10
+uniform difference 4 5 2 10
+uniform difference 5 5 2 10
+uniform difference 6 5 2 10
+uniform difference 7 5 2 10
+uniform difference 8 5 2 10
+uniform difference 9 5 2 10
+uniform difference 10 5 2 10
+support span PASS
+exhaustive small runs, with free bits 216 120
+all lag ranks 64 12 512
+all lag ranks 97 19 873
+all lag ranks 128 25 1408
+all lag ranks 233 46 3495
+all lag ranks 521 104 11462
+all lag ranks 1024 204 32768
+spacing 100000 93 21460
+spacing 1000000 269 74339
+spacing 10000000 787 253915
+spacing 100000000 2329 858387
+spacing 1000000000 6946 2879116
+spacing 10000000000 20839 9597052
+spacing 100000000000 62834 31829820
+spacing 1000000000000 190239 105130436
+Register lag counts 78

@@ -1,0 +1,20 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Building Partition
+'SparseGraph.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseGraph.partitionDominating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseGraph.largePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Rigidity
+'Deletion.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TwoTours
+'TwoTours.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTours.distanceData' depends on axioms: [Quot.sound]
+Building FiniteTours
+'TwoTours.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Example
+'SixSwitch.onlyTwo' depends on axioms: [propext]
+'SixSwitch.notOne' depends on axioms: [propext, Quot.sound]
+Building Moves
+'Switches.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switches.gap' depends on axioms: [propext, Quot.sound]
+Replay passed [Partition, Rigidity, TwoTours, FiniteTours, Example, Moves]: 260 safe declarations, 150 theorem declarations (including generated helpers); skipped 1 unsafe/partial compiler declarations

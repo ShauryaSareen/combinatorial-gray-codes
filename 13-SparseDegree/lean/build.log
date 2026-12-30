@@ -1,0 +1,17 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Building Partition
+'SparseGraph.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseGraph.partitionDominating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseGraph.largePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Profile
+'Sparse.partitionR' depends on axioms: [propext, Quot.sound]
+'Sparse.partitionA' depends on axioms: [propext, Quot.sound]
+'Sparse.pathBound' does not depend on any axioms
+'Sparse.stationaryBounds' does not depend on any axioms
+'Sparse.tail' does not depend on any axioms
+'Profile.certificate' does not depend on any axioms
+'Profile.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.productBound' depends on axioms: [propext, Quot.sound]
+Building Budget
+'Profile.allBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replay passed [Partition, Profile, Budget]: 134 safe declarations, 110 theorem declarations (including generated helpers); skipped 0 unsafe/partial compiler declarations

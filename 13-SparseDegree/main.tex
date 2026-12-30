@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,array,longtable,graphicx}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{18344E}
+\definecolor{sea}{HTML}{006A68}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Shaurya Sareen}]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Independent-set Gray codes}\fancyhead[R]{\small\color{sea}Shaurya Sareen}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\DN}{D_n}
+\newcommand{\CN}{C_n}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{pdftitle={Independent-set Gray codes with sparse vertices of high degree}}
+\title{\color{ink}\LARGE\bfseries Independent-set Gray codes with sparse vertices of high degree}
+\author{Shaurya Sareen\\\small Independent researcher, New Delhi, India\\\small\href{https://orcid.org/0009-0007-6564-8050}{ORCID 0009-0007-6564-8050}}
+\date{\small 30 December 2026\quad$\cdot$\quad Unrefereed preprint}
+\begin{document}
+\maketitle\vspace{-1em}
+\begin{abstract}
+Using Vine's partition criterion, we extend the degree-seven conclusion for independent-set Gray codes to bounded-degree graphs with sufficiently sparse excess degrees along paths, even after adding logarithmically many vertices subject to the degree bound. In particular degree-eight vertices may occur at pairwise distances at least seven. We also show that retuning a two-type first moment calculation within the stated degree budgets cannot improve the degree-38 counterexample threshold by this method. The universal degree-eight question remains open.
+\end{abstract}
+\section{Statement}
+Vine \cite{V} established the parity criterion below for sufficiently large graphs of maximum degree seven, and for bounded-degree bipartite and line graphs. The issue here is how a path can pass through vertices above the degree threshold without losing contraction. The partition and influence argument follow Vine. We change the partition cost and bound products of the local factors. For related work using growth along walks to study spatial mixing see \cite{S}.
+Let $\mathcal I(H)$ be the graph of independent sets of a simple graph $H$ under single insertions and deletions, and write $s(H)$ for the number of even independent sets minus the number of odd ones. Say that $H$ satisfies the parity criterion when $\mathcal I(H)$ has a Hamilton cycle exactly for $s(H)=0$, and a Hamilton path exactly for $|s(H)|\le1$. Necessity follows by bipartiteness.
+\begin{theorem}
+Fix $\Delta,C,K$ with $\Delta\ge1$ and $C,K\ge0$. Let $H$ be an $n$-vertex graph of maximum degree at most $\Delta$. Suppose one can delete at most $K\log_2 n$ vertices to obtain $G$ such that every simple path $P$ in $G$, measured in vertices, satisfies
+\[
+ \sum_{v\in P}(\deg_G(v)-7)_+\ \le\ C+\tfrac3{20}|P|,\qquad (x)_+=\max(x,0).
+\]
+Then $H$ satisfies the parity criterion for all sufficiently large $n$ depending only on $\Delta,C,K$.
+\end{theorem}
+For example, if $\Delta(G)\le8$ and vertices of degree eight have pairwise distance at least seven, the sum is at most $1+|P|/7$. No restriction is placed on the locations of the deleted vertices.
+
+We use two results from Vine \cite{V}. First, for fixed $\Delta,\alpha>0$ and fixed integer $B\ge1$, the parity criterion holds for sufficiently large $H$ of maximum degree at most $\Delta$ if $H$ has a partition into $R,A$ with $|R|\ge\alpha n$, $\Delta(H[R])\le1$, and the following bound on $F=H[A]$ for every real function $f$ on $\mathcal I(F)$ and some constant $c$:
+\begin{equation}\label{gap}
+ \sum_X (f(X)-c)^2\le n^B\mathcal E_F(f),\qquad
+ \mathcal E_F(f)=\sum_X\sum_{u\in X}(f(X)-f(X\setminus\{u\}))^2.
+\end{equation}
+This is Theorem C of \cite{V}. Second, for the uniform independent set in any induced subgraph on $S$, write $\Lambda_S(v)$ for the sum over all vertices $u$ of the absolute difference in the inclusion probability of $u$ conditional on inclusion versus exclusion of $v\in S$. By Proposition 10.4 of \cite{V}, if all these sums on all induced subgraphs of $F$ are at most an integer $L\ge1$, the right side of \eqref{gap} may be replaced by
+$L2^L\binom{\max(|V(F)|,L)}L\mathcal E_F(f)$ with $c$ the mean. Both are inputs from Vine's public draft.
+
+\section{Proof}
+Partition $G$ into $A_0,R$ minimizing
+\[
+ e(A_0)+e(R)+\sum_{v\in R}\max(4,\deg_G(v)-4),
+\]
+breaking ties by minimizing $|R|$. Here $e$ counts induced edges. With $d=\deg_G(v)$ and $w=\max(4,d-4)$, moving $v\in R$ to $A_0$ has cost $d-2\deg_R(v)-w>0$, so $\deg_R(v)\le1$. Moving $v\in A_0$ to $R$ has cost $d-2\deg_{A_0}(v)+w\ge0$. Thus
+\[
+ \deg_{A_0}(v)\le5+(\deg_G(v)-7)_+.
+\]
+Move any vertex of $A_0$ having no neighbor in $R$ to $R$ until none remains. Both bounds persist, and $|R|\ge |V(G)|/(\Delta+1)$.
+
+Put $F_0=G[A_0]$ and $h(v)=(\deg_G(v)-7)_+$. For $S\subseteq A_0$ and $v\in S$ let $p_S(v)$ denote the inclusion probability under the uniform measure on independent sets of the induced graph on $S$. We now adapt the influence recursion of \cite{V}. List the neighbors of $v$ in $S$ as $u_1,\ldots,u_d$, put $S_i=S\setminus\{v,u_1,\ldots,u_{i-1}\}$ and $p_i=p_{S_i}(u_i)$. Then
+\[
+ \Lambda_S(v)\le1+\sum_i p_i\Lambda_{S_i}(u_i),\qquad
+ p_S(v)=\Pi/(1+\Pi),\qquad \Pi=\prod_i(1-p_i).
+\]
+Indeed the successive deletions change the vector of probabilities by $-p_i$ times the corresponding vector of conditional differences, by total probability. They multiply the independent-set count by $\Pi$, giving the odds of including $v$.
+
+For $W_S(v)=\sqrt{p_S(v)}\Lambda_S(v)$ the recursion gives
+\[
+ W_S(v)\le 1+\lambda_d\max_i W_{S_i}(u_i),
+ \qquad \lambda_d=\sqrt{p_S(v)}\sum_i\sqrt{p_i}.
+\]
+Use zero for an empty maximum. With $a=981/1000$, $b=567/500$ we claim
+\begin{equation}\label{con}
+ \lambda_d\le a\,b^{(d-4)_+}.
+\end{equation}
+Pad the list by zeros to at least four entries, writing $D=\max(4,d)$ and $y=1-\sum p_i/D$. By AM--GM and Cauchy--Schwarz,
+\[
+ \lambda_d^2\le D^2(1-y)y^D/(1+y^D).
+\]
+For $D=4,\dots,8$ put $q=a^2b^{2(D-4)}$. The maximum of $y^D(D^2-q-D^2 y)$ is $(D^2-q)^{D+1}/(D^D(D+1)^{D+1})<q$ by direct substitution. For $D\ge9$ dropping the denominator gives a bound $D(D/(D+1))^{D+1}<3D/8$, since $(1-1/(D+1))^{D+1}<e^{-1}<3/8$. This is below $q$ at nine and thereafter since $b^2>10/9$. This proves \eqref{con}.
+
+Follow a maximizing child at each recursion step. The roots along this chain form a simple path because every preceding root was deleted. At noninitial roots $v$ the number of remaining neighbors is at most $4+h(v)$ since the preceding root was a neighbor. Thus every product of $j$ consecutive noninitial coefficients is at most
+$b^C(a b^{3/20})^j$ by the path assumption. The ratio is strictly below one since $a^{20}b^3<1$. Summing the geometric bound controls every first-child $W$ by $b^C/(1-a b^{3/20})$. Since $p_i\Lambda_{S_i}(u_i)=\sqrt{p_i}W_{S_i}(u_i)\le W_{S_i}(u_i)$, returning to the unweighted recursion bounds $\Lambda_S(v)$ at the initial root by one plus $\Delta$ times this constant. The second result from \cite{V} gives a polynomial bound \eqref{gap} on $F_0$.
+
+Finally put the deleted set $E$ back on the $A_0$ side and set $F=H[A_0\cup E]$. For $e=|E|$, project each independent set $X$ onto $Y=X\setminus E$ along the path removing its exceptional vertices in fixed order. Each $Y$ has at most $2^e$ preimages, and an edge of these paths fixes $Y$ and is used at most $2^e$ times. Cauchy--Schwarz gives
+\[
+ \sum_X(f(X)-c)^2
+ \le 2^{e+1}\left(e\mathcal E_F(f)+\sum_{Y\in\mathcal I(F_0)}(f(Y)-c)^2\right).
+\]
+Since $2^e\le n^K$ and the energy on $F_0$ is part of that on $F$, this is polynomial times $\mathcal E_F(f)$ for the mean on $F_0$. Also $|R|\ge n/(2(\Delta+1))$ for large $n$. Theorem C of \cite{V} applies, completing the proof.
+
+\section{A limit of the two-type first moment argument}
+Vine's negative construction uses groups of two types. We show why simply retuning the integer group sizes and degrees in the following model cannot lower its degree bound from 38 to 37 by the same expectation comparison.
+
+Take $m$ groups of type A and $bm$ of type B for positive integers $b,t$ and integer $s\ge2$. Each ordinary A group is a clique with $t$ left, $t$ right and one private vertex. Each B group is a clique with $s$ left and $s$ right vertices. At a distinguished A group retain one vertex per side and the private vertex, then attach two adjacent vertices both joined only to the right vertex and each other. An arrow from one group to another adds all edges from the source's left side to the target's right side. Use independent random data as follows:
+\begin{enumerate}
+\item Use $D\ge1$ permutations of A groups as arrows, the first a uniform single cycle and the others uniform permutations. Use $U\ge0$ uniform permutations of B groups as arrows.
+\item Match $b$ slots at each A group bijectively to the B groups in each direction, independently and uniformly. This gives $b$ incoming and outgoing arrows per A group and one of each per B group.
+\item Add $E$ independent uniform bijections from individual left to individual right vertices of type A, and $V$ of type B. Use all $t$ formal slots on each distinguished side when drawing, ignoring edges incident to missing slots.
+\end{enumerate}
+All permutations, bijections and directions specified separately are independent. Restrict to the ordinary degree budgets
+\[
+ 2t+Dt+bs+E\le37,\qquad 2s-1+t+Us+V\le37 .
+\]
+If the distinguished group violates a budget, excluding the offending model only shrinks the family.
+
+Let $\mathcal A$ consist of independent sets meeting more left sides than right sides. Write $Z$ for the number meeting equally many. The absolute signed sum on $\mathcal A$ is $W=t^{m-1}(s-1)^{bm}$. Indeed, toggle the private vertex of the first A group whose sides are unused to cancel those contributions. The cyclic arrows then force all A choices to one side. The cross arrows exclude the other side in every B group. In the left phase, ordinary A groups contribute $-t$, B groups $1-s$, and the distinguished group $-(1-2)=1$. The right phase contributes the opposite total to the full signed sum. A single flip out of $\mathcal A$ reaches the tie set. Thus $Z<W$ precludes a perfect matching by the imbalance across this cut. This is the comparison used in \cite{V}.
+
+\begin{theorem}
+In every model just defined,
+\[
+ \liminf_{m\to\infty}\frac1m\log\frac{\mathbb E Z}{W}
+ \ \ge\ \frac1{12}\log\frac75 .
+\]
+This rules out the upper bound $\mathbb E Z<W$ in this model for large $m$. It does not rule out specific choices with $Z<W$.
+\end{theorem}
+\begin{proof}
+Let $L(x)=x\log x$ with $L(0)=0$, and define
+\[
+ \begin{aligned}
+ Q_{r,h}(x)&=-2L(x)-L(1-2x)+2x\log r+(1-2x)\log h,\\
+ J(x,y)&=L(1-x)+L(1-y)-L(1-x-y).
+ \end{aligned}
+\]
+For $0<x,y<1/2$ count only sets with $\lfloor xm\rfloor$ groups on each side among the A groups and $\lfloor ybm\rfloor$ on each side among the B groups. Require the distinguished group empty. Multinomial counting and Stirling's formula give rate $Q_{t,2}(x)+bQ_{s,1}(y)$ per $m$ before constraints. The empty special group costs only a constant factor.
+
+A uniform bijection on $N$ points avoiding a specified rectangle with side fractions $z,w$ has probability $\binom{N-wN}{zN}/\binom N{zN}$, with log rate $J(z,w)$ per point. For the first A permutation conditioning on a single cycle does not change the exponential rate. To see this, condition on avoidance for two disjoint sets of size $l=\lfloor xm\rfloor$. The first set's images form a uniform injection into $m-l$ possibilities. The probability that this partial injection contains no cycle is $1-l/(m-l)$. Indeed, inclusion-exclusion over cycles on a fixed $j$-set has coefficient $\sum_{\pi\in S_j}(-1)^{\#\mathrm{cycles}(\pi)}$, zero for $j\ge2$ by cancellation of permutation signs. The singleton term gives $-l/(m-l)$. In the acyclic case contracting the paths leaves a uniform permutation of $m-l$ objects, cyclic with probability $1/(m-l)$. Dividing by the unconditional probability $1/m$ gives a ratio tending to $(1-2x)/(1-x)^2>0$.
+
+The independent avoidance events therefore give a lower bound on the liminf equal to
+\[
+\begin{aligned}
+F(x,y)={}&Q_{t,2}(x)-\log t+b\big(Q_{s,1}(y)-\log(s-1)\big)\\
+ &+D J(x,x)+bU J(y,y)+2bJ(x,y)\\
+ &+EtJ(x/t,x/t)+bVsJ(y/s,y/s).
+\end{aligned}
+\]
+The smallest value for fixed $t,s,b,x,y$ uses the maximum number of full arrows and then fills both remaining budgets with individual matchings. Indeed, $J(x,x)=-\sum_{j\ge2}(2^j-2)x^j/(j(j-1))\le t^2J(x/t,x/t)\le0$, with the analogous inequality for $s$.
+
+The remaining finite check is given explicitly. Loop over $1\le t\le12$, $2\le s\le19$, $1\le b\le18$, retaining $3t+bs\le37$ and $2s+t\le38$. These are all feasible triples, 433 in number. Set $(D,E)$ to the quotient and remainder of $37-2t-bs$ by $t$, and $(U,V)$ to those of $38-2s-t$ by $s$. For each triple compute
+\[
+ \max_{(i,j)\in\{(2,3),(3,4),(3,2),(3,3)\}} \exp(12 F(i/12,j/12)).
+\]
+The minimum over the triples occurs at $(6,6,3)$ and exceeds $7/5$. All comparisons are rational. For example $\exp(12t J(x/t,x/t))$ at $x=i/12$ equals $(1-i/(12t))^{24t-2i}/(1-2i/(12t))^{12t-2i}$. The supplied \texttt{check.py} evaluates the four expressions by integer powers of fractions.
+\end{proof}
+\smallskip
+\paragraph{Reproducibility.} Two exact checks cover the contraction constants and the 433 degree profiles. The second also checks cycle conditioning through eight groups. Run \texttt{bash replay.sh} in the accompanying source directory.
+\paragraph{Formal scope.} Lean checks the partition lemma and degree budgets. The probabilistic argument and the use of the two results of Vine remain in the written proof.
+\paragraph{Disclosure.} AI systems contributed substantially to mathematical development, computation, checking and writing. The checks are internal. This manuscript has not undergone independent peer review.
+\small\begin{thebibliography}{10}
+\bibitem{V} E. Vine, \emph{Gray codes for independent sets in graphs of bounded degree}, Theorem C and Proposition 10.4, \href{https://github.com/emmavine/asymptotic-combinatorics/tree/3720ce01fa3c4f05bae8031b412fae48ecdb5735/independent-sets-gray/article}{repository snapshot, 25 December 2026}. \href{https://doi.org/10.5281/zenodo.25617182}{Zenodo}.
+\bibitem{S} A. Sinclair, P. Srivastava, D. \v Stefankovi\v c and Y. Yin. Spatial mixing and the connective constant: optimal bounds. SODA, 2015. \href{https://doi.org/10.1137/1.9781611973730.102}{DOI}.
+\end{thebibliography}
+\end{document}
